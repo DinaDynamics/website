@@ -5,7 +5,7 @@
 //   node scripts/build-public.mjs          build + audit
 //   node scripts/build-public.mjs --audit  audit an existing dist/ only
 
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -64,5 +64,11 @@ walk(dist).filter(f => /\.(html|css|js)$/.test(f) && !/\/vendor\//.test(f.split(
     for (const match of readFileSync(file, 'utf8').matchAll(/assets\/[^"'()<>\s?#]+(?:\s[^"'()<>?#]+)?\.(?:png|jpe?g|svg|webp|gif|mp4|webm|pdf|woff2?)/gi)) referenced.add(decodeURIComponent(match[0]));
 });
 referenced.forEach(path => { if (!existsSync(join(dist, path)) && existsSync(join(root, path)) && statSync(join(root, path)).isFile()) copy(path); });
+
+// Branch deploys and previews must never be indexed. Netlify sets CONTEXT; production is the only indexable one.
+if (process.env.CONTEXT && process.env.CONTEXT !== 'production') {
+    writeFileSync(join(dist, '_headers'), '/*\n  X-Robots-Tag: noindex, nofollow\n');
+    console.log(`Non-production context "${process.env.CONTEXT}": added X-Robots-Tag noindex.`);
+}
 
 audit();
