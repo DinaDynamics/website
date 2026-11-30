@@ -1,111 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="electric-cobalt">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Team - Dina Dynamics</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#050F20">
+    <meta name="description" content="Dina Dynamics is a small engineering team focused on hydrodynamics, autonomy and maritime systems.">
+    <title>Team | Dina Dynamics</title>
+    <link rel="preload" href="assets/fonts/syncopate-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="pages.css">
 </head>
 <body>
-    <header class="navbar">
-        <div class="container">
-            <div class="logo">Dina Dynamics</div>
-            <nav class="nav-links" id="navMenu">
-                <a href="index.html">Home</a>
-                <a href="technology.html">Technology</a>
-                <a href="development.html">Development</a>
-                <a href="market.html">Market</a>
-                <a href="team.html" class="active">Team</a>
-                <a href="contact.html">Contact</a>
-            </nav>
-            <button class="menu-toggle active" id="menuToggle" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page-wipe" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <a class="brand-mark" href="index.html" aria-label="Dina Dynamics home"><span>DINA</span><i aria-hidden="true"></i><span>DYNAMICS</span></a>
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+            <a data-page="home" href="index.html">Home</a>
+            <a data-page="applications" data-label href="applications.html">Applications</a>
+            <a data-page="team" href="team.html" aria-current="page">Team</a>
+            <a class="nav-contact" data-page="contact" data-label href="contact.html">Contact <span aria-hidden="true">↗</span></a>
+        </nav>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span class="sr-only">Toggle navigation</span></button>
     </header>
 
-    <main>
-        <section class="page-header">
-            <div class="container">
-                <h1 class="page-title">Team</h1>
-                <div class="hero-divider"></div>
+    <main id="main">
+        <section class="page-hero page-hero--short" aria-labelledby="page-title">
+            <div class="page-hero-bg" aria-hidden="true" style="--hero-pos: 50% 30%"></div>
+            <div class="page-hero-inner">
+                <p class="kicker"><span>↘</span> The team</p>
+                <h1 id="page-title">Small team.<br><em>Serious engineering.</em></h1>
+                <p class="lede">A small engineering team focused on hydrodynamics, autonomy and maritime systems.</p>
             </div>
         </section>
 
-        <section class="team-section">
-            <div class="container">
-                <div class="team-description">
-                    <p>A small engineering team focused on hydrodynamics, autonomy and maritime systems.</p>
-                </div>
+        <section class="sec" aria-labelledby="focus-title">
+            <div class="sec-head">
+                <p class="kicker" data-reveal><span>01</span> Our focus</p>
+                <h2 id="focus-title" data-reveal>Three disciplines,<br><em>one vessel.</em></h2>
+            </div>
+            <div class="disciplines">
+                <article class="discipline" data-reveal>
+                    <b>01</b>
+                    <h3>Hydrodynamic engineering</h3>
+                    <p>Advanced hull design, foil optimization, and performance validation in marine environments.</p>
+                </article>
+                <article class="discipline" data-reveal style="--d:.12s">
+                    <b>02</b>
+                    <h3>Autonomous systems</h3>
+                    <p>Navigation, decision-making, and integration of autonomous capability with human operator oversight.</p>
+                </article>
+                <article class="discipline" data-reveal style="--d:.24s">
+                    <b>03</b>
+                    <h3>Maritime integration</h3>
+                    <p>System development for defense maritime applications with focus on reliability, operational effectiveness, and tactical integration.</p>
+                </article>
             </div>
         </section>
 
-        <section class="content-section">
-            <div class="container">
-                <h2 class="section-headline">Our Focus</h2>
-                <div class="section-content">
-                    <div class="mission-box">
-                        <h3>Hydrodynamic Engineering</h3>
-                        <p>Advanced hull design, foil optimization, and performance validation in marine environments.</p>
-                    </div>
-                    <div class="mission-box">
-                        <h3>Autonomous Systems</h3>
-                        <p>Navigation, decision-making, and integration of autonomous capability with human operator oversight.</p>
-                    </div>
-                    <div class="mission-box">
-                        <h3>Maritime Integration</h3>
-                        <p>System development for defense maritime applications with focus on reliability, operational effectiveness, and tactical integration.</p>
-                    </div>
-                </div>
+        <section class="sec sec--sea" aria-labelledby="join-title">
+            <div class="sec-head">
+                <p class="kicker" data-reveal><span>02</span> Join us</p>
+                <h2 id="join-title" data-reveal>Interested<br>in <em>joining?</em></h2>
+                <p class="sec-lede" data-reveal>We are building an experienced team to advance autonomous maritime technology. Get in touch to explore opportunities.</p>
             </div>
-        </section>
-
-        <section class="cta-section">
-            <div class="container">
-                <h2 class="section-headline">Interested in Joining?</h2>
-                <p class="cta-text">We're building an experienced team to advance autonomous maritime technology. Get in touch to explore opportunities.</p>
-                <a href="contact.html" class="btn btn-primary">Contact Us</a>
+            <div data-reveal>
+                <a class="cta" data-page="contact" href="contact.html"><span>Contact us</span><b aria-hidden="true">↗</b></a>
             </div>
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Dina Dynamics. Defense Technology & Maritime Autonomy</p>
-        </div>
+    <footer class="site-footer">
+        <a class="footer-mark" href="index.html">DINA DYNAMICS</a>
+        <nav class="footer-nav" aria-label="Footer">
+            <a data-page="home" href="index.html">Home</a>
+            <a data-page="applications" data-label href="applications.html">Applications</a>
+            <a data-page="team" href="team.html" aria-current="page">Team</a>
+            <a data-page="contact" href="contact.html">Contact</a>
+        </nav>
+        <p>© 2026 Dina Dynamics</p>
+        <p class="footer-note">Defense technology &amp; maritime autonomy. All imagery is conceptual visualization of a platform in development. It does not represent demonstrated or tested performance.</p>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-
-    <script>
-        gsap.registerPlugin(ScrollTrigger);
-
-        document.addEventListener('DOMContentLoaded', () => {
-            gsap.utils.toArray('.mission-box').forEach((box) => {
-                gsap.from(box, {
-                    scrollTrigger: {
-                        trigger: box,
-                        start: 'top 80%',
-                        scrub: 1
-                    },
-                    opacity: 0,
-                    y: 20
-                });
-            });
-
-            const menuToggle = document.getElementById('menuToggle');
-            const navMenu = document.getElementById('navMenu');
-            if (menuToggle) {
-                menuToggle.addEventListener('click', () => {
-                    navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
-                });
-            }
-        });
-    </script>
-
-    <script src="script.js"></script>
+    <script type="module" src="js/site.js"></script>
 </body>
 </html>

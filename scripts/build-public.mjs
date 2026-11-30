@@ -12,12 +12,13 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 
-const PAGES = ['index.html', 'contact.html', 'development.html', 'market.html', 'team.html', 'technology.html'];
-const FILES = ['homepage.css', 'homepage.js', 'styles.css', 'script.js', 'theme-config.js', 'favicon.ico', 'CNAME'];
+// Public pages. Keep in sync with PAGES in js/site.config.js. Development and Market are archived, not published.
+const PAGES = ['index.html', 'applications.html', 'team.html', 'contact.html'];
+const FILES = ['site.css', 'homepage.css', 'pages.css', 'homepage.js', 'theme-config.js', 'favicon.ico', 'CNAME'];
 const DIRS = ['js', 'vendor', 'assets/dd', 'assets/fonts'];
 
 // Anything matching these must never appear in the published output.
-const FORBIDDEN_PATH = /(_private_cad|DinaDynamics_Renders|masters_exr|\/blender\/|\/frames\/|\/previews\/|\/stills_4k\/|\/transparent\/|\/scripts\/|design-playground|WEBSITE_RENDER_HANDOFF|nodraco|-old\.|\.github|playwright)/i;
+const FORBIDDEN_PATH = /(_private_cad|DinaDynamics_Renders|masters_exr|\/blender\/|\/frames\/|\/previews\/|\/stills_4k\/|\/transparent\/|\/scripts\/|design-playground|WEBSITE_RENDER_HANDOFF|nodraco|-old\.|\.github|playwright|\/archive\/)/i;
 const FORBIDDEN_EXT = /\.(blend1?|exr|step|stp|iges|igs|f3d|f3z|sldprt|sldasm|fbx|obj|stl|py|bat|sh|md|zip|log|map|psd|ai)$/i;
 const FORBIDDEN_NAME = /(^|\/)(\.DS_Store|__MACOSX|\.env.*|.*\.pem|.*\.key)$/i;
 const MAX_BYTES = 12 * 1024 * 1024;

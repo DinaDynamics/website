@@ -1,96 +1,59 @@
-import { applyTheme, themeColors } from './theme-config.js';
+import './js/site.js';
+import { themeColors } from './theme-config.js';
 import { MEDIA } from './js/media.config.js';
+import { WATER_LIGHT } from './js/materials.config.js';
 import { createFx } from './js/fx.js';
 import { createOrbit } from './js/orbit.js';
-
-// Dev-only palette preview: http://localhost:8080/?theme=deep-atlantic (ignored on the public site).
-const previewTheme = ['localhost', '127.0.0.1'].includes(location.hostname) ? new URLSearchParams(location.search).get('theme') : null;
-applyTheme(previewTheme || document.documentElement.dataset.theme);
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
-const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-const reduced = motionQuery.matches;
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const portrait = window.matchMedia('(max-aspect-ratio: 1/1)').matches;
 const root = document.documentElement;
-if (reduced) root.classList.add('reduced');
 
-/* ——— navigation, page wipe ——— */
-const menuButton = $('.menu-toggle');
-const menu = $('.site-nav');
-menuButton.addEventListener('click', () => {
-    const open = menuButton.getAttribute('aria-expanded') !== 'true';
-    menuButton.setAttribute('aria-expanded', String(open));
-    menu.classList.toggle('is-open', open);
-});
-menu.addEventListener('click', event => { if (event.target.closest('a')) { menu.classList.remove('is-open'); menuButton.setAttribute('aria-expanded', 'false'); } });
-
-if (!reduced) {
-    if (sessionStorage.getItem('dd-wipe')) {
-        sessionStorage.removeItem('dd-wipe');
-        root.classList.add('is-entering');
-        setTimeout(() => root.classList.remove('is-entering'), 900);
-    }
-    document.addEventListener('click', event => {
-        const link = event.target.closest('a[href]');
-        if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
-        const url = new URL(link.href, location.href);
-        if (url.origin !== location.origin || link.target === '_blank' || url.pathname === location.pathname) return;
-        event.preventDefault();
-        sessionStorage.setItem('dd-wipe', '1');
-        root.classList.add('is-leaving');
-        setTimeout(() => { location.href = url.href; }, 520);
-    });
-    window.addEventListener('pageshow', event => { if (event.persisted) root.classList.remove('is-leaving'); });
+/* ——— hero footage comes from js/media.config.js ——— */
+const waveVideo = $('.wave-video');
+if (MEDIA.hero?.mp4 && !waveVideo.currentSrc.endsWith(MEDIA.hero.mp4)) {
+    waveVideo.poster = MEDIA.hero.poster;
+    waveVideo.querySelector('source').src = MEDIA.hero.mp4;
+    waveVideo.load();
 }
 
-/* ——— glitter overlays ——— */
+/* ——— water light: sun glints on the hero sea (derived from the footage), caustics below the surface ——— */
 const colors = themeColors();
-const FX = {
-    wave: { preset: 'silver-mixed', density: 1, size: 1.35, intensity: 1.3, horizon: 0.57 },
-    reveal: { preset: 'silver-mixed', density: 0.8, intensity: 1.1, horizon: 0.82 },
-    orbit: { preset: 'silver-mixed', density: 1, size: 1.25, intensity: 1.3 },
-    'viewer-sea': { preset: 'silver-fine', density: 0.7, intensity: 0.8, horizon: 0.82 },
-    macro: { preset: 'silver-chunky', density: 0.35, intensity: 1.0 },
-    'shard-b': { preset: 'cobalt-glitter', density: 0.5, intensity: 1.0 },
-    'shard-c': { preset: 'silver-mixed', density: 0.5, intensity: 1.0 },
-    'depth-surface': { preset: 'silver-chunky', density: 0.7, intensity: 1.2 },
-    'depth-caustic': { sparkle: 0, caustic: 1, rays: 1, causticTop: 1 },
-    closing: { preset: 'silver-mixed', density: 0.8, intensity: 1.15, horizon: 0.55 }
-};
 const fxs = {};
-$$('canvas[data-fx]').forEach(canvas => {
-    const key = canvas.dataset.fx;
-    const fx = createFx(canvas, { ...FX[key], colors, stretchSource: key === 'orbit' });
-    if (!fx) return;
-    fxs[key] = fx;
-    const source = canvas.parentElement.querySelector('img, video');
-    if (source && key !== 'depth-surface' && key !== 'depth-caustic') {
-        fx.setSource(source);
-        if (source.tagName === 'IMG') source.addEventListener('load', () => fx.render(true));
-    }
-});
+const makeFx = (key, options) => {
+    const canvas = $(`canvas[data-fx="${key}"]`);
+    const fx = canvas && createFx(canvas, { colors, ...options });
+    if (fx) fxs[key] = fx;
+    return fx;
+};
+const glint = makeFx('wave', { ...WATER_LIGHT.glint, scale: 0.5 });
+glint?.setSource(waveVideo);
+makeFx('depth-caustic', WATER_LIGHT.caustic);
+if (['localhost', '127.0.0.1'].includes(location.hostname)) window.__ddFx = fxs; // dev only: tune WATER_LIGHT live from the console
 
 /* ——— orbit frames ——— */
 const orbitCanvas = $('.orbit-canvas');
 const orbit = createOrbit(orbitCanvas, { frames: MEDIA.orbit.frames, path: MEDIA.orbit.path });
-if (fxs.orbit) fxs.orbit.setSource(orbit.thumb);
 const startOrbit = () => orbit.start(reduced || navigator.connection?.saveData);
 const whenIdle = cb => (window.requestIdleCallback ? requestIdleCallback(cb, { timeout: 1500 }) : setTimeout(cb, 400));
 if (document.readyState === 'complete') whenIdle(startOrbit); else window.addEventListener('load', () => whenIdle(startOrbit));
 
 /* ——— corrected video slots (reveal, macro) ———
-   Empty until MEDIA.<slot>.video is set in js/media.config.js; the still stays as the placeholder. */
+   Configured in js/media.config.js; the poster still stays underneath as the fallback. */
 function mountVideoSlot(name) {
     const config = MEDIA[name]?.video;
     const slot = $(`.video-slot[data-slot="${name}"]`);
-    if (!config || !slot) return null;
+    // the reveal still has an art-directed portrait crop, so portrait screens keep the still
+    if (!config || !slot || reduced || (name === 'reveal' && portrait)) return null;
     const video = document.createElement('video');
     Object.assign(video, { muted: true, playsInline: true, preload: 'auto', loop: false });
     if (config.poster) video.poster = config.poster;
-    [['webm', 'video/webm'], ['mp4', 'video/mp4']].forEach(([ext, type]) => {
+    [['mp4', 'video/mp4'], ['webm', 'video/webm']].forEach(([ext, type]) => {
         if (!config[ext]) return;
         const source = document.createElement('source');
         source.src = config[ext]; source.type = type;
@@ -100,9 +63,10 @@ function mountVideoSlot(name) {
     slot.append(video);
     const scrub = config.mode === 'scrub';
     return {
-        enter() { if (!scrub && !reduced) video.play().catch(() => {}); },
-        leave() { video.pause(); video.currentTime = 0; },
-        progress(p) { if (scrub && video.duration) video.currentTime = p * video.duration; }
+        scrub,
+        enter() { if (!scrub) video.play().catch(() => {}); },
+        leave() { video.pause(); if (video.readyState) video.currentTime = 0; },
+        progress(p) { if (scrub && video.duration) video.currentTime = clamp(p) * (video.duration - 0.05); }
     };
 }
 const revealVideo = mountVideoSlot('reveal');
@@ -125,7 +89,6 @@ if (reduced) {
 
 function initScenes() {
     const openStage = $('.open-stage');
-    const waveVideo = $('.wave-video');
     const sheenState = { v: 0.5 };
 
     /* intro */
@@ -134,7 +97,6 @@ function initScenes() {
         .fromTo('.wm-line', { clipPath: 'inset(-20% 100% -20% -2%)' }, { clipPath: 'inset(-20% -6% -20% -2%)', duration: 1.6, ease: 'power4.inOut' }, 0.15)
         .from('.wordmark', { scale: 1.08, filter: 'blur(14px)', duration: 1.8 }, 0.1)
         .fromTo(sheenState, { v: 0 }, { v: 0.62, duration: 2.4, ease: 'power2.inOut' }, 0.2)
-        .from('.wm-reflect', { opacity: 0, duration: 1.4 }, 0.9)
         .from('.hero-tagline', { opacity: 0, y: 18, duration: 1.2 }, 1.1)
         .from('.scroll-cue', { opacity: 0, duration: 1 }, 1.6)
         .from('.site-header > *', { opacity: 0, y: -12, duration: 1, stagger: 0.1 }, 0.6);
@@ -191,7 +153,7 @@ function initScenes() {
                 const covered = edge.p >= 0.999;
                 openActive = true;
                 if (covered && !waveVideo.paused) { waveVideo.pause(); fxs.wave?.setActive(false); }
-                if (!covered && waveVideo.paused && self.isActive) waveVideo.play().catch(() => {});
+                if (!covered && waveVideo.paused && self.isActive) { waveVideo.play().catch(() => {}); fxs.wave?.setActive(true); }
                 if (self.progress > 0.52 && !openStage.dataset.revealed) { openStage.dataset.revealed = '1'; revealVideo?.enter(); }
                 if (self.progress < 0.3 && openStage.dataset.revealed) { delete openStage.dataset.revealed; revealVideo?.leave(); }
                 revealVideo?.progress(clamp((self.progress - 0.4) / 0.5));
@@ -204,7 +166,7 @@ function initScenes() {
         .fromTo('.layer-wave .parallax', { '--s': 1 }, { '--s': 1.3, duration: 5.2 }, 0)
         .fromTo('.layer-reveal .parallax', { '--s': 1.35, '--tx': '0%' }, { '--s': 1.16, '--tx': '7.5%', duration: 5, ease: 'power2.out' }, 1.6)
         .to(edge, { p: 1, duration: 3.6, ease: 'power1.inOut' }, 1.5)
-        .fromTo(glare, { opacity: 0 }, { opacity: 0.85, duration: 0.9, ease: 'power2.in' }, 3.6)
+        .fromTo(glare, { opacity: 0 }, { opacity: 0.5, duration: 0.9, ease: 'power2.in' }, 3.6)
         .to(glare, { opacity: 0, duration: 1.4, ease: 'power2.out' }, 4.5)
         .set('.reveal-copy', { visibility: 'visible' }, 5.2)
         .from('.reveal-copy > *', { opacity: 0, y: 46, duration: 1.2, stagger: 0.18, ease: 'power3.out' }, 5.2)
@@ -218,7 +180,6 @@ function initScenes() {
     const windows = [[0.2, 0.42], [0.42, 0.66], [0.66, 0.92]];
     const dialDeg = $('.dial-deg');
     const stage = $('.orbit-stage');
-    const ghosts = $$('.ghost-type span');
     const orbitTitle = $('.orbit-title');
     ScrollTrigger.create({
         id: 'product', trigger: stage, start: 'top top', end: '+=560%', pin: true, anticipatePin: 1,
@@ -238,8 +199,6 @@ function initScenes() {
                 el.style.opacity = o;
                 el.style.transform = `translate3d(${(1 - smooth(a, a + 0.08, p)) * 50 * dir}px, ${(smooth(b - 0.06, b, p)) * -30}px, 0)`;
             });
-            ghosts[0].style.transform = `translate3d(${(-p * 26 + 4)}vw,0,0)`;
-            ghosts[1].style.transform = `translate3d(${(p * 22 - 8)}vw,0,0)`;
         }
     });
     ScrollTrigger.create({ trigger: stage, start: 'top bottom', end: 'bottom top', onToggle: self => { if (self.isActive) orbitState.active = true; } });
@@ -251,7 +210,7 @@ function initScenes() {
     const mediaTl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { id: 'macro', trigger: '.macro-push', start: 'top top', end: '+=170%', scrub: 0.8, pin: true, anticipatePin: 1,
         onEnter: () => macroVideo?.enter(), onLeaveBack: () => macroVideo?.leave(), onUpdate: self => macroVideo?.progress(self.progress) } });
     mediaTl
-        .fromTo('.macro-media', { scale: 1.0 }, { scale: 1.75 }, 0)
+        .fromTo('.macro-media', { scale: 1.0 }, { scale: macroVideo ? 1.1 : 1.75 }, 0)
         .fromTo('.macro-title', { yPercent: 12, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.25, ease: 'power2.out' }, 0)
         .to('.macro-title', { yPercent: -18, opacity: 0, duration: 0.25, ease: 'power2.in' }, 0.75)
         .fromTo('.macro-cap', { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.2 }, 0.3)
@@ -268,7 +227,6 @@ function initScenes() {
         gsap.fromTo(el, { clipPath: from }, { clipPath: to, ease: 'power2.inOut', scrollTrigger: { trigger: el, start, end, scrub: 0.6 } });
         gsap.fromTo($('img', el), { scale: 1.35 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
-    $$('.strip').forEach(strip => gsap.from(strip, { opacity: 0, duration: 1, scrollTrigger: { trigger: strip, start: 'top 95%', toggleActions: 'play none none reverse' } }));
 
     /* scene 05 · through the surface */
     const depthStage = $('.depth-stage');

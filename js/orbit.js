@@ -11,10 +11,6 @@ export function createOrbit(canvas, { frames, path, onLoadProgress }) {
   let drawnKey = '';
   let w = 0, h = 0, dpr = 1;
   let active = false;
-  // Small copy of the visible frame; the glitter overlay samples it to find sunlit areas cheaply.
-  const thumb = document.createElement('canvas');
-  const tctx = thumb.getContext('2d');
-  thumb._ddVersion = 0;
   let started = false;
 
   const order = [];
@@ -86,9 +82,6 @@ export function createOrbit(canvas, { frames, path, onLoadProgress }) {
     paint(a, 1);
     const b = images[(i0 + 1) % frames];
     if (b && f > 0.02 && b !== a) paint(b, f);
-    if (thumb.width !== 320 || thumb.height !== Math.round(320 * h / w)) { thumb.width = 320; thumb.height = Math.max(2, Math.round(320 * h / w)); }
-    tctx.drawImage(canvas, 0, 0, thumb.width, thumb.height);
-    thumb._ddVersion++;
   }
 
   function resize() {
@@ -104,7 +97,6 @@ export function createOrbit(canvas, { frames, path, onLoadProgress }) {
 
   return {
     canvas,
-    thumb,
     start,
     // progress 0..1 maps to frame 0..frames (the last frame leads back into the first)
     setProgress(p) { target = p * (frames - 1); },

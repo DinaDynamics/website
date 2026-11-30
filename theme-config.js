@@ -20,11 +20,11 @@ export function applyTheme(name = 'electric-cobalt') {
     '--accent-primary': theme.accentPrimary,
     '--accent-light': theme.accentLight,
     // Semantic tokens derived from the five core values. Components and shaders read these, never raw hex.
-    '--text-primary': '#FFFFFF',
+    // Type is metallic silver first. White is reserved for specular highlights, never body copy.
+    '--text-primary': `color-mix(in srgb, ${theme.silver} 88%, ${theme.accentLight})`,
+    '--text-secondary': `color-mix(in srgb, ${theme.silver} 76%, ${theme.deepBlue})`,
     '--text-on-light': theme.darkBg,
     '--text-on-accent': '#FFFFFF',
-    '--glitter-base': theme.silver,
-    '--glitter-highlight': '#FFFFFF',
     '--glow-primary': theme.accentLight,
     '--metal-dark': `color-mix(in srgb, ${theme.silver} 38%, ${theme.deepBlue})`,
     '--metal-mid': theme.silver,

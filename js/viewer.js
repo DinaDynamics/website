@@ -1,5 +1,5 @@
-// Interactive vessel: the optimized GLB lit by a procedural sunlit-sky environment, with a glitter
-// clear-coat patch and a sparkling translucent sea surface. Loaded lazily by homepage.js.
+// Interactive vessel: the optimized GLB lit by a procedural sunlit-sky environment, with a subtle flake
+// clear coat and a translucent sea surface that mirrors the sun. Loaded lazily by homepage.js.
 
 import * as THREE from 'three';
 import { GLTFLoader } from 'three-addons/GLTFLoader.js';
@@ -139,20 +139,20 @@ function seaSurface(colors, uniforms) {
         vec3 n = normalize(vec3(-g.x, 1., -g.y));
         vec3 V = normalize(cameraPosition - vW);
         float fres = pow(1. - max(dot(n, V), 0.), 3.0);
-        vec3 base = mix(deep, accent, 0.35 + 0.5 * fres);
+        vec3 base = mix(deep, accent, 0.12 + 0.38 * fres);
         base = mix(base, light, fres * 0.55);
         vec3 R = reflect(-V, n);
         float sun = pow(max(dot(R, ddSun), 0.), 140.) * 1.8 + pow(max(dot(R, ddSun), 0.), 14.) * 0.25;
-        // sparkling glints: seeded cells with random tilt, twinkling in time
+        // sun glints: seeded facets with a random tilt that only light when they mirror the sun; slow, soft variation
         float spark = 0.;
         for (int i = 0; i < 2; i++) {
           float cell = i == 0 ? 0.11 : 0.26;
           vec2 id = floor(p / cell); vec2 f = fract(p / cell) - 0.5;
           float r = h21(id + float(i) * 9.1);
           vec3 fn = normalize(vec3((h21(id + 3.7) - .5) * 1.1, 1., (h21(id + 8.3) - .5) * 1.1));
-          float al = pow(max(dot(reflect(-V, fn), ddSun), 0.), 90.);
-          float tw = 0.5 + 0.5 * sin(ddTime * (1. + r * 3.) + r * 40.);
-          spark += al * tw * smoothstep(.5, .0, length(f)) * (i == 0 ? 3.0 : 5.0);
+          float al = pow(max(dot(reflect(-V, fn), ddSun), 0.), 220.);
+          float tw = 0.7 + 0.3 * sin(ddTime * (0.35 + r * 0.7) + r * 40.);
+          spark += al * tw * smoothstep(.5, .0, length(f)) * (i == 0 ? 0.8 : 1.2);
         }
         float d = length(p);
         float edge = 1. - smoothstep(ddRadius * 0.45, ddRadius, d);
