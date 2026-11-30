@@ -78,9 +78,9 @@ void main(){
     float c = caustic(p, uTime * 0.7);
     float depthFade = smoothstep(uCausticTop, uCausticTop - 0.1, vUv.y);
     vec3 cc = mix(uLight, vec3(1.0), 0.45);
-    acc += cc * c * c * 0.8 * uCaustic * depthFade;
+    acc += cc * c * c * 0.38 * uCaustic * depthFade;
     float ray = 0.5 + 0.5 * sin(dot(vUv, vec2(16.0, -5.0)) + sin(vUv.x * 7.0 + uTime * 0.25) * 1.6);
-    acc += uLight * pow(ray, 3.0) * smoothstep(0.1, 0.9, vUv.y) * uRays * 0.16 * depthFade;
+    acc += uLight * pow(ray, 3.0) * smoothstep(0.1, 0.9, vUv.y) * uRays * 0.1 * depthFade;
   }
 
   float a = clamp(max(max(acc.r, acc.g), acc.b), 0.0, 1.0);

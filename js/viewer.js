@@ -174,7 +174,7 @@ function seaSurface(colors, uniforms) {
   return mesh;
 }
 
-export async function createViewer(canvas, { onReady } = {}) {
+export async function createViewer(canvas, { onReady, onInteract } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
   renderer.setClearColor(0x000000, 0);
   renderer.toneMapping = THREE.AgXToneMapping;
@@ -232,8 +232,8 @@ export async function createViewer(canvas, { onReady } = {}) {
   resize();
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const state = { yaw: -0.55, vel: 0, dragging: false, px: 0, py: 0, tpx: 0, tpy: 0, last: 0, active: false, idle: 0 };
-  canvas.addEventListener('pointerdown', e => { state.dragging = true; state.last = e.clientX; state.vel = 0; state.idle = 0; canvas.setPointerCapture(e.pointerId); canvas.classList.add('is-dragging'); });
+  const state = { goal: null, yaw: -0.55, vel: 0, dragging: false, px: 0, py: 0, tpx: 0, tpy: 0, last: 0, active: false, idle: 0 };
+  canvas.addEventListener('pointerdown', e => { state.goal = null; onInteract?.(); state.dragging = true; state.last = e.clientX; state.vel = 0; state.idle = 0; canvas.setPointerCapture(e.pointerId); canvas.classList.add('is-dragging'); });
   const end = e => { state.dragging = false; canvas.classList.remove('is-dragging'); if (e.pointerId !== undefined && canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId); };
   canvas.addEventListener('pointerup', end);
   canvas.addEventListener('pointercancel', end);
@@ -244,15 +244,20 @@ export async function createViewer(canvas, { onReady } = {}) {
     if (state.dragging) { const dx = e.clientX - state.last; state.last = e.clientX; state.yaw += dx * 0.008; state.vel = dx * 0.008; }
   });
   canvas.addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft') { state.yaw -= 0.15; state.idle = 0; e.preventDefault(); }
-    if (e.key === 'ArrowRight') { state.yaw += 0.15; state.idle = 0; e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { state.goal = null; onInteract?.(); state.yaw -= 0.15; state.idle = 0; e.preventDefault(); }
+    if (e.key === 'ArrowRight') { state.goal = null; onInteract?.(); state.yaw += 0.15; state.idle = 0; e.preventDefault(); }
   });
 
   const clock = new THREE.Clock();
   function frame() {
     const dt = Math.min(clock.getDelta(), 0.05);
     shared.ddTime.value += dt;
-    if (!state.dragging) {
+    if (state.goal !== null) {
+      // ease toward the chosen view along the shortest way round
+      const d = Math.atan2(Math.sin(state.goal - state.yaw), Math.cos(state.goal - state.yaw));
+      state.yaw += d * (reduced.matches ? 1 : 0.09); state.idle = 0; state.vel = 0;
+      if (Math.abs(d) < 0.002) state.goal = null;
+    } else if (!state.dragging) {
       state.yaw += state.vel; state.vel *= 0.94;
       state.idle += dt;
       if (!reduced.matches && state.idle > 1.2) state.yaw += dt * 0.16;
@@ -276,6 +281,7 @@ export async function createViewer(canvas, { onReady } = {}) {
   const api = {
     setActive(v) { state.active = v; if (v && !raf) raf = requestAnimationFrame(loop); if (!v && raf) { cancelAnimationFrame(raf); raf = 0; } },
     renderOnce: frame,
+    turnTo(yaw) { state.goal = yaw; if (reduced.matches) frame(); },
     resize
   };
   document.addEventListener('visibilitychange', () => api.setActive(state.active));

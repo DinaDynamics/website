@@ -28,37 +28,29 @@ Use a server that disables caching while editing JS modules.
 
 | Scene | What it does |
 | --- | --- |
-| 01 Sea | Real wave footage, graded to the palette, with sun glints (`js/fx.js`) and a warm sun haze. Silver wordmark. |
+| 01 Sea | Daylight sea footage with natural sun glitter, stacked DINA / DYNAMICS wordmark (production structure), silver type. |
 | 02 Reveal | A wavy mask rises and reveals the corrected reveal video (portrait screens keep the art-directed still). |
-| 03 Vessel | Scroll-scrubbed 96-frame orbit (`js/orbit.js`), then the interactive GLB (`js/viewer.js`). |
-| 04 Detail | Pinned scroll-scrubbed macro push-in video, then an overlapping collage. |
-| 05 Depth | Dive through the waterline with caustics. |
+| 03 Vessel | Scroll-scrubbed 96-frame orbit (`js/orbit.js`). |
+| 04 Model | Interactive GLB (`js/viewer.js`) with a plain-language intro, five view buttons and a drag hint. |
+| 05 Depth | Dive through the waterline with soft caustics. |
+| Closing | Approved product render with a link to Applications. |
 
-## Sun glints (no particles)
+The macro video and collage were removed (the clip has a baked-in star flare). Fewer, stronger scenes.
 
-`js/fx.js` reads the hero video as a height field. Local brightness gradients give a surface slope, and a pixel lights up only when that slope mirrors the sun toward the camera. The highlights therefore follow the real waves, sit on sun-facing slopes, streak horizontally, fade over foam and drift gently with the pointer. Tune in `WATER_LIGHT.glint`:
+## Sun glitter
 
-| Key | Effect |
-| --- | --- |
-| `glint` | Overall strength (set 0 to switch the effect off). |
-| `tightness` | Higher gives smaller, sharper highlights. |
-| `streak` | Horizontal stretch. |
-| `slope` | How strongly brightness edges tilt the surface. |
-| `foamMask` | How much the glints fade over white foam. |
-| `sun` | Sun position in screen UV (`[0.7, 1.15]` is above the frame, to the right). |
-
-On localhost, `window.__ddFx.wave.setParams({ glint: 2.5 })` tunes it live. The overlay renders at half resolution and only while on screen.
+The hero sea is real footage, so the glitter is real. It is graded to cobalt in the file (`assets/dd/video/dd_sun_ocean_loop_*`). The optional synthetic glint overlay in `js/fx.js` is off (`WATER_LIGHT.glint.glint = 0`); only the underwater caustics use it now.
 
 ## Colour and type
 
-Type is metallic silver (`--chrome`, `--text-primary`), with a cobalt gradient for emphasis (`--chrome-cobalt`). Navy is used on light sections. White appears only as a small specular highlight. All values derive from the palette tokens written by `theme-config.js`. Preview a palette on localhost with `?theme=deep-atlantic`. The wordmark is temporary: edit `.brand-mark` (header) and `.wordmark` (hero).
+Bright daylight: pale sky-paper surfaces (`--paper`) and deep cobalt fields (`--cobalt-field`); no near-black navy. Scope a section with `.on-paper` or `.on-cobalt` and the type tokens re-point automatically (silver on cobalt, ink on paper). The header turns to a pale frosted bar after the hero. The wordmark (`.brand-mark`, `.hero-wordmark`) is a Helvetica Neue stack matching dinadynamics.com and is temporary. All values derive from `theme-config.js`; preview a palette on localhost with `?theme=deep-atlantic`.
 
 ## Media
 
-- Videos are silent 1280×720 H.264 MP4 (fast-start) in `assets/dd/video/`. They were re-encoded from the masters for the web; the masters stay in `assets/DinaDynamics_Renders/`.
-- `dd_ocean_loop_*`: the wave footage already used on the current production site (`assets/ocean-wave.mp4`), re-encoded to about 5 MB.
-- `dd_vessel_reveal_*`, `dd_macro_pushin_*`: the corrected videos. The macro clip has dense keyframes so it scrubs smoothly.
-- The Blender wave loop and the older stills with baked-in star flares (`s1_wave`, `s2_reveal`, `s3_cutout_b`) are no longer used.
+- Videos are silent H.264 MP4 (fast-start) in `assets/dd/video/`, configured in `js/media.config.js`.
+- `dd_sun_ocean_loop_*`: Pexels "Tranquil Blue Ocean Horizon on a Sunny Day" by Engin Akyurt (https://www.pexels.com/video/tranquil-blue-ocean-horizon-on-a-sunny-day-30672569/), a 14 s segment cross-faded into a seamless loop and graded toward cobalt. Pexels licence: free for commercial use, attribution not required (https://www.pexels.com/license/).
+- `dd_vessel_reveal_*`: the corrected reveal video.
+- Retired: the Blender wave loop, the macro video, and earlier stills with baked-in star flares. Local copies of the unused videos sit in `archive/unused-media/` (git-ignored).
 
 ## Public build and asset safety
 
@@ -80,4 +72,4 @@ node scripts/build-public.mjs --audit    # audit an existing dist/
 
 ## Third-party code and assets
 
-GSAP and ScrollTrigger (GSAP standard licence), Three.js r170 (MIT) and the Draco decoder (Apache-2.0) are vendored in `vendor/`. Syncopate and Manrope are SIL OFL fonts in `assets/fonts/`. Typography is provisional. The wave footage's original licence should be confirmed (see the handoff).
+GSAP and ScrollTrigger (GSAP standard licence), Three.js r170 (MIT) and the Draco decoder (Apache-2.0) are vendored in `vendor/`. Syncopate and Manrope are SIL OFL fonts in `assets/fonts/`. Typography is provisional. Pexels licence terms are linked under Media.

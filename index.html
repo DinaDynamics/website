@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#050F20">
     <meta name="description" content="Dina Dynamics is developing an autonomous hydrofoil platform for maritime operations.">
     <title>Dina Dynamics | Maritime Autonomy</title>
-    <link rel="preload" href="assets/dd/video/dd_ocean_loop_1280x720_poster.webp" as="image">
+    <link rel="preload" href="assets/dd/video/dd_sun_ocean_loop_1280x720_poster.webp" as="image">
     <link rel="preload" href="assets/fonts/syncopate-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="site.css">
     <link rel="stylesheet" href="homepage.css">
@@ -20,7 +20,7 @@
 
     <header class="site-header" data-transparent data-transparent-until="#product">
         <!-- TEMPORARY WORDMARK: the logo is not final. Replace only the contents of .brand-mark. -->
-        <a class="brand-mark" href="index.html" aria-label="Dina Dynamics home"><span>DINA</span><i aria-hidden="true"></i><span>DYNAMICS</span></a>
+        <a class="brand-mark" href="index.html" aria-label="Dina Dynamics home"><span>DINA</span><span>DYNAMICS</span></a>
         <nav class="site-nav" id="site-nav" aria-label="Main navigation">
             <a data-page="home" href="index.html" aria-current="page">Home</a>
             <a data-page="applications" data-label href="applications.html">Applications</a>
@@ -34,8 +34,7 @@
         <a href="#open" data-scene-link="wave"><b>01</b><span>Sea</span></a>
         <a href="#open" data-scene-link="reveal"><b>02</b><span>Reveal</span></a>
         <a href="#product" data-scene-link="product"><b>03</b><span>Vessel</span></a>
-        <a href="#macro" data-scene-link="macro"><b>04</b><span>Detail</span></a>
-        <a href="#depth" data-scene-link="depth"><b>05</b><span>Depth</span></a>
+        <a href="#depth" data-scene-link="depth"><b>04</b><span>Depth</span></a>
         <i class="rail-progress" aria-hidden="true"></i>
     </nav>
 
@@ -45,13 +44,10 @@
             <div class="open-stage">
                 <div class="layer layer-wave" aria-hidden="true">
                     <div class="parallax" data-depth="1">
-                        <video class="wave-video" muted loop playsinline autoplay preload="auto" poster="assets/dd/video/dd_ocean_loop_1280x720_poster.webp">
-                            <source src="assets/dd/video/dd_ocean_loop_1280x720.mp4" type="video/mp4">
+                        <video class="wave-video" muted loop playsinline autoplay preload="auto" poster="assets/dd/video/dd_sun_ocean_loop_1280x720_poster.webp">
+                            <source src="assets/dd/video/dd_sun_ocean_loop_1280x720.mp4" type="video/mp4">
                         </video>
-                        <canvas class="fx fx-glint" data-fx="wave"></canvas>
                     </div>
-                    <div class="wave-grade"></div>
-                    <div class="sun-haze"></div>
                 </div>
 
                 <div class="layer layer-reveal">
@@ -75,22 +71,19 @@
                 <div class="sun-glare" aria-hidden="true"></div>
 
                 <div class="hero-copy">
-                    <p class="hero-topline"><span>Defense technology</span><i aria-hidden="true"></i><span>Maritime autonomy</span></p>
-                    <h1 class="wordmark" aria-label="Dina Dynamics">
-                        <span class="wm-line" aria-hidden="true">
-                            <span class="wm-extrude">DINA DYNAMICS</span>
-                            <span class="wm-metal">DINA DYNAMICS</span>
-                        </span>
-                    </h1>
-                    <p class="hero-tagline">Advanced maritime autonomy.<br>Engineered with purpose.</p>
-                    <a class="scroll-cue" href="#product"><span class="cue-line" aria-hidden="true"></span>Scroll</a>
+                    <p class="hero-eyebrow"><i aria-hidden="true"></i>The future moves through water</p>
+                    <h1 class="hero-wordmark" aria-label="Dina Dynamics"><span class="wm-dina" aria-hidden="true">DINA</span><span class="wm-dynamics" aria-hidden="true">DYNAMICS</span></h1>
+                    <div class="hero-description"><i aria-hidden="true"></i><p>Advanced maritime autonomy.<br>Engineered with purpose.</p></div>
+                    <a class="hero-action" data-page="applications" href="applications.html">Why we are building it <span aria-hidden="true">↗</span></a>
                 </div>
+
+                <a class="scroll-cue" href="#product"><span class="cue-line" aria-hidden="true"></span>Scroll</a>
 
                 <div class="reveal-copy">
                     <p class="kicker"><span>02</span> The platform <i aria-hidden="true"></i> concept in development</p>
                     <h2>Built for a<br><em>moving world.</em></h2>
                     <p class="lede">Dina Dynamics is developing an autonomous hydrofoil platform for demanding maritime environments. Bringing together hydrodynamics, propulsion and autonomy, we are exploring a new approach to operations on the water.</p>
-                    <a class="cta" data-page="applications" href="applications.html"><span>Why we are building it</span><b aria-hidden="true">↗</b></a>
+                    <a class="cta" data-page="applications" href="applications.html"><span>The problem we are addressing</span><b aria-hidden="true">↗</b></a>
                 </div>
             </div>
         </section>
@@ -121,42 +114,22 @@
 
             <div class="viewer" id="viewer">
                 <div class="viewer-sea" aria-hidden="true"></div>
-                <canvas class="viewer-canvas" tabindex="0" role="img" aria-label="Interactive 3D concept model of the vessel. Drag or use the left and right arrow keys to rotate."></canvas>
-                <img class="viewer-fallback" src="assets/dd/img/s3_cutout_1280.webp" alt="" loading="lazy" decoding="async" hidden>
+                <canvas class="viewer-canvas" tabindex="0" role="img" aria-label="Interactive 3D concept model of the vessel. Drag, use the left and right arrow keys, or the view buttons to turn it."></canvas>
+                <img class="viewer-fallback" src="assets/dd/img/s3_cutout_1280.webp" alt="Concept rendering of the vessel" loading="lazy" decoding="async" hidden>
                 <div class="viewer-copy">
-                    <p class="kicker"><span>↻</span> Interactive concept model</p>
-                    <h2>Turn it.<br><em>Catch the light.</em></h2>
-                    <p class="viewer-hint">Drag to rotate <i aria-hidden="true"></i> move across the surface to move the sun</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- SCENE 04 · macro cinematography -->
-        <section class="macro" id="macro" aria-labelledby="macro-title">
-            <div class="macro-push">
-                <div class="macro-frame">
-                    <div class="macro-media">
-                        <img src="assets/dd/video/dd_macro_pushin_1280x720_poster.webp" width="1280" height="720" alt="Macro concept rendering of the vessel's sensor dome on a polished metal deck" decoding="async">
-                        <div class="video-slot" data-slot="macro"></div>
+                    <p class="kicker"><span>↻</span> Explore the model</p>
+                    <h2>Turn the<br><em>vessel.</em></h2>
+                    <p class="lede">A live 3D model of our concept’s exterior. Drag to rotate it, or pick a view.</p>
+                    <div class="view-chips" role="group" aria-label="Viewing angle">
+                        <button type="button" data-yaw="-0.55" aria-pressed="true">Three-quarter</button>
+                        <button type="button" data-yaw="3.1416" aria-pressed="false">Bow</button>
+                        <button type="button" data-yaw="1.5708" aria-pressed="false">Starboard</button>
+                        <button type="button" data-yaw="0" aria-pressed="false">Stern</button>
+                        <button type="button" data-yaw="-1.5708" aria-pressed="false">Port</button>
                     </div>
-                    <div class="macro-vignette" aria-hidden="true"></div>
+                    <p class="viewer-note">Concept model · exterior only · not demonstrated performance</p>
                 </div>
-                <div class="macro-title">
-                    <p class="kicker"><span>04</span> Detail</p>
-                    <h2 id="macro-title">Precision<br>in every <em>layer.</em></h2>
-                </div>
-                <p class="macro-cap">Sensor dome<br><small>Macro render · illustrative</small></p>
-            </div>
-
-            <div class="macro-collage">
-                <figure class="shard shard-b" data-speed="-0.12">
-                    <div class="shard-img"><img src="assets/dd/img/s5_macro_b_1280.webp" srcset="assets/dd/img/s5_macro_b_1280.webp 1280w, assets/dd/img/s5_macro_b_2560.webp 2560w" sizes="(max-width: 800px) 100vw, 70vw" alt="Macro concept rendering of a cobalt arch meeting the polished deck, covered in water droplets" loading="lazy" decoding="async"></div>
-                    <figcaption>Cobalt arch meets deck<br><small>Macro render · illustrative</small></figcaption>
-                </figure>
-                <figure class="shard shard-c" data-speed="0.18">
-                    <div class="shard-img"><img src="assets/dd/img/s5_macro_c_1280.webp" srcset="assets/dd/img/s5_macro_c_1280.webp 1280w, assets/dd/img/s5_macro_c_2560.webp 2560w" sizes="(max-width: 800px) 80vw, 42vw" alt="Macro concept rendering of the bow edge catching sunlight, with fine water droplets" loading="lazy" decoding="async"></div>
-                    <figcaption>Bow edge<br><small>Macro render · illustrative</small></figcaption>
-                </figure>
+                <p class="drag-hint" aria-hidden="true"><span>←</span> Drag to rotate <span>→</span></p>
             </div>
         </section>
 
@@ -169,7 +142,7 @@
                 <canvas class="fx fx-caustic" data-fx="depth-caustic" aria-hidden="true"></canvas>
                 <div class="depth-surface-band" aria-hidden="true"></div>
                 <div class="depth-above">
-                    <p class="kicker"><span>05</span> Above and below</p>
+                    <p class="kicker"><span>04</span> Above and below</p>
                     <h2 id="depth-title">Above the<br><em>ordinary.</em></h2>
                 </div>
                 <div class="depth-below">
@@ -182,8 +155,7 @@
         </section>
 
         <section class="closing" id="closing">
-            <div class="closing-sea" aria-hidden="true"></div>
-            <img class="closing-vessel" src="assets/dd/img/s3_cutout_c_1280.webp" srcset="assets/dd/img/s3_cutout_c_1280.webp 1280w, assets/dd/img/s3_cutout_c_2560.webp 2560w" sizes="(max-width: 800px) 90vw, 46vw" alt="Concept rendering of the vessel seen head-on" loading="lazy" decoding="async">
+            <img class="closing-bg" src="assets/dd/img/s3_product_1280.webp" srcset="assets/dd/img/s3_product_1280.webp 1280w, assets/dd/img/s3_product_2560.webp 2560w" sizes="100vw" alt="Concept rendering of the vessel on open water" loading="lazy" decoding="async">
             <div class="closing-copy">
                 <p class="kicker"><span>↗</span> Why it matters</p>
                 <h2>Why this platform.<br><em>Why now.</em></h2>

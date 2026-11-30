@@ -20,22 +20,30 @@
     --metal-mid: var(--brand-silver);
     --metal-light: color-mix(in srgb, var(--brand-silver) 40%, #fff);
 
-    --sea: color-mix(in srgb, var(--accent-deep) 55%, var(--bg-primary));
-    --abyss: color-mix(in srgb, var(--bg-primary) 82%, var(--accent-deep));
-    --sky: color-mix(in srgb, var(--accent-light) 30%, #dfe6ee);
+    /* daylight surfaces: deep cobalt fields and pale silver-sky paper. No near-black navy fields. */
+    --cobalt-field: color-mix(in srgb, var(--accent-deep) 90%, var(--bg-primary));
+    --cobalt-field-2: color-mix(in srgb, var(--accent-primary) 32%, var(--accent-deep));
+    --paper: color-mix(in srgb, var(--accent-light) 9%, #eef2f6);
+    --paper-2: color-mix(in srgb, var(--accent-light) 26%, #e1e8f0);
+    --ink: var(--bg-primary);
+    --abyss: var(--cobalt-field);
+    --sea: var(--cobalt-field);
+    --sky: var(--paper-2);
     --gutter: clamp(22px, 5vw, 92px);
     --font-display: 'Syncopate', 'Arial Black', Helvetica, sans-serif;
     --font-body: 'Manrope', 'Helvetica Neue', Helvetica, Arial, sans-serif;
     --ease: cubic-bezier(.2, .7, .15, 1);
     /* polished silver: mostly mid-grey metal, with a few narrow specular bands (white only as a highlight) */
-    --chrome: linear-gradient(100deg, #e4e9ef 0%, #a3aeba 13%, #dde3ea 26%, #7f8b99 43%, #d3dae2 56%, #98a4b1 71%, #e9edf2 85%, #b4bec9 100%);
+    --metal: linear-gradient(100deg, #e4e9ef 0%, #a3aeba 13%, #dde3ea 26%, #7f8b99 43%, #d3dae2 56%, #98a4b1 71%, #e9edf2 85%, #b4bec9 100%);
+    --chrome: var(--metal);
+    --chrome-ink: linear-gradient(100deg, color-mix(in srgb, var(--ink) 92%, var(--accent-deep)) 0%, color-mix(in srgb, var(--accent-deep) 80%, var(--ink)) 48%, color-mix(in srgb, var(--ink) 92%, var(--accent-deep)) 100%);
     --chrome-bright: linear-gradient(100deg, #f1f4f8 0%, #bcc6d1 18%, #eef2f6 34%, #a2adba 52%, #e6ebf0 70%, #c5ced8 100%);
     --chrome-cobalt: linear-gradient(100deg, var(--accent-light) 0%, color-mix(in srgb, var(--accent-light) 55%, #fff) 28%, var(--accent-primary) 62%, var(--accent-light) 100%);
 }
 
 * { box-sizing: border-box; }
-html { background: var(--abyss); }
-body { margin: 0; background: var(--abyss); color: var(--text-primary); font-family: var(--font-body); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+html { background: var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--text-primary); font-family: var(--font-body); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; }
 img, canvas, video, svg { display: block; }
@@ -43,51 +51,56 @@ img, canvas, video, svg { display: block; }
 .sr-only, .skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .skip-link:focus { position: fixed; top: 10px; left: 10px; z-index: 200; background: #fff; color: #000; padding: 12px; }
 
+/* surfaces. Dark (cobalt) is the default; .on-paper re-points the type tokens so every component reads correctly on light. */
+.on-paper { --text-primary: var(--ink); --text-secondary: color-mix(in srgb, var(--ink) 74%, var(--paper)); --accent-light: var(--accent-deep); --chrome: var(--chrome-ink); --chrome-cobalt: linear-gradient(100deg, var(--accent-deep), var(--accent-primary) 55%, var(--accent-deep)); background: var(--paper); color: var(--text-primary); }
+.on-paper-2 { background: linear-gradient(180deg, var(--paper), var(--paper-2)); }
+.on-cobalt { background: linear-gradient(180deg, var(--cobalt-field), var(--cobalt-field-2)); color: var(--text-primary); }
+
 /* ——— type ——— */
-.kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 22px; font: 700 10px/1 var(--font-display); letter-spacing: .26em; text-transform: uppercase; color: var(--text-primary); text-shadow: 0 1px 12px rgba(3, 10, 24, .7); }
-.kicker span { display: inline-grid; place-items: center; min-width: 30px; height: 22px; padding: 0 7px; color: var(--text-on-light); background: var(--chrome); clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%); letter-spacing: 0; text-shadow: none; }
+.kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 22px; font: 700 10px/1 var(--font-display); letter-spacing: .26em; text-transform: uppercase; color: var(--text-primary); }
+.kicker span { display: inline-grid; place-items: center; min-width: 30px; height: 22px; padding: 0 7px; color: var(--text-on-light); background: var(--metal); clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%); letter-spacing: 0; text-shadow: none; }
 .kicker i { width: 4px; height: 4px; background: var(--accent-light); transform: rotate(45deg); }
-h1, h2 { margin: 0 0 28px; font: 700 clamp(26px, 4.3vw, 70px)/1.05 var(--font-display); letter-spacing: -.01em; text-transform: uppercase; color: transparent; background: var(--chrome); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 2px 12px rgba(3, 10, 24, .55)); }
+h1, h2 { margin: 0 0 28px; font: 700 clamp(26px, 4.3vw, 70px)/1.05 var(--font-display); letter-spacing: -.01em; text-transform: uppercase; color: transparent; background: var(--chrome); -webkit-background-clip: text; background-clip: text; }
 h1 em, h2 em, .chrome-text { font-style: normal; font-weight: 400; background: var(--chrome-cobalt); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.lede { max-width: 50ch; margin: 0 0 32px; font-size: clamp(15px, 1.2vw, 18px); font-weight: 500; line-height: 1.7; color: var(--text-primary); text-shadow: 0 1px 18px rgba(3, 10, 24, .75); }
+.lede { max-width: 50ch; margin: 0 0 32px; font-size: clamp(15px, 1.2vw, 18px); font-weight: 500; line-height: 1.7; color: var(--text-primary); }
 .text-link { position: relative; display: inline-flex; align-items: center; gap: 14px; padding: 14px 0; font: 700 10px/1 var(--font-display); letter-spacing: .24em; text-transform: uppercase; color: var(--text-primary); }
 .text-link::after { content: ''; position: absolute; left: 0; bottom: 6px; height: 1px; width: 100%; background: currentColor; transform-origin: left; transition: transform .6s var(--ease); }
 .text-link:hover::after { transform: scaleX(.25); }
-.text-link span { display: inline-grid; place-items: center; width: 26px; height: 26px; color: var(--text-on-light); background: var(--chrome); clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); transition: transform .4s var(--ease); }
+.text-link span { display: inline-grid; place-items: center; width: 26px; height: 26px; color: var(--text-on-light); background: var(--metal); clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); transition: transform .4s var(--ease); }
 .text-link:hover span { transform: translate(3px, -3px); }
 
 /* primary call to action: a polished silver plate with a cobalt tab */
 .cta { position: relative; display: inline-flex; align-items: stretch; margin-top: 8px; font: 700 11px/1 var(--font-display); letter-spacing: .22em; text-transform: uppercase; color: var(--text-on-light); }
-.cta span { padding: 20px 28px 20px 30px; background: var(--chrome); background-size: 260% 100%; clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%, 0 14px); transition: background-position .8s var(--ease); box-shadow: inset 0 1px 0 rgba(255,255,255,.6); }
+.cta span { padding: 20px 28px 20px 30px; background: var(--metal); background-size: 260% 100%; clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%, 0 14px); transition: background-position .8s var(--ease); box-shadow: inset 0 1px 0 rgba(255,255,255,.6); }
 .cta b { display: grid; place-items: center; width: 62px; margin-left: 3px; color: var(--text-on-accent); background: var(--accent-primary); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%); font-size: 18px; transition: transform .5s var(--ease), background .3s; }
 .cta:hover span { background-position: 100% 0; }
 .cta:hover b { transform: translateX(4px); background: var(--accent-deep); }
 .cta--quiet span { background: none; color: var(--text-primary); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand-silver) 60%, transparent); clip-path: none; }
 
 /* ——— header ——— */
-.site-header { position: fixed; z-index: 50; top: 0; left: 0; width: 100%; padding: 22px var(--gutter); display: flex; justify-content: space-between; align-items: center; gap: 30px; pointer-events: none; transition: background .5s, padding .5s var(--ease), backdrop-filter .5s; }
+.site-header { position: fixed; z-index: 50; top: 0; left: 0; width: 100%; padding: 22px var(--gutter); display: flex; justify-content: space-between; align-items: center; gap: 30px; pointer-events: none; transition: background .5s, padding .5s var(--ease), box-shadow .5s; --hdr-ink: var(--ink); }
 .site-header > * { pointer-events: auto; }
-.site-header.is-solid { padding-block: 14px; background: linear-gradient(180deg, color-mix(in srgb, var(--bg-primary) 88%, transparent), color-mix(in srgb, var(--bg-primary) 55%, transparent)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-.brand-mark { display: flex; align-items: center; gap: 12px; font: 700 12px/1 var(--font-display); letter-spacing: .34em; color: transparent; background: var(--chrome-bright); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 1px 8px rgba(3, 10, 24, .7)); }
-.brand-mark i { width: 7px; height: 7px; background: var(--accent-light); transform: rotate(45deg); box-shadow: 0 0 10px var(--accent-primary); }
+.site-header.is-solid { padding-block: 14px; background: color-mix(in srgb, var(--paper) 90%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 color-mix(in srgb, var(--brand-silver) 50%, transparent); }
+/* production-style stacked wordmark: Helvetica Neue, heavy, tight; replaceable when a logo is chosen */
+.brand-mark { display: block; font: 900 13px/1.05 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: .1em; color: var(--hdr-ink); }
+.brand-mark span:first-child { display: block; font-size: 21px; letter-spacing: -.04em; }
+.brand-mark span:last-child { display: block; margin-top: 2px; font-size: 8.5px; letter-spacing: .22em; padding-left: 2px; }
 .site-nav { display: flex; align-items: center; gap: clamp(18px, 2.6vw, 44px); }
-.site-nav a { font: 800 10px/1 var(--font-body); letter-spacing: .18em; text-transform: uppercase; color: var(--text-primary); text-shadow: 0 1px 12px rgba(3, 10, 24, .75); position: relative; padding: 8px 0; }
-.site-nav a:not(.nav-contact)::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--accent-light); transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease); }
+.site-nav a { font: 800 10px/1 var(--font-body); letter-spacing: .18em; text-transform: uppercase; color: var(--hdr-ink); position: relative; padding: 8px 0; }
+.site-nav a:not(.nav-contact)::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent-primary); transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease); }
 .site-nav a:not(.nav-contact):hover::after, .site-nav a[aria-current]::after { transform: scaleX(1); transform-origin: left; }
-.site-nav .nav-contact { padding: 13px 18px; color: var(--text-on-light); background: var(--chrome); background-size: 220% 100%; text-shadow: none; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); transition: background-position .7s var(--ease); }
+.site-nav .nav-contact { padding: 13px 18px; color: var(--text-on-light); background: var(--metal); background-size: 220% 100%; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); transition: background-position .7s var(--ease); box-shadow: inset 0 1px 0 rgba(255,255,255,.6); }
 .site-nav .nav-contact:hover { background-position: 100% 0; }
 .nav-contact span { margin-left: 8px; color: var(--accent-deep); }
 .menu-toggle { display: none; width: 44px; height: 44px; background: none; border: 0; cursor: pointer; position: relative; }
-.menu-toggle span:not(.sr-only) { position: absolute; left: 10px; right: 10px; height: 2px; background: var(--text-primary); transition: transform .4s var(--ease), top .4s var(--ease); }
+.menu-toggle span:not(.sr-only) { position: absolute; left: 10px; right: 10px; height: 2px; background: var(--hdr-ink); transition: transform .4s var(--ease), top .4s var(--ease); }
 .menu-toggle span:nth-child(1) { top: 17px; } .menu-toggle span:nth-child(2) { top: 25px; }
 .menu-toggle[aria-expanded="true"] span:nth-child(1) { top: 21px; transform: rotate(45deg); }
 .menu-toggle[aria-expanded="true"] span:nth-child(2) { top: 21px; transform: rotate(-45deg); }
 
-/* over full-bleed imagery the header gets a soft navy scrim so silver type stays legible */
-.site-header[data-transparent]::before { content: ''; position: absolute; inset: 0 0 -30px; z-index: -1; pointer-events: none; background: linear-gradient(180deg, color-mix(in srgb, var(--bg-primary) 60%, transparent), transparent); }
 
 /* ——— page wipe ——— */
-.page-wipe { position: fixed; inset: 0; z-index: 300; pointer-events: none; background: var(--chrome); background-size: 300% 100%; clip-path: polygon(0 0, 0 0, -18% 100%, -18% 100%); }
+.page-wipe { position: fixed; inset: 0; z-index: 300; pointer-events: none; background: var(--metal); background-size: 300% 100%; clip-path: polygon(0 0, 0 0, -18% 100%, -18% 100%); }
 .page-wipe::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, var(--accent-primary) 41%, var(--accent-primary) 47%, transparent 48%); }
 .is-leaving .page-wipe { animation: wipe-in .55s var(--ease) forwards; }
 .is-entering .page-wipe { animation: wipe-out .7s var(--ease) forwards; }
@@ -105,8 +118,9 @@ h1 em, h2 em, .chrome-text { font-style: normal; font-weight: 400; background: v
 
 @media (max-width: 900px) {
     .menu-toggle { display: block; position: relative; z-index: 2; }
-    .site-nav { position: fixed; inset: 0; flex-direction: column; justify-content: center; gap: 22px; background: linear-gradient(160deg, var(--accent-deep), var(--bg-primary)); clip-path: circle(0 at calc(100% - 44px) 44px); transition: clip-path .7s var(--ease); pointer-events: none; }
-    .site-nav a { font-size: 15px; }
+    .site-nav { position: fixed; inset: 0; flex-direction: column; justify-content: center; gap: 22px; background: linear-gradient(160deg, var(--accent-primary), var(--accent-deep)); clip-path: circle(0 at calc(100% - 44px) 44px); transition: clip-path .7s var(--ease); pointer-events: none; }
+    .site-nav a { font-size: 15px; color: #eaf1fa; }
+    .menu-toggle[aria-expanded="true"] span:not(.sr-only) { background: #eaf1fa; }
     .site-nav.is-open { clip-path: circle(150% at calc(100% - 44px) 44px); pointer-events: auto; }
     .site-footer { grid-template-columns: 1fr; }
     .footer-nav { justify-content: flex-start; }

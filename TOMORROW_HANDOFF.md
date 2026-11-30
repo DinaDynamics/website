@@ -25,8 +25,8 @@ The GitHub repository is **public**, so everything tracked in Git is world-reada
 
 1. **Applications page terminology.** "Applications" is a working title. Rename it in `js/site.config.js` (and the HTML fallbacks listed there).
 2. **Research claims.** Every figure on the Applications page is footnoted. Have someone re-read the sources before launch, especially: the 2026 Hormuz wording (CRS R45281), the RUSI commentary date, and the Navy DVIDS release.
-3. **Wave footage licence.** The hero sea is `assets/ocean-wave.mp4`, already on the production site. Confirm its licence for continued commercial use.
+3. **Hero footage.** Pexels free-licence clip (see `HOMEPAGE-NOTES.md`). A bespoke or licensed sea clip can replace it via `js/media.config.js`.
 4. **Contact form.** It composes a `mailto:` message. The earlier Formspree form had a placeholder ID and never worked. Swap in a hosted endpoint when ready (`js/contact.js`).
 5. **Team page.** It uses only verified copy (no names, credentials or partners). Portraits exist in `assets/` but are not used until approved names and roles are supplied.
-6. **Render requests** (see the session summary): configuration renders for the common-platform section, a clean macro without the star flare, and a replacement for the reveal portrait still.
+6. **Render requests** (see the session summary): configuration renders for the common-platform section, a clean macro without the star flare, and a replacement for the reveal portrait still (the macro scene is currently removed).
 7. Test on real devices (mobile Safari, mid-range Android). Only desktop and emulated mobile Chrome were used.

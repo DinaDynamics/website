@@ -3,22 +3,16 @@
 // `mode`: 'loop' = plays continuously while on screen · 'play' = plays once when the scene arrives · 'scrub' = scroll-seeked.
 
 export const MEDIA = {
-  // Opening ocean. Real wave footage (the sea of the current production site), graded and lit in CSS/WebGL.
+  // Opening ocean: real daylight sea footage with natural sun glitter (Pexels, free licence; see HOMEPAGE-NOTES.md), graded to the palette in the file.
   hero: {
-    mp4: 'assets/dd/video/dd_ocean_loop_1280x720.mp4',
-    poster: 'assets/dd/video/dd_ocean_loop_1280x720_poster.webp'
+    mp4: 'assets/dd/video/dd_sun_ocean_loop_1280x720.mp4',
+    poster: 'assets/dd/video/dd_sun_ocean_loop_1280x720_poster.webp'
   },
   // Corrected vessel reveal: low sweep from stern quarter to bow quarter (6 s, no baked-in star flares).
   reveal: { video: {
     mp4: 'assets/dd/video/dd_vessel_reveal_1280x720.mp4',
     poster: 'assets/dd/video/dd_vessel_reveal_1280x720_poster.webp',
     mode: 'play'
-  } },
-  // Corrected macro push-in on the sensor dome (4 s).
-  macro: { video: {
-    mp4: 'assets/dd/video/dd_macro_pushin_1280x720.mp4',
-    poster: 'assets/dd/video/dd_macro_pushin_1280x720_poster.webp',
-    mode: 'scrub'
   } },
   orbit: {
     frames: 96,

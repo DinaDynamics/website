@@ -31,8 +31,6 @@ const makeFx = (key, options) => {
     if (fx) fxs[key] = fx;
     return fx;
 };
-const glint = makeFx('wave', { ...WATER_LIGHT.glint, scale: 0.5 });
-glint?.setSource(waveVideo);
 makeFx('depth-caustic', WATER_LIGHT.caustic);
 if (['localhost', '127.0.0.1'].includes(location.hostname)) window.__ddFx = fxs; // dev only: tune WATER_LIGHT live from the console
 
@@ -43,7 +41,7 @@ const startOrbit = () => orbit.start(reduced || navigator.connection?.saveData);
 const whenIdle = cb => (window.requestIdleCallback ? requestIdleCallback(cb, { timeout: 1500 }) : setTimeout(cb, 400));
 if (document.readyState === 'complete') whenIdle(startOrbit); else window.addEventListener('load', () => whenIdle(startOrbit));
 
-/* ——— corrected video slots (reveal, macro) ———
+/* ——— corrected video slots (reveal) ———
    Configured in js/media.config.js; the poster still stays underneath as the fallback. */
 function mountVideoSlot(name) {
     const config = MEDIA[name]?.video;
@@ -70,7 +68,6 @@ function mountVideoSlot(name) {
     };
 }
 const revealVideo = mountVideoSlot('reveal');
-const macroVideo = mountVideoSlot('macro');
 
 /* ——— pointer-driven light and parallax ——— */
 const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -93,13 +90,12 @@ function initScenes() {
 
     /* intro */
     const intro = gsap.timeline({ defaults: { ease: 'power3.out' }, delay: 0.15 });
-    intro.from('.hero-topline', { opacity: 0, y: -14, duration: 1.1 }, 0)
-        .fromTo('.wm-line', { clipPath: 'inset(-20% 100% -20% -2%)' }, { clipPath: 'inset(-20% -6% -20% -2%)', duration: 1.6, ease: 'power4.inOut' }, 0.15)
-        .from('.wordmark', { scale: 1.08, filter: 'blur(14px)', duration: 1.8 }, 0.1)
+    intro.from('.hero-eyebrow', { opacity: 0, x: -20, duration: 1 }, 0)
+        .from('.hero-wordmark span', { opacity: 0, y: 40, duration: 1.4, stagger: 0.14, ease: 'power4.out' }, 0.1)
         .fromTo(sheenState, { v: 0 }, { v: 0.62, duration: 2.4, ease: 'power2.inOut' }, 0.2)
-        .from('.hero-tagline', { opacity: 0, y: 18, duration: 1.2 }, 1.1)
+        .from('.hero-description, .hero-action', { opacity: 0, y: 18, duration: 1.1, stagger: 0.15 }, 0.9)
         .from('.scroll-cue', { opacity: 0, duration: 1 }, 1.6)
-        .from('.site-header > *', { opacity: 0, y: -12, duration: 1, stagger: 0.1 }, 0.6);
+        .from('.site-header > *', { opacity: 0, y: -12, duration: 1, stagger: 0.1 }, 0.4);
 
     /* shared ticker: pointer smoothing, sheen, reveal edge undulation, orbit frames */
     const edge = { p: 0 };
@@ -161,8 +157,8 @@ function initScenes() {
         }
     });
     openTl
-        .to('.hero-topline, .hero-tagline, .scroll-cue', { opacity: 0, y: -30, duration: 1, ease: 'power2.in' }, 0)
-        .to('.wordmark', { scale: 1.9, opacity: 0, yPercent: -12, filter: 'blur(10px)', duration: 2.4, ease: 'power2.in' }, 0.1)
+        .to('.hero-eyebrow, .hero-description, .hero-action, .scroll-cue', { opacity: 0, y: -30, duration: 1, ease: 'power2.in' }, 0)
+        .to('.hero-wordmark', { scale: 1.5, opacity: 0, xPercent: -6, duration: 2.2, ease: 'power2.in' }, 0.1)
         .fromTo('.layer-wave .parallax', { '--s': 1 }, { '--s': 1.3, duration: 5.2 }, 0)
         .fromTo('.layer-reveal .parallax', { '--s': 1.35, '--tx': '0%' }, { '--s': 1.16, '--tx': '7.5%', duration: 5, ease: 'power2.out' }, 1.6)
         .to(edge, { p: 1, duration: 3.6, ease: 'power1.inOut' }, 1.5)
@@ -206,28 +202,6 @@ function initScenes() {
 
     initViewer();
 
-    /* scene 04 · macro */
-    const mediaTl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { id: 'macro', trigger: '.macro-push', start: 'top top', end: '+=170%', scrub: 0.8, pin: true, anticipatePin: 1,
-        onEnter: () => macroVideo?.enter(), onLeaveBack: () => macroVideo?.leave(), onUpdate: self => macroVideo?.progress(self.progress) } });
-    mediaTl
-        .fromTo('.macro-media', { scale: 1.0 }, { scale: macroVideo ? 1.1 : 1.75 }, 0)
-        .fromTo('.macro-title', { yPercent: 12, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.25, ease: 'power2.out' }, 0)
-        .to('.macro-title', { yPercent: -18, opacity: 0, duration: 0.25, ease: 'power2.in' }, 0.75)
-        .fromTo('.macro-cap', { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.2 }, 0.3)
-        .to('.macro-cap', { opacity: 0, duration: 0.2 }, 0.8);
-
-    const collage = $('.macro-collage');
-    $$('[data-speed]', collage).forEach(el => {
-        const speed = parseFloat(el.dataset.speed);
-        gsap.fromTo(el, { y: () => -speed * innerHeight * 0.9 }, { y: () => speed * innerHeight * 0.9, ease: 'none', scrollTrigger: { trigger: collage, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
-    });
-    [['.shard-b .shard-img', 'polygon(0% 0%,0% 7%,0% 100%,0% 86%)', 'polygon(0% 0%,100% 7%,93% 100%,0% 86%)', 'top 82%', 'top 30%'],
-     ['.shard-c .shard-img', 'polygon(100% 0%,100% 0%,100% 92%,100% 100%)', 'polygon(10% 0%,100% 0%,100% 92%,0% 100%)', 'top 88%', 'top 38%']].forEach(([sel, from, to, start, end]) => {
-        const el = $(sel);
-        gsap.fromTo(el, { clipPath: from }, { clipPath: to, ease: 'power2.inOut', scrollTrigger: { trigger: el, start, end, scrub: 0.6 } });
-        gsap.fromTo($('img', el), { scale: 1.35 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
-    });
-
     /* scene 05 · through the surface */
     const depthStage = $('.depth-stage');
     const cam = $('.depth-cam');
@@ -264,7 +238,7 @@ function initScenes() {
     ScrollTrigger.create({ id: 'depth', trigger: depthStage, start: 'top top', end: '+=320%', pin: true, anticipatePin: 1, scrub: 0.6, onRefreshInit: measureDepth, onUpdate: self => applyDepth(self.progress) });
 
     /* closing */
-    gsap.fromTo('.closing-vessel', { y: 140, rotate: -2.5 }, { y: -40, rotate: 1.5, ease: 'none', scrollTrigger: { trigger: '.closing', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+    gsap.fromTo('.closing-bg', { yPercent: -6, scale: 1.08 }, { yPercent: 4, scale: 1.0, ease: 'none', scrollTrigger: { trigger: '.closing', start: 'top bottom', end: 'bottom bottom', scrub: true } });
     gsap.from('.closing-copy > *', { opacity: 0, y: 40, duration: 1, stagger: 0.12, ease: 'power3.out', scrollTrigger: { trigger: '.closing-copy', start: 'top 85%' } });
 
     /* scene rail */
@@ -274,7 +248,6 @@ function initScenes() {
         wave: () => 0,
         reveal: () => { const st = openST(); return st.start + (st.end - st.start) * 0.58; },
         product: () => ScrollTrigger.getById('product').start,
-        macro: () => ScrollTrigger.getById('macro').start,
         depth: () => ScrollTrigger.getById('depth').start
     };
     railLinks.forEach(link => link.addEventListener('click', e => { e.preventDefault(); window.scrollTo({ top: targets[link.dataset.sceneLink](), behavior: 'smooth' }); }));
@@ -288,7 +261,6 @@ function initScenes() {
             let key = 'wave';
             if (y > st.start + (st.end - st.start) * 0.3) key = 'reveal';
             if (y > ScrollTrigger.getById('product').start - innerHeight * 0.4) key = 'product';
-            if (y > ScrollTrigger.getById('macro').start - innerHeight * 0.5) key = 'macro';
             if (y > ScrollTrigger.getById('depth').start - innerHeight * 0.5) key = 'depth';
             if (key !== currentScene) { currentScene = key; railLinks.forEach(l => l.classList.toggle('is-active', l.dataset.sceneLink === key)); }
             root.style.setProperty('--page-progress', self.progress.toFixed(3));
@@ -307,7 +279,13 @@ function initViewer() {
     const fallback = $('.viewer-fallback');
     let api = null;
     let loading = false;
-    const fail = () => { canvas.hidden = true; fallback.hidden = false; };
+    const chips = $$('.view-chips button');
+    chips.forEach(chip => chip.addEventListener('click', () => {
+        chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+        viewerEl.classList.add('is-used');
+        api?.turnTo(parseFloat(chip.dataset.yaw));
+    }));
+    const fail = () => { canvas.hidden = true; fallback.hidden = false; $('.view-chips').hidden = true; $('.drag-hint').hidden = true; };
     const load = async () => {
         if (loading) return;
         loading = true;
@@ -315,7 +293,7 @@ function initViewer() {
             const probe = document.createElement('canvas');
             if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) throw new Error('WebGL unavailable');
             const { createViewer } = await import('./js/viewer.js');
-            api = await createViewer(canvas);
+            api = await createViewer(canvas, { onInteract: () => { viewerEl.classList.add('is-used'); chips.forEach(c => c.setAttribute('aria-pressed', 'false')); } });
             api.setActive(visible);
             if (reduced) api.renderOnce();
         } catch (error) {
