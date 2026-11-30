@@ -13,6 +13,29 @@ export function applyTheme(name = 'electric-cobalt') {
   const theme = THEMES[name] || THEMES['electric-cobalt'];
   const root = document.documentElement;
   root.dataset.theme = theme.id;
-  Object.entries({ '--brand-silver': theme.silver, '--bg-primary': theme.darkBg, '--accent-deep': theme.deepBlue, '--accent-primary': theme.accentPrimary, '--accent-light': theme.accentLight }).forEach(([key, value]) => root.style.setProperty(key, value));
+  Object.entries({
+    '--brand-silver': theme.silver,
+    '--bg-primary': theme.darkBg,
+    '--accent-deep': theme.deepBlue,
+    '--accent-primary': theme.accentPrimary,
+    '--accent-light': theme.accentLight,
+    // Semantic tokens derived from the five core values. Components and shaders read these, never raw hex.
+    '--text-primary': '#FFFFFF',
+    '--text-on-light': theme.darkBg,
+    '--text-on-accent': '#FFFFFF',
+    '--glitter-base': theme.silver,
+    '--glitter-highlight': '#FFFFFF',
+    '--glow-primary': theme.accentLight,
+    '--metal-dark': `color-mix(in srgb, ${theme.silver} 38%, ${theme.deepBlue})`,
+    '--metal-mid': theme.silver,
+    '--metal-light': `color-mix(in srgb, ${theme.silver} 40%, #FFFFFF)`
+  }).forEach(([key, value]) => root.style.setProperty(key, value));
   return theme;
+}
+
+// Palette values for WebGL uniforms, as [r, g, b] in 0..1. Re-read after applyTheme().
+export function themeColors(name = document.documentElement.dataset.theme) {
+  const theme = THEMES[name] || THEMES['electric-cobalt'];
+  const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
+  return { silver: rgb(theme.silver), navy: rgb(theme.darkBg), deep: rgb(theme.deepBlue), accent: rgb(theme.accentPrimary), light: rgb(theme.accentLight) };
 }

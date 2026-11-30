@@ -1,0 +1,8 @@
+.DS_Store
+.playwright-mcp/
+node_modules/
+dist/
+
+# Internal render working files (Blender, CAD, EXR masters, raw frames, scripts, handoff notes).
+# Only curated, optimized web assets are copied from the renders' public/ folder into assets/dd/.
+assets/DinaDynamics_Renders/

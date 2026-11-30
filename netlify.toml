@@ -1,23 +1,26 @@
 # Dina Dynamics — Netlify Configuration
 
-# Build settings (plain HTML/CSS/JS, no build step needed)
+# The public site is assembled from an explicit allowlist (scripts/build-public.mjs) and audited for
+# internal files. Only ./dist is published; the repository root is never deployed directly.
 [build]
-  publish = "."
-  command = ""
+  publish = "dist"
+  command = "node scripts/build-public.mjs"
 
-# Redirect rules: block access to internal and development folders
-[[redirects]]
-  from = "/internal/*"
-  to = "/.netlify/functions/not-found"
-  status = 404
-  force = true
-
-[[redirects]]
-  from = "/design-playground/*"
-  to = "/.netlify/functions/not-found"
-  status = 404
-  force = true
-
-# Optional: Enable gzip compression for optimal performance
 [build.environment]
-  NODE_ENV = "production"
+  NODE_VERSION = "20"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/assets/dd/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

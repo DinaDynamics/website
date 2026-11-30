@@ -1,0 +1,4 @@
+GSAP and ScrollTrigger (gsap@3) - https://gsap.com/standard-license
+Three.js r170 (MIT) - ./three/LICENSE
+DRACO decoder (Apache-2.0) - google/draco via three.js examples
+Fonts: Syncopate and Manrope, SIL OFL 1.1 - see assets/fonts/LICENSE-*.txt
