@@ -11,14 +11,3 @@ export const WATER_LIGHT = {
   // twinkle: 0 = steady, 1 = each facet flashes at its own seeded phase.
   sparkle: { glint: 6, tightness: 45, streak: 4, slope: 8, foamMask: 0.35, sun: [0.64, 1.2], horizon: 0.84, twinkle: 1 }
 };
-
-// Parameters for the real-time vessel material (js/viewer.js).
-export const VESSEL_MATERIAL = {
-  envIntensity: 1.35,
-  sunIntensity: 3.0,
-  flakeScale: 38,
-  flakeStrength: 0.22,
-  sparkleStrength: 0.5,
-  chunkyRatio: 0,
-  clearcoat: 1
-};

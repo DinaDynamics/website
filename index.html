@@ -10,15 +10,12 @@
     <link rel="preload" href="assets/fonts/syncopate-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="site.css">
     <link rel="stylesheet" href="homepage.css">
-    <script type="importmap">
-    { "imports": { "three": "./vendor/three/three.module.min.js", "three-addons/": "./vendor/three/addons/" } }
-    </script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="page-wipe" aria-hidden="true"></div>
 
-    <header class="site-header" data-transparent data-transparent-until="#product">
+    <header class="site-header" data-clear>
         <!-- TEMPORARY WORDMARK: the logo is not final. Replace only the contents of .brand-mark. -->
         <a class="brand-mark" href="index.html" aria-label="Dina Dynamics home"><span>DINA</span><span>DYNAMICS</span></a>
         <nav class="site-nav" id="site-nav" aria-label="Main navigation">
@@ -59,6 +56,7 @@
                         <div class="video-slot" data-slot="reveal"></div>
                     </div>
                     <div class="reveal-grade" aria-hidden="true"></div>
+                    <div class="sun-grade" aria-hidden="true"></div>
                 </div>
 
                 <svg class="foam" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 1000">
@@ -69,9 +67,10 @@
                     <path class="foam-line" d=""/>
                 </svg>
                 <div class="sun-glare" aria-hidden="true"></div>
+                <div class="open-dip" aria-hidden="true"></div>
 
                 <div class="hero-copy">
-                    <p class="hero-eyebrow"><i aria-hidden="true"></i>The future moves through water</p>
+                    <p class="hero-eyebrow"><i aria-hidden="true"></i>WaveShift · autonomous hydrofoil trimaran</p>
                     <h1 class="hero-wordmark" aria-label="Dina Dynamics"><span class="wm-dina" aria-hidden="true">DINA</span><span class="wm-dynamics" aria-hidden="true">DYNAMICS</span></h1>
                     <div class="hero-description"><i aria-hidden="true"></i><p>Advanced maritime autonomy.<br>Engineered with purpose.</p></div>
                     <a class="hero-action" data-page="capabilities" href="capabilities.html">Explore capabilities <span aria-hidden="true">↗</span></a>
@@ -81,23 +80,24 @@
 
                 <div class="reveal-copy">
                     <p class="kicker"><span>02</span> WaveShift <i aria-hidden="true"></i> concept in development</p>
-                    <h2>Built for a<br><em>moving world.</em></h2>
-                    <p class="lede">Dina Dynamics is developing WaveShift, an autonomous hydrofoil platform for demanding maritime environments. Bringing together hydrodynamics, propulsion and autonomy, we are exploring a new approach to operations on the water.</p>
+                    <h2>Hull up.<br><em>Drag down.</em></h2>
+                    <p class="lede">WaveShift is our multirole hydrofoil trimaran USV. Its T-foils are designed to lift the hull clear of the water at speed, cutting drag and power demand. Hydrodynamics is where our engineering starts.</p>
                     <a class="cta" data-page="capabilities" href="capabilities.html"><span>One platform, multiple missions</span><b aria-hidden="true">↗</b></a>
                 </div>
             </div>
         </section>
 
-        <!-- SCENE 03 · scroll-controlled 360° orbit, then an interactive model -->
+        <!-- SCENE 03 · scroll-controlled 360° orbit -->
         <section class="product" id="product" aria-labelledby="product-title">
             <div class="orbit-stage">
                 <canvas class="orbit-canvas" role="img" aria-label="Scroll-controlled 360 degree concept rendering of the vessel"></canvas>
                 <div class="orbit-wash" aria-hidden="true"></div>
+                <div class="sun-grade orbit-sun" aria-hidden="true"></div>
 
                 <div class="orbit-title">
                     <p class="kicker"><span>03</span> The vessel</p>
-                    <h2 id="product-title">Designed from<br>the <em>water up.</em></h2>
-                    <p class="lede">WaveShift, our multirole hydrofoil trimaran USV concept, brings together T-shaped foils, hybrid-electric propulsion and integrated sensor payloads, with remote operator oversight at its core.</p>
+                    <h2 id="product-title">Engineered<br>around the <em>foil.</em></h2>
+                    <p class="lede">WaveShift pairs T-shaped foils with hybrid-electric propulsion and an integrated sensor payload, supervised by a remote human operator. Concept in development.</p>
                 </div>
 
                 <ol class="chapters">
@@ -111,26 +111,6 @@
                     <p>Concept visualization<br><small>Not demonstrated performance</small></p>
                 </div>
             </div>
-
-            <div class="viewer" id="viewer">
-                <div class="viewer-sea" aria-hidden="true"></div>
-                <canvas class="viewer-canvas" tabindex="0" role="img" aria-label="Interactive 3D concept model of the vessel. Drag, use the left and right arrow keys, or the view buttons to turn it."></canvas>
-                <img class="viewer-fallback" src="assets/dd/img/s3_cutout_1280.webp" alt="Concept rendering of the vessel" loading="lazy" decoding="async" hidden>
-                <div class="viewer-copy">
-                    <p class="kicker"><span>↻</span> Explore the model</p>
-                    <h2>Turn the<br><em>vessel.</em></h2>
-                    <p class="lede">A live 3D model of WaveShift’s exterior concept. Drag to rotate it, or pick a view.</p>
-                    <div class="view-chips" role="group" aria-label="Viewing angle">
-                        <button type="button" data-yaw="-0.55" aria-pressed="true">Three-quarter</button>
-                        <button type="button" data-yaw="3.1416" aria-pressed="false">Bow</button>
-                        <button type="button" data-yaw="1.5708" aria-pressed="false">Starboard</button>
-                        <button type="button" data-yaw="0" aria-pressed="false">Stern</button>
-                        <button type="button" data-yaw="-1.5708" aria-pressed="false">Port</button>
-                    </div>
-                    <p class="viewer-note">Concept model · exterior only · not demonstrated performance</p>
-                </div>
-                <p class="drag-hint" aria-hidden="true"><span>←</span> Drag to rotate <span>→</span></p>
-            </div>
         </section>
 
         <!-- SCENE 05 · through the water surface -->
@@ -141,13 +121,14 @@
                 </div>
                 <canvas class="fx fx-caustic" data-fx="depth-caustic" aria-hidden="true"></canvas>
                 <div class="depth-surface-band" aria-hidden="true"></div>
+                <div class="sun-grade depth-sun" aria-hidden="true"></div>
                 <div class="depth-above">
-                    <p class="kicker"><span>04</span> Above and below</p>
-                    <h2 id="depth-title">Above the<br><em>ordinary.</em></h2>
+                    <p class="kicker"><span>04</span> The waterline</p>
+                    <h2 id="depth-title">Where hull<br><em>meets water.</em></h2>
                 </div>
                 <div class="depth-below">
                     <p class="kicker"><span>↓</span> Beneath the surface</p>
-                    <p class="depth-line">Hydrodynamics, propulsion and autonomy, engineered around the water it moves through.</p>
+                    <p class="depth-line">T-foil, submerged hulls and docked AUVs: the engineering problem is the water itself.</p>
                     <a class="text-link" data-page="capabilities" href="capabilities.html">See the capabilities <span aria-hidden="true">↗</span></a>
                     <p class="note">Conceptual cutaway at a chosen waterline. Not a hydrostatic result or tested performance.</p>
                 </div>
@@ -155,11 +136,12 @@
         </section>
 
         <section class="closing" id="closing">
+            <div class="closing-veil" aria-hidden="true"></div>
             <img class="closing-bg" src="assets/dd/capabilities/formation_pano_1920.webp" srcset="assets/dd/capabilities/formation_pano_1920.webp 1920w, assets/dd/capabilities/formation_pano_3840.webp 3840w" sizes="100vw" alt="Concept rendering of three WaveShift configurations on open water" loading="lazy" decoding="async">
             <div class="closing-copy">
                 <p class="kicker"><span>↗</span> Capabilities</p>
                 <h2>One platform.<br><em>Multiple missions.</em></h2>
-                <p class="lede">The maritime environment is changing, and unmanned systems are changing with it. See the problem, our proposed solution and how one common platform can take on different missions.</p>
+                <p class="lede">One hull, interchangeable payload concepts. See the maritime problem, our proposed solution and the configurations WaveShift is designed around.</p>
                 <a class="cta" data-page="capabilities" href="capabilities.html"><span>Explore capabilities</span><b aria-hidden="true">↗</b></a>
             </div>
         </section>

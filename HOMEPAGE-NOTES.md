@@ -32,8 +32,7 @@ Use a server that disables caching while editing JS modules.
 | 01 Sea | Daylight sea footage with natural sun glitter, stacked DINA / DYNAMICS wordmark (production structure), silver type. |
 | 02 Reveal | A wavy mask rises and reveals the corrected reveal video (portrait screens keep the art-directed still). |
 | 03 Vessel | Scroll-scrubbed 96-frame orbit (`js/orbit.js`). |
-| 04 Model | Interactive GLB (`js/viewer.js`) with a plain-language intro, five view buttons and a drag hint. |
-| 05 Depth | Dive through the waterline with soft caustics. |
+| 04 Waterline | Dive through the waterline with soft caustics. |
 | Closing | Formation render of three WaveShift configurations with a link to Capabilities. |
 
 The macro video and collage were removed (the clip has a baked-in star flare). Fewer, stronger scenes.
@@ -42,7 +41,7 @@ The orbit (`js/orbit.js`) fetches compressed frames progressively but decodes on
 
 ## Capabilities page
 
-"One Platform. Multiple Missions." Sections: configuration selector (ocean renders, locked camera, five configurations), The Problem (three cited statements), Our Proposed Solution (WaveShift and hydrodynamics), Platform Versatility (studio frames wiped one module at a time while scrolling). Plain sticky positioning drives the scroll scenes; there is no scroll hijacking.
+"One Platform. Multiple Missions." Sections: configuration selector (ocean renders, locked camera, six payload concepts), The Maritime Problem (three cited statements, each with a design response), Our Proposed Solution (WaveShift and hydrodynamics), a closing note. Plain sticky positioning drives the cutaway; there is no scroll hijacking. Terminology: AAV (Autonomous Aerial Vehicle) and AUV (Autonomous Underwater Vehicle). The Torpedo payload is a *proposed* category with no CAD or render, so selecting it shows the common platform with an explicit "not yet modelled" label; it is never illustrated with AUV imagery.
 
 - Render sources: `assets/Capabilities/` is the full local render collection and is **git-ignored and never deployed**. `python3 scripts/prepare-capabilities-assets.py` copies an explicit allowlist of web exports into `assets/dd/capabilities/` (about 3.4 MB). The armed concept (`ocean_armed_*`) is the approved image from `internal_review/`, re-encoded to WebP; no EXR, PNG master, Blender file or CAD is copied.
 - Sun sparkle: `js/fx.js` with `WATER_LIGHT.sparkle`. The still render is treated as a height field, so glints sit on sun-facing wave slopes and each one flashes at its own seeded phase. A mask (`vessel_mask.webp`) keeps sparkle off the hull. Tune live on localhost with `window.__ddSparkle.setParams({ glint: 8 })`.
@@ -54,6 +53,11 @@ The orbit (`js/orbit.js`) fetches compressed frames progressively but decodes on
 The hero sea is real footage, so the glitter is real. It is graded to cobalt in the file (`assets/dd/video/dd_sun_ocean_loop_*`). The optional synthetic glint overlay in `js/fx.js` is off (`WATER_LIGHT.glint.glint = 0`); only the underwater caustics use it now.
 
 ## Colour and type
+
+Direction: bright Mediterranean daylight, rich cobalt water, premium neutral metal. Paper is warm sunlit stone (not icy blue-white), type on cobalt is warm white, the silver gradients are neutral grey with deep mid-tones for contrast, and a `--sun` amber accent replaces pale blue on small details. The renders' pale skies are graded to cobalt website-side (multiply gradients) and a soft-light sun grade is laid over them (`.sun-grade`, `.sunlight`). No frosted glass. Every homepage seam passes through the same cobalt field (`--enter`, `--veil`, `.open-dip`) so the scenes read as one presentation.
+
+Earlier, cooler treatment: see commits `202464e` and `6799ffc`.
+
 
 Bright daylight: pale sky-paper surfaces (`--paper`) and deep cobalt fields (`--cobalt-field`); no near-black navy. Scope a section with `.on-paper` or `.on-cobalt` and the type tokens re-point automatically (silver on cobalt, ink on paper). The header turns to a pale frosted bar after the hero. The wordmark (`.brand-mark`, `.hero-wordmark`) is a Helvetica Neue stack matching dinadynamics.com and is temporary. All values derive from `theme-config.js`; preview a palette on localhost with `?theme=deep-atlantic`.
 
@@ -84,4 +88,4 @@ node scripts/build-public.mjs --audit    # audit an existing dist/
 
 ## Third-party code and assets
 
-GSAP and ScrollTrigger (GSAP standard licence), Three.js r170 (MIT) and the Draco decoder (Apache-2.0) are vendored in `vendor/`. Syncopate and Manrope are SIL OFL fonts in `assets/fonts/`. Typography is provisional. Pexels licence terms are linked under Media.
+GSAP and ScrollTrigger (GSAP standard licence), Three.js r170 (MIT) and the are vendored in `vendor/`. Syncopate and Manrope are SIL OFL fonts in `assets/fonts/`. Typography is provisional. Pexels licence terms are linked under Media.

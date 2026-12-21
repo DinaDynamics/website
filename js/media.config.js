@@ -19,5 +19,4 @@ export const MEDIA = {
     path: index => `assets/dd/orbit/s3_product_orbit_${String(index).padStart(4, '0')}.webp`,
     degreesPerFrame: 3.75
   },
-  glb: 'assets/dd/glb/dina_trimaran_exterior.glb'
 };

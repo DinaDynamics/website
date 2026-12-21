@@ -35,7 +35,7 @@ addEventListener('keydown', event => { if (event.key === 'Escape' && menu?.class
 
 // Solid header once the page leaves the very top. The homepage keeps it transparent over its opening scenes
 // (data-transparent-until="#product") so the sea and the reveal stay uncovered; reduced motion always gets the solid bar.
-if (header) {
+if (header && !(header.hasAttribute('data-clear') && !reduced)) {
     const until = header.dataset.transparentUntil && document.querySelector(header.dataset.transparentUntil);
     const update = () => {
         const solid = until && !reduced ? until.getBoundingClientRect().top < 80 : scrollY > 40;

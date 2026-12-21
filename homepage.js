@@ -78,7 +78,6 @@ if (finePointer && !reduced) {
 if (reduced) {
     $$('.fx').forEach(c => c.dataset.static = '');
     window.addEventListener('load', () => { $$('canvas[data-fx]').forEach(c => fxs[c.dataset.fx]?.render(true)); });
-    initViewer();
 } else {
     gsap.registerPlugin(ScrollTrigger);
     initScenes();
@@ -158,7 +157,7 @@ function initScenes() {
     const openTl = gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: {
-            id: 'open', trigger: '.open', start: 'top top', end: '+=360%', scrub: 0.5, pin: '.open-stage', anticipatePin: 1,
+            id: 'open', trigger: '.open', start: 'top top', end: '+=340%', scrub: 0.5, pin: '.open-stage', anticipatePin: 1,
             onUpdate: self => {
                 const covered = edge.p >= 0.999;
                 openActive = self.progress < 1;
@@ -182,8 +181,8 @@ function initScenes() {
         .from('.reveal-copy > *', { opacity: 0, y: 46, duration: 1.2, stagger: 0.18, ease: 'power3.out' }, 5.2)
         .fromTo('.layer-reveal .parallax', { '--ty': '0%' }, { '--ty': '-2.5%', duration: 4.4 }, 5.6)
         .to({}, { duration: 1.2 }, 8.8)
-        .to('.reveal-copy', { opacity: 0, y: -30, duration: 0.8, ease: 'power2.in' }, 9.5)
-        .to({}, { duration: 0.2 }, 10.3);
+        .to('.reveal-copy', { opacity: 0, y: -30, duration: 0.9, ease: 'power2.in' }, 9.5)
+        .to('.open-dip', { opacity: 0.55, duration: 1.3, ease: 'power1.inOut' }, 9.7);
 
     /* scene 03 · scroll-controlled orbit */
     const chapters = $$('.chapter');
@@ -192,13 +191,14 @@ function initScenes() {
     const stage = $('.orbit-stage');
     const orbitTitle = $('.orbit-title');
     ScrollTrigger.create({
-        id: 'product', trigger: stage, start: 'top top', end: '+=360%', pin: true, anticipatePin: 1,
+        id: 'product', trigger: stage, start: 'top top', end: '+=340%', pin: true, anticipatePin: 1,
         onToggle: self => { orbitState.active = self.isActive; },
         onRefresh: self => { orbitState.active = self.isActive; },
         onUpdate: self => {
             const p = self.progress;
             orbit.setProgress(p);
             stage.style.setProperty('--orbit', p.toFixed(4));
+            stage.style.setProperty('--exit', (1 - smooth(0.93, 1, p)).toFixed(3));
             dialDeg.textContent = `${String(Math.round(p * (MEDIA.orbit.frames - 1) * MEDIA.orbit.degreesPerFrame)).padStart(3, '0')}°`;
             orbitTitle.style.opacity = 1 - smooth(0.06, 0.2, p);
             orbitTitle.style.transform = `translateY(${-p * 120}px)`;
@@ -213,8 +213,10 @@ function initScenes() {
     });
     ScrollTrigger.create({ trigger: stage, start: 'top bottom', end: 'bottom top', onToggle: self => { if (self.isActive) orbitState.active = true; } });
     orbit.tick(true);
+    // every seam passes through the same cobalt field: a scene fades out to it as the next one fades in from it
+    const fadeIn = (el, trigger, start) => ScrollTrigger.create({ trigger, start, end: 'top top', onUpdate: self => el.style.setProperty('--enter', smooth(0, 1, self.progress).toFixed(3)) });
+    fadeIn(stage, stage, 'top 100%');
 
-    initViewer();
 
     /* scene 05 · through the surface */
     const depthStage = $('.depth-stage');
@@ -250,10 +252,18 @@ function initScenes() {
         depthBelow.style.transform = `translateY(${(1 - o) * 40}px)`;
     }
     applyDepth(0);
-    ScrollTrigger.create({ id: 'depth', trigger: depthStage, start: 'top top', end: '+=240%', pin: true, anticipatePin: 1, scrub: 0.4, onRefreshInit: measureDepth, onUpdate: self => applyDepth(self.progress) });
+    ScrollTrigger.create({ id: 'depth', trigger: depthStage, start: 'top top', end: '+=240%', pin: true, anticipatePin: 1, scrub: 0.5, onRefreshInit: measureDepth, onUpdate: self => applyDepth(self.progress) });
 
-    /* closing */
-    gsap.fromTo('.closing-bg', { yPercent: -6, scale: 1.08 }, { yPercent: 4, scale: 1.0, ease: 'none', scrollTrigger: { trigger: '.closing', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+    fadeIn(depthStage, depthStage, 'top 100%');
+
+    /* closing: the vessel surfaces out of the depth */
+    const closing = $('.closing');
+    ScrollTrigger.create({ trigger: closing, start: 'top 100%', end: 'top 20%', onUpdate: self => closing.style.setProperty('--veil', (1 - smooth(0, 1, self.progress)).toFixed(3)) });
+    gsap.fromTo('.closing-bg', { yPercent: -6, scale: 1.08 }, { yPercent: 4, scale: 1.0, ease: 'none', scrollTrigger: { trigger: '.closing', start: 'top bottom', end: 'bottom bottom', scrub: 0.5 } });
+
+    /* the header stays clear and turns light over the cobalt scenes */
+    const header = $('.site-header');
+    ScrollTrigger.create({ trigger: '.open', start: () => `top+=${Math.round(innerHeight * 0.5)} top`, endTrigger: '.closing', end: 'top 70%', onToggle: self => header.classList.toggle('on-dark', self.isActive) });
     gsap.from('.closing-copy > *', { opacity: 0, y: 40, duration: 1, stagger: 0.12, ease: 'power3.out', scrollTrigger: { trigger: '.closing-copy', start: 'top 85%' } });
 
     /* scene rail */
@@ -288,38 +298,4 @@ function initScenes() {
 
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
     window.addEventListener('load', () => ScrollTrigger.refresh());
-}
-
-/* ——— interactive GLB, loaded when the section approaches ——— */
-function initViewer() {
-    const viewerEl = $('.viewer');
-    const canvas = $('.viewer-canvas');
-    const fallback = $('.viewer-fallback');
-    let api = null;
-    let loading = false;
-    const chips = $$('.view-chips button');
-    chips.forEach(chip => chip.addEventListener('click', () => {
-        chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
-        viewerEl.classList.add('is-used');
-        api?.turnTo(parseFloat(chip.dataset.yaw));
-    }));
-    const fail = () => { canvas.hidden = true; fallback.hidden = false; $('.view-chips').hidden = true; $('.drag-hint').hidden = true; };
-    const load = async () => {
-        if (loading) return;
-        loading = true;
-        try {
-            const probe = document.createElement('canvas');
-            if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) throw new Error('WebGL unavailable');
-            const { createViewer } = await import('./js/viewer.js');
-            api = await createViewer(canvas, { onInteract: () => { viewerEl.classList.add('is-used'); chips.forEach(c => c.setAttribute('aria-pressed', 'false')); } });
-            api.setActive(visible);
-            if (reduced) api.renderOnce();
-        } catch (error) {
-            console.warn('Interactive model unavailable, showing still:', error);
-            fail();
-        }
-    };
-    let visible = false;
-    new IntersectionObserver(entries => { visible = entries[0].isIntersecting; api?.setActive(visible); }, { rootMargin: '5% 0px' }).observe(viewerEl);
-    new IntersectionObserver((entries, io) => { if (entries[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '120% 0px' }).observe(viewerEl);
 }

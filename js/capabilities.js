@@ -13,15 +13,17 @@ const smooth = (a, b, v) => ease(clamp((v - a) / (b - a)));
 
 /* ——— 01 · configuration selector ——— */
 const CONFIGS = {
-    platform: { name: 'Common platform', detail: 'The shared core: hull, T-foil, sensor dome, satcom and an open mission bay.', tag: 'Concept visualization' },
-    uav: { name: 'Aerial', detail: 'A VTOL UAV on the deck cradle.', tag: 'Concept visualization' },
-    auv: { name: 'Underwater', detail: 'Two docked UUVs, outboard.', tag: 'Concept visualization' },
-    multirole: { name: 'Multirole', detail: 'Aerial and underwater modules together: the full unarmed configuration.', tag: 'Concept visualization' },
-    armed: { name: 'Armed · concept', detail: 'A concept study of an armed payload on the aerial module. Visualization only.', tag: 'Concept study only' }
+    platform: { name: 'Common platform', detail: 'The shared core: hull, T-foil, sensor dome, satcom and an open mission bay for interchangeable payloads.', tag: 'Concept visualization' },
+    aav: { name: 'AAV · Autonomous Aerial Vehicle', detail: 'A VTOL AAV on the deck cradle.', tag: 'Concept visualization' },
+    auv: { name: 'AUV · Autonomous Underwater Vehicle', detail: 'Two docked AUVs, outboard.', tag: 'Concept visualization' },
+    // No torpedo CAD or render exists: the proposal is stated in words and the common platform is shown, never a stand-in image.
+    torpedo: { name: 'Torpedo payload · proposed', detail: 'A proposed payload category, distinct from the AUV. No CAD or render exists yet, so the common platform is shown.', tag: 'Proposed · not yet modelled', frame: 'platform' },
+    multirole: { name: 'Multirole', detail: 'AAV and AUVs together: the full unarmed configuration.', tag: 'Concept visualization' },
+    armed: { name: 'Armed AAV · concept', detail: 'A concept study of an armed payload on the AAV. Visualization only.', tag: 'Concept study only' }
 };
 const ORDER = Object.keys(CONFIGS);
-const AUTO_ORDER = ORDER.slice(0, 4); // the armed study is only ever shown on request
-const AUTO_MS = 6000;
+const AUTO_ORDER = ['platform', 'aav', 'auv', 'multirole']; // the proposed and armed studies are only ever shown on request
+const AUTO_MS = 6500;
 
 const stage = $('[data-stage]');
 const frames = $$('.frame', stage);
@@ -39,8 +41,9 @@ function select(key, { auto = false } = {}) {
     const first = !current;
     current = key;
     stage.dataset.active = key;
+    const frameKey = CONFIGS[key].frame || key;
     frames.forEach(frame => {
-        const on = frame.dataset.cfg === key;
+        const on = frame.dataset.cfg === frameKey;
         frame.classList.toggle('is-on', on);
         frame.setAttribute('aria-hidden', String(!on));
     });
@@ -150,11 +153,6 @@ if (!reduced && matchMedia('(hover: hover) and (pointer: fine)').matches) {
 const problem = $('.problem');
 const pano = $('.solution-pano');
 const hydro = $('.hydro');
-const versa = $('[data-versa]');
-const versaFrames = $$('.vf', versa);
-const edge = $('.vf-edge', versa);
-const stepItems = $$('[data-versa-steps] li', versa);
-
 const drift = (el, strength) => {
     const r = el.getBoundingClientRect();
     if (r.bottom < -200 || r.top > innerHeight + 200) return;
@@ -170,28 +168,6 @@ function updateHydro() {
     hydro.classList.toggle('is-lit', p > 0.34);
 }
 
-let activeStep = -1;
-function updateVersa() {
-    const r = versa.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight) return;
-    const p = clamp(-r.top / (r.height - innerHeight));
-    const t = clamp((p - 0.05) / 0.9) * 3; // 0..3 across the three module changes
-    let edgeAt = -1, shown = 0;
-    versaFrames.forEach((frame, i) => {
-        if (!i) return;
-        const w = smooth(0.12, 0.88, t - (i - 1)); // each change holds briefly at both ends
-        frame.style.setProperty('--cut', `${((1 - w) * 100).toFixed(2)}%`);
-        if (w > 0.002 && w < 0.998) edgeAt = w;
-        if (w >= 0.5) shown = i;
-    });
-    edge.style.setProperty('--edge-o', edgeAt < 0 ? 0 : 1);
-    if (edgeAt >= 0) edge.style.setProperty('--edge', `${(edgeAt * 100).toFixed(2)}%`);
-    if (shown !== activeStep) {
-        activeStep = shown;
-        stepItems.forEach((item, i) => item.classList.toggle('is-active', i === shown));
-    }
-}
-
 if (!reduced) {
     let queued = false;
     const frame = () => {
@@ -199,7 +175,6 @@ if (!reduced) {
         drift(problem, 0.1);
         drift(pano, 0.05);
         updateHydro();
-        updateVersa();
     };
     const request = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
     addEventListener('scroll', request, { passive: true });
