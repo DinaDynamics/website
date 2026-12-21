@@ -15,7 +15,7 @@ npx netlify-cli deploy --dir dist --alias rebrand-dina-dynamics     # no --prod,
 
 ## Before merging to main
 
-`netlify.toml` publishes `dist/` (built by `scripts/build-public.mjs`) instead of the repository root. Merging changes how production is built. Do it only deliberately, after review, and confirm the deploy log shows the build audit passing. The public URLs also change: Development, Market and Technology are gone, and Applications is new (`/applications`). Consider redirects if old links matter.
+`netlify.toml` publishes `dist/` (built by `scripts/build-public.mjs`) instead of the repository root. Merging changes how production is built. Do it only deliberately, after review, and confirm the deploy log shows the build audit passing. The public URLs also change: Development, Market and Technology are gone, and Capabilities (`/capabilities`) is new; `/applications` redirects to it.
 
 ## What is public
 
@@ -23,10 +23,9 @@ The GitHub repository is **public**, so everything tracked in Git is world-reada
 
 ## Open items for review
 
-1. **Applications page terminology.** "Applications" is a working title. Rename it in `js/site.config.js` (and the HTML fallbacks listed there).
-2. **Research claims.** Every figure on the Applications page is footnoted. Have someone re-read the sources before launch, especially: the 2026 Hormuz wording (CRS R45281), the RUSI commentary date, and the Navy DVIDS release.
-3. **Hero footage.** Pexels free-licence clip (see `HOMEPAGE-NOTES.md`). A bespoke or licensed sea clip can replace it via `js/media.config.js`.
-4. **Contact form.** It composes a `mailto:` message. The earlier Formspree form had a placeholder ID and never worked. Swap in a hosted endpoint when ready (`js/contact.js`).
-5. **Team page.** It uses only verified copy (no names, credentials or partners). Portraits exist in `assets/` but are not used until approved names and roles are supplied.
-6. **Render requests** (see the session summary): configuration renders for the common-platform section, a clean macro without the star flare, and a replacement for the reveal portrait still (the macro scene is currently removed).
-7. Test on real devices (mobile Safari, mid-range Android). Only desktop and emulated mobile Chrome were used.
+1. **Capabilities page copy.** Every figure is footnoted (four sources). Have someone re-read the sources before launch. The armed concept image is shown by explicit approval; confirm it should be public.
+2. **Hero footage.** Pexels free-licence clip (see `HOMEPAGE-NOTES.md`). A bespoke or licensed sea clip can replace it via `js/media.config.js`.
+3. **Contact form.** It composes a `mailto:` message. The earlier Formspree form had a placeholder ID and never worked. Swap in a hosted endpoint when ready (`js/contact.js`).
+4. **Team page.** It uses only verified copy (no names, credentials or partners). Portraits exist in `assets/` but are not used until approved names and roles are supplied.
+5. **Renders.** No portrait armed render exists, and the homepage reveal still is older than the new Blender set.
+6. Test on real devices (mobile Safari, mid-range Android). Only desktop and emulated mobile Chrome were used.

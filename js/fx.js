@@ -4,7 +4,7 @@
 //    surface slope; a pixel glints only when that slope mirrors the sun toward the camera
 //    (Blinn-Phong half vector). Highlights therefore travel with the real waves, stay on sun-facing
 //    slopes, stretch horizontally like glitter on open water and fade over foam. No particles are
-//    scattered, so nothing twinkles independently of the water.
+//    scattered. For still renders, `twinkle` lets each seeded facet catch the sun briefly at its own phase.
 //  • caustics + light shafts for the underwater scene.
 //
 // Tune in the `WATER_LIGHT` table in js/materials.config.js, not here.
@@ -18,7 +18,7 @@ const FRAG = `precision highp float;
 varying vec2 vUv;
 uniform vec2 uRes; uniform float uTime; uniform vec2 uSun;
 uniform sampler2D uSrc; uniform float uHasSrc; uniform vec2 uSrcScale; uniform vec2 uTexel;
-uniform float uGlint; uniform float uTight; uniform float uStreak; uniform float uSlope; uniform float uFoamMask; uniform float uHorizon;
+uniform float uTwinkle; uniform float uGlint; uniform float uTight; uniform float uStreak; uniform float uSlope; uniform float uFoamMask; uniform float uHorizon;
 uniform float uCaustic; uniform float uCausticTop; uniform float uRays;
 uniform vec3 uSilver; uniform vec3 uLight; uniform vec3 uAccent;
 
@@ -28,6 +28,19 @@ float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32);
 float vnoise(vec2 p){
   vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+}
+
+// Round, slightly horizontal glints on a jittered ~4px grid. Each facet catches the sun briefly at its own seeded phase,
+// so sparkle comes and goes like light on moving water instead of flashing together.
+float twinkle(vec2 uv){
+  vec2 px = uv * uRes / 5.0;
+  vec2 cell = floor(px);
+  vec2 f = fract(px) - (vec2(hash(cell + 1.7), hash(cell + 5.3)) * 0.5 + 0.25);
+  float dotShape = smoothstep(0.4, 0.0, length(f * vec2(0.65, 1.0)));
+  float ph = fract(uTime * 0.23 + hash(cell) * 7.0);
+  float flash = smoothstep(0.0, 0.08, ph) * (1.0 - smoothstep(0.08, 0.46, ph));
+  float steady = step(0.7, hash(cell + 9.1)) * 0.35;
+  return dotShape * clamp(flash + steady, 0.0, 1.0);
 }
 
 vec3 sunGlints(vec2 uv){
@@ -47,14 +60,14 @@ vec3 sunGlints(vec2 uv){
   vec3 L = normalize(vec3(toSun.x * 0.9, toSun.y * 0.9 + 0.35, 0.55));
   vec3 H = normalize(L + vec3(0.0, 0.0, 1.0));
   float nh = max(dot(n, H), 0.0);
-  float spec = pow(nh, uTight) + 0.18 * pow(nh, uTight * 0.18);
+  float spec = pow(nh, uTight) + mix(0.18 * pow(nh, uTight * 0.18), 0.0, uTwinkle);
   // brighter where the sun's reflection path crosses the frame, with slow cloud-like dapple
   float path = exp(-pow((uv.x - uSun.x) * 1.35, 2.0)) * (0.35 + 0.65 * smoothstep(1.0, 0.0, uv.y));
   float dapple = 0.62 + 0.38 * vnoise(uv * vec2(3.0, 5.0) + vec2(uTime * 0.025, -uTime * 0.018));
   float notFoam = 1.0 - smoothstep(0.5, 0.82, foam) * uFoamMask;
   float horizon = 1.0 - smoothstep(uHorizon - 0.02, uHorizon + 0.02, uv.y);
   vec3 col = mix(vec3(1.0, 0.97, 0.9), uLight, 0.28);
-  return col * spec * path * dapple * notFoam * horizon * uGlint;
+  return col * spec * path * dapple * notFoam * horizon * uGlint * (uTwinkle > 0.0 ? mix(1.0, twinkle(uv), uTwinkle) : 1.0);
 }
 
 float caustic(vec2 p, float t){
@@ -132,7 +145,7 @@ export function createFx(canvas, options = {}) {
   const loc = gl.getAttribLocation(program, 'aPos');
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const u = Object.fromEntries(['uRes', 'uTime', 'uSun', 'uSrc', 'uHasSrc', 'uSrcScale', 'uTexel', 'uGlint', 'uTight', 'uStreak', 'uSlope', 'uFoamMask', 'uHorizon', 'uCaustic', 'uCausticTop', 'uRays', 'uSilver', 'uLight', 'uAccent'].map(n => [n, gl.getUniformLocation(program, n)]));
+  const u = Object.fromEntries(['uRes', 'uTime', 'uTwinkle', 'uSun', 'uSrc', 'uHasSrc', 'uSrcScale', 'uTexel', 'uGlint', 'uTight', 'uStreak', 'uSlope', 'uFoamMask', 'uHorizon', 'uCaustic', 'uCausticTop', 'uRays', 'uSilver', 'uLight', 'uAccent'].map(n => [n, gl.getUniformLocation(program, n)]));
 
   const tex = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -195,6 +208,7 @@ export function createFx(canvas, options = {}) {
       gl.uniform1f(u.uHasSrc, hasSrc);
       gl.uniform2f(u.uSrcScale, scale[0], scale[1]);
       gl.uniform2f(u.uTexel, texel[0], texel[1]);
+      gl.uniform1f(u.uTwinkle, state.twinkle ?? 0);
       gl.uniform1f(u.uGlint, state.glint);
       gl.uniform1f(u.uTight, state.tightness);
       gl.uniform1f(u.uStreak, state.streak);

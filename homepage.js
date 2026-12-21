@@ -104,13 +104,20 @@ function initScenes() {
     const revealLayer = $('.layer-reveal');
     const glare = $('.sun-glare');
     let openActive = true;
-    const POINTS = 56;
+    let paintedP = -1;
+    let lastEdgeMove = 0;
+    const POINTS = 40;
     const edgeY = (x, p, t) => {
         const eased = p * p * (3 - 2 * p);
         const amp = 0.5 + 2.1 * Math.pow(Math.sin(Math.PI * clamp(p)), 0.7);
         return 112 - 126 * eased + amp * (Math.sin(x * 0.075 + t * 1.4) + 0.55 * Math.sin(x * 0.19 - t * 1.1) + 0.3 * Math.sin(x * 0.41 + t * 2.1));
     };
+    // The reveal edge is a clip-path, which repaints the whole layer, so it is only redrawn while it is moving
+    // (plus a short settle) rather than on every frame.
     function paintEdge(t) {
+        if (Math.abs(edge.p - paintedP) > 0.0003) lastEdgeMove = t;
+        else if (t - lastEdgeMove > 0.6) return;
+        paintedP = edge.p;
         if (edge.p <= 0.0005) { revealLayer.style.visibility = 'hidden'; foam.style.opacity = 0; return; }
         revealLayer.style.visibility = 'visible';
         if (edge.p >= 0.9995) { revealLayer.style.clipPath = 'none'; foam.style.opacity = 0; return; }
@@ -126,17 +133,24 @@ function initScenes() {
     }
 
     const orbitState = { p: 0, active: false };
+    let shownX = 0, shownY = 0, shownSheen = -1;
     gsap.ticker.add((time) => {
         pointer.x += (pointer.tx - pointer.x) * 0.06;
         pointer.y += (pointer.ty - pointer.y) * 0.06;
-        root.style.setProperty('--mx', pointer.x.toFixed(4));
-        root.style.setProperty('--my', pointer.y.toFixed(4));
-        openStage.style.setProperty('--sheen', (sheenState.v + pointer.x * 0.5).toFixed(4));
+        // pointer variables are scoped to the hero stage and only written when they actually change,
+        // so scrolling elsewhere never invalidates the styles of the whole document
         if (openActive) {
-            paintEdge(time);
-            glare.style.setProperty('--gx', `${62 + pointer.x * 30}%`);
-            glare.style.setProperty('--gy', `${38 + pointer.y * 24}%`);
+            const sheen = sheenState.v + pointer.x * 0.5;
+            if (Math.abs(pointer.x - shownX) + Math.abs(pointer.y - shownY) > 0.0004) {
+                shownX = pointer.x; shownY = pointer.y;
+                openStage.style.setProperty('--mx', pointer.x.toFixed(4));
+                openStage.style.setProperty('--my', pointer.y.toFixed(4));
+                glare.style.setProperty('--gx', `${62 + pointer.x * 30}%`);
+                glare.style.setProperty('--gy', `${38 + pointer.y * 24}%`);
+            }
+            if (Math.abs(sheen - shownSheen) > 0.0005) { shownSheen = sheen; openStage.style.setProperty('--sheen', sheen.toFixed(4)); }
         }
+        paintEdge(time);
         if (orbitState.active) orbit.tick();
     });
 
@@ -144,10 +158,10 @@ function initScenes() {
     const openTl = gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: {
-            id: 'open', trigger: '.open', start: 'top top', end: '+=460%', scrub: 0.9, pin: '.open-stage', anticipatePin: 1,
+            id: 'open', trigger: '.open', start: 'top top', end: '+=360%', scrub: 0.5, pin: '.open-stage', anticipatePin: 1,
             onUpdate: self => {
                 const covered = edge.p >= 0.999;
-                openActive = true;
+                openActive = self.progress < 1;
                 if (covered && !waveVideo.paused) { waveVideo.pause(); fxs.wave?.setActive(false); }
                 if (!covered && waveVideo.paused && self.isActive) { waveVideo.play().catch(() => {}); fxs.wave?.setActive(true); }
                 if (self.progress > 0.52 && !openStage.dataset.revealed) { openStage.dataset.revealed = '1'; revealVideo?.enter(); }
@@ -178,7 +192,7 @@ function initScenes() {
     const stage = $('.orbit-stage');
     const orbitTitle = $('.orbit-title');
     ScrollTrigger.create({
-        id: 'product', trigger: stage, start: 'top top', end: '+=560%', pin: true, anticipatePin: 1,
+        id: 'product', trigger: stage, start: 'top top', end: '+=360%', pin: true, anticipatePin: 1,
         onToggle: self => { orbitState.active = self.isActive; },
         onRefresh: self => { orbitState.active = self.isActive; },
         onUpdate: self => {
@@ -217,6 +231,8 @@ function initScenes() {
         dm.S = Math.max(2, H / (H - dm.T) + 0.06);
     }
     measureDepth();
+    const depthAbove = $('.depth-above');
+    const depthBelow = $('.depth-below');
     function applyDepth(p) {
         const e = p * p * (3 - 2 * p) * 0.35 + p * 0.65;
         const s = 1 + e * (dm.S - 1), t = e * dm.T;
@@ -226,16 +242,15 @@ function initScenes() {
         depthStage.style.setProperty('--band', (14 * (0.6 + 0.4 * Math.sin(Math.PI * clamp(p * 1.4)))).toFixed(2));
         depthStage.style.setProperty('--band-o', (clamp(wl / (dm.H * 0.12) + 0.3) * (wl < dm.H * 1.02 ? 1 : 0) * (1 - smooth(0.78, 0.96, p))).toFixed(3));
         depthStage.style.setProperty('--caustic', smooth(0.28, 0.85, p).toFixed(3));
-        $('.depth-above').style.opacity = 1 - smooth(0.04, 0.34, p);
-        $('.depth-above').style.transform = `translateY(${-p * 90}px)`;
-        const below = $('.depth-below');
+        depthAbove.style.opacity = 1 - smooth(0.04, 0.34, p);
+        depthAbove.style.transform = `translateY(${-p * 90}px)`;
         const o = smooth(0.68, 0.92, p);
-        below.style.visibility = o > 0 ? 'visible' : 'hidden';
-        below.style.opacity = o;
-        below.style.transform = `translateY(${(1 - o) * 40}px)`;
+        depthBelow.style.visibility = o > 0 ? 'visible' : 'hidden';
+        depthBelow.style.opacity = o;
+        depthBelow.style.transform = `translateY(${(1 - o) * 40}px)`;
     }
     applyDepth(0);
-    ScrollTrigger.create({ id: 'depth', trigger: depthStage, start: 'top top', end: '+=320%', pin: true, anticipatePin: 1, scrub: 0.6, onRefreshInit: measureDepth, onUpdate: self => applyDepth(self.progress) });
+    ScrollTrigger.create({ id: 'depth', trigger: depthStage, start: 'top top', end: '+=240%', pin: true, anticipatePin: 1, scrub: 0.4, onRefreshInit: measureDepth, onUpdate: self => applyDepth(self.progress) });
 
     /* closing */
     gsap.fromTo('.closing-bg', { yPercent: -6, scale: 1.08 }, { yPercent: 4, scale: 1.0, ease: 'none', scrollTrigger: { trigger: '.closing', start: 'top bottom', end: 'bottom bottom', scrub: true } });
@@ -253,6 +268,8 @@ function initScenes() {
     railLinks.forEach(link => link.addEventListener('click', e => { e.preventDefault(); window.scrollTo({ top: targets[link.dataset.sceneLink](), behavior: 'smooth' }); }));
     $('.scroll-cue').addEventListener('click', e => { e.preventDefault(); window.scrollTo({ top: targets.product(), behavior: 'smooth' }); });
     let currentScene = '';
+    const rail = $('.scene-rail');
+    let railOn = '';
     ScrollTrigger.create({
         start: 0, end: 'max',
         onUpdate: self => {
@@ -263,8 +280,9 @@ function initScenes() {
             if (y > ScrollTrigger.getById('product').start - innerHeight * 0.4) key = 'product';
             if (y > ScrollTrigger.getById('depth').start - innerHeight * 0.5) key = 'depth';
             if (key !== currentScene) { currentScene = key; railLinks.forEach(l => l.classList.toggle('is-active', l.dataset.sceneLink === key)); }
-            root.style.setProperty('--page-progress', self.progress.toFixed(3));
-            root.style.setProperty('--rail-o', y > innerHeight * 0.5 ? 1 : 0);
+            const on = y > innerHeight * 0.5 ? '1' : '0';
+            if (on !== railOn) { railOn = on; rail.style.setProperty('--rail-o', on); }
+            rail.style.setProperty('--page-progress', self.progress.toFixed(3));
         }
     });
 

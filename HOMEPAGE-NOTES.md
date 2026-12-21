@@ -1,6 +1,6 @@
 # Site implementation notes
 
-Four public pages: **Home, Applications, Team, Contact**. The visual direction is *realistic sun sparkle*: sunlit water and polished metal, with no decorative glitter overlays. There is no build step for development.
+Four public pages: **Home, Capabilities, Team, Contact**. The visual direction is *realistic sun sparkle*: sunlit water and polished metal, with no decorative glitter overlays. There is no build step for development.
 
 ## Run locally
 
@@ -16,11 +16,12 @@ Use a server that disables caching while editing JS modules.
 | --- | --- |
 | `site.css` | Tokens, type, header, footer, buttons. Loaded by every page. |
 | `homepage.css`, `homepage.js` | Homepage scenes (pinned, scroll-driven). |
-| `pages.css` | Applications, Team and Contact layouts. |
+| `capabilities.html`, `capabilities.css`, `js/capabilities.js` | Capabilities page (see below). `/applications` redirects here (`netlify.toml`). |
+| `pages.css` | Shared section pieces, Team and Contact layouts. |
 | `js/site.js` | Palette, navigation, page transition, page labels, scroll reveals. Loaded by every page. |
-| `js/site.config.js` | **Page names and file names.** Rename "Applications" here (see the comment in the file). |
+| `js/site.config.js` | **Page names and file names.** Rename a page here (see the comment in the file). |
 | `js/media.config.js` | All homepage media: hero sea, reveal and macro videos, orbit frames, GLB. |
-| `js/materials.config.js` | `WATER_LIGHT` (sun glint and caustic tuning) and `VESSEL_MATERIAL` (3D model). |
+| `js/materials.config.js` | `WATER_LIGHT` (caustics and the Capabilities `sparkle` preset) and `VESSEL_MATERIAL` (3D model). |
 | `theme-config.js` | The five palettes (plus the earlier Chanukah Royal). Single source of truth for CSS and WebGL. |
 | `archive/legacy-pages/` | Previous Development, Market, Technology, Team and Contact pages and the glitter-era homepage, CSS and shaders. Not built or published. |
 
@@ -33,9 +34,20 @@ Use a server that disables caching while editing JS modules.
 | 03 Vessel | Scroll-scrubbed 96-frame orbit (`js/orbit.js`). |
 | 04 Model | Interactive GLB (`js/viewer.js`) with a plain-language intro, five view buttons and a drag hint. |
 | 05 Depth | Dive through the waterline with soft caustics. |
-| Closing | Approved product render with a link to Applications. |
+| Closing | Formation render of three WaveShift configurations with a link to Capabilities. |
 
 The macro video and collage were removed (the clip has a baked-in star flare). Fewer, stronger scenes.
+
+The orbit (`js/orbit.js`) fetches compressed frames progressively but decodes only a small window around the playhead, off the main thread, and snaps to a single sharp frame when scrolling settles. Pointer variables are scoped to the hero stage, and the reveal edge repaints only while it moves. Those changes removed the stutter through the orbit and model scenes.
+
+## Capabilities page
+
+"One Platform. Multiple Missions." Sections: configuration selector (ocean renders, locked camera, five configurations), The Problem (three cited statements), Our Proposed Solution (WaveShift and hydrodynamics), Platform Versatility (studio frames wiped one module at a time while scrolling). Plain sticky positioning drives the scroll scenes; there is no scroll hijacking.
+
+- Render sources: `assets/Capabilities/` is the full local render collection and is **git-ignored and never deployed**. `python3 scripts/prepare-capabilities-assets.py` copies an explicit allowlist of web exports into `assets/dd/capabilities/` (about 3.4 MB). The armed concept (`ocean_armed_*`) is the approved image from `internal_review/`, re-encoded to WebP; no EXR, PNG master, Blender file or CAD is copied.
+- Sun sparkle: `js/fx.js` with `WATER_LIGHT.sparkle`. The still render is treated as a height field, so glints sit on sun-facing wave slopes and each one flashes at its own seeded phase. A mask (`vessel_mask.webp`) keeps sparkle off the hull. Tune live on localhost with `window.__ddSparkle.setParams({ glint: 8 })`.
+- The armed study is only shown on request (never in the auto-cycle), is labelled "concept", and on portrait screens is seated on the sea horizon because it only exists as a landscape render.
+- Hull engraving: the CAD carries "WAVESHIFT" lettering, visible in the close ocean renders. It is preserved.
 
 ## Sun glitter
 
@@ -61,7 +73,7 @@ node scripts/build-public.mjs            # build dist/ and audit it
 node scripts/build-public.mjs --audit    # audit an existing dist/
 ```
 
-`assets/DinaDynamics_Renders/` is git-ignored and must never be committed. The GLB is the Draco-compressed, merged-by-material exterior.
+`assets/DinaDynamics_Renders/` and `assets/Capabilities/` are git-ignored and must never be committed. The build also rejects any path containing `assets/Capabilities` or `internal_review`. The GLB is the Draco-compressed, merged-by-material exterior.
 
 ## Behaviour and performance
 

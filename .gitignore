@@ -8,5 +8,9 @@ dist/
 # Only curated, optimized web assets are copied from the renders' public/ folder into assets/dd/.
 assets/DinaDynamics_Renders/
 
+# Full local Capabilities render collection (finals, EXR masters, Blender files, internal review, handoff docs).
+# Never tracked or deployed. scripts/prepare-capabilities-assets.py copies the selected web assets into assets/dd/capabilities/.
+assets/Capabilities/
+
 # Retired media kept locally only
 archive/unused-media/

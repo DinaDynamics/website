@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="electric-cobalt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#050F20">
+    <meta name="description" content="One platform, multiple missions. WaveShift is Dina Dynamics' multirole hydrofoil trimaran unmanned surface vessel, shown in four common-platform configurations. Concept visualization.">
+    <title>Capabilities | Dina Dynamics</title>
+    <link rel="preload" href="assets/fonts/syncopate-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" as="image" href="assets/dd/capabilities/ocean_platform_1280.webp" imagesrcset="assets/dd/capabilities/ocean_platform_1280.webp 1280w, assets/dd/capabilities/ocean_platform_2560.webp 2560w" imagesizes="100vw" media="(min-aspect-ratio: 1/1)">
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="pages.css">
+    <link rel="stylesheet" href="capabilities.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page-wipe" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <a class="brand-mark" href="index.html" aria-label="Dina Dynamics home"><span>DINA</span><span>DYNAMICS</span></a>
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+            <a data-page="home" href="index.html">Home</a>
+            <a data-page="capabilities" data-label href="capabilities.html" aria-current="page">Capabilities</a>
+            <a data-page="team" href="team.html">Team</a>
+            <a class="nav-contact" data-page="contact" data-label href="contact.html">Contact <span aria-hidden="true">↗</span></a>
+        </nav>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span class="sr-only">Toggle navigation</span></button>
+    </header>
+
+    <main id="main">
+        <!-- 01 · One platform, multiple missions: a configuration selector over locked-camera ocean renders -->
+        <section class="cap-hero" id="top" aria-labelledby="cap-title">
+            <div class="stage" data-stage>
+                <div class="frames" data-frames>
+                    <figure class="frame is-on" data-cfg="platform">
+                        <picture>
+                            <source media="(max-aspect-ratio: 1/1)" srcset="assets/dd/capabilities/ocean_platform_portrait_720.webp 720w, assets/dd/capabilities/ocean_platform_portrait_1080.webp 1080w" sizes="100vw">
+                            <img src="assets/dd/capabilities/ocean_platform_1280.webp" srcset="assets/dd/capabilities/ocean_platform_1280.webp 1280w, assets/dd/capabilities/ocean_platform_2560.webp 2560w" sizes="100vw" width="2560" height="1440" alt="Concept rendering of the WaveShift common platform on open water: hull, T-foil, sensor dome and an empty mission bay" fetchpriority="high" decoding="async">
+                        </picture>
+                    </figure>
+                    <figure class="frame" data-cfg="uav" aria-hidden="true">
+                        <picture>
+                            <source media="(max-aspect-ratio: 1/1)" srcset="assets/dd/capabilities/ocean_uav_portrait_720.webp 720w, assets/dd/capabilities/ocean_uav_portrait_1080.webp 1080w" sizes="100vw">
+                            <img src="assets/dd/capabilities/ocean_uav_1280.webp" srcset="assets/dd/capabilities/ocean_uav_1280.webp 1280w, assets/dd/capabilities/ocean_uav_2560.webp 2560w" sizes="100vw" width="2560" height="1440" alt="Concept rendering of the WaveShift platform with a VTOL UAV on the deck cradle" loading="lazy" decoding="async">
+                        </picture>
+                    </figure>
+                    <figure class="frame" data-cfg="auv" aria-hidden="true">
+                        <picture>
+                            <source media="(max-aspect-ratio: 1/1)" srcset="assets/dd/capabilities/ocean_auv_portrait_720.webp 720w, assets/dd/capabilities/ocean_auv_portrait_1080.webp 1080w" sizes="100vw">
+                            <img src="assets/dd/capabilities/ocean_auv_1280.webp" srcset="assets/dd/capabilities/ocean_auv_1280.webp 1280w, assets/dd/capabilities/ocean_auv_2560.webp 2560w" sizes="100vw" width="2560" height="1440" alt="Concept rendering of the WaveShift platform with two docked underwater vehicles" loading="lazy" decoding="async">
+                        </picture>
+                    </figure>
+                    <figure class="frame" data-cfg="multirole" aria-hidden="true">
+                        <picture>
+                            <source media="(max-aspect-ratio: 1/1)" srcset="assets/dd/capabilities/ocean_multirole_portrait_720.webp 720w, assets/dd/capabilities/ocean_multirole_portrait_1080.webp 1080w" sizes="100vw">
+                            <img src="assets/dd/capabilities/ocean_multirole_1280.webp" srcset="assets/dd/capabilities/ocean_multirole_1280.webp 1280w, assets/dd/capabilities/ocean_multirole_2560.webp 2560w" sizes="100vw" width="2560" height="1440" alt="Concept rendering of the WaveShift multirole configuration: aerial and underwater modules together" loading="lazy" decoding="async">
+                        </picture>
+                    </figure>
+                    <figure class="frame frame--armed" data-cfg="armed" aria-hidden="true">
+                        <img src="assets/dd/capabilities/ocean_armed_1280.webp" srcset="assets/dd/capabilities/ocean_armed_1280.webp 1280w, assets/dd/capabilities/ocean_armed_2560.webp 2560w" sizes="100vw" width="2560" height="1440" alt="Concept visualization of an armed payload on the WaveShift aerial module" loading="lazy" decoding="async">
+                    </figure>
+
+                    <canvas class="sparkle" data-sparkle aria-hidden="true"></canvas>
+                    <div class="sunlight" aria-hidden="true"></div>
+
+                    <ul class="callouts" aria-hidden="true">
+                        <li data-for="platform" style="--x:52%;--y:44%" data-dir="left"><b>EO sensor dome</b></li>
+                        <li data-for="platform" style="--x:69%;--y:41%"><b>Mission bay</b></li>
+                        <li data-for="uav multirole" style="--x:67%;--y:29%"><b>VTOL UAV</b></li>
+                        <li data-for="auv multirole" style="--x:84%;--y:66%" data-dir="left"><b>Docked UUV</b></li>
+                        <li data-for="armed" style="--x:77%;--y:36%"><b>Armed payload</b></li>
+                    </ul>
+                </div>
+                <div class="stage-shade" aria-hidden="true"></div>
+
+                <div class="cap-copy">
+                    <p class="kicker"><span>01</span> Capabilities</p>
+                    <h1 id="cap-title">One Platform.<br><em>Multiple Missions.</em></h1>
+                    <p class="lede">WaveShift is one hull design. What it carries changes; the vessel underneath does not.</p>
+                </div>
+
+                <div class="cfg-readout" aria-live="polite">
+                    <p class="cfg-name" data-readout-name>Common platform</p>
+                    <p class="cfg-detail" data-readout-detail>The shared core: hull, T-foil, sensor dome, satcom and an open mission bay.</p>
+                    <p class="cfg-tag"><i aria-hidden="true"></i><span data-readout-tag>Concept visualization</span></p>
+                </div>
+
+                <div class="cfg-select" role="group" aria-label="Configuration">
+                    <button type="button" data-select="platform" aria-pressed="true"><b>01</b><span>Common platform</span><i aria-hidden="true"></i></button>
+                    <button type="button" data-select="uav" aria-pressed="false"><b>02</b><span>Aerial</span><i aria-hidden="true"></i></button>
+                    <button type="button" data-select="auv" aria-pressed="false"><b>03</b><span>Underwater</span><i aria-hidden="true"></i></button>
+                    <button type="button" data-select="multirole" aria-pressed="false"><b>04</b><span>Multirole</span><i aria-hidden="true"></i></button>
+                    <button type="button" data-select="armed" aria-pressed="false"><b>05</b><span>Armed <em>concept</em></span><i aria-hidden="true"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 · The problem -->
+        <section class="problem" id="problem" aria-labelledby="problem-title">
+            <div class="problem-bg" aria-hidden="true"></div>
+            <div class="problem-inner">
+                <header class="block-head">
+                    <p class="kicker" data-reveal><span>02</span> The problem</p>
+                    <h2 id="problem-title" data-reveal>A sea that is<br><em>changing fast.</em></h2>
+                </header>
+                <ol class="problem-list">
+                    <li data-reveal>
+                        <b aria-hidden="true">01</b>
+                        <h3>Narrow lanes carry a great deal</h3>
+                        <p>In 2024 roughly 20 million barrels of oil a day, about a fifth of global petroleum liquids consumption, passed through the Strait of Hormuz alone.<a class="cite" href="#src-1" aria-label="Source 1">[1]</a></p>
+                    </li>
+                    <li data-reveal style="--d:.12s">
+                        <b aria-hidden="true">02</b>
+                        <h3>Unmanned vessels have changed maritime operations</h3>
+                        <p>A 2024 RUSI commentary argued that uncrewed surface vessels were critical to Ukraine’s success in the Black Sea.<a class="cite" href="#src-2" aria-label="Source 2">[2]</a></p>
+                    </li>
+                    <li data-reveal style="--d:.24s">
+                        <b aria-hidden="true">03</b>
+                        <h3>Dangerous work still puts people at the hazard</h3>
+                        <p>Unmanned vehicles suit missions that are “dull, dirty, or dangerous,” and can omit crew spaces and support equipment.<a class="cite" href="#src-3" aria-label="Source 3">[3]</a></p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- 03 · Our proposed solution -->
+        <section class="solution on-paper" id="solution" aria-labelledby="solution-title">
+            <div class="solution-top">
+                <header class="block-head">
+                    <p class="kicker" data-reveal><span>03</span> Our proposed solution</p>
+                    <h2 id="solution-title" data-reveal>WaveShift.</h2>
+                    <p class="solution-lede" data-reveal>A multirole hydrofoil trimaran unmanned surface vessel, designed for autonomous operation with human oversight.</p>
+                </header>
+                <figure class="solution-pano" data-reveal>
+                    <img src="assets/dd/capabilities/studio_pano_1920.webp" srcset="assets/dd/capabilities/studio_pano_1920.webp 1920w, assets/dd/capabilities/studio_pano_3840.webp 3840w" sizes="100vw" width="3840" height="1646" alt="Concept rendering of three WaveShift configurations in a silver studio" loading="lazy" decoding="async">
+                </figure>
+            </div>
+
+            <div class="hydro" id="hydro">
+                <div class="hydro-stage">
+                    <div class="hydro-cam" data-hydro-cam>
+                        <img src="assets/dd/img/s4_split_1280.webp" srcset="assets/dd/img/s4_split_1280.webp 1280w, assets/dd/img/s4_split_2560.webp 2560w" sizes="100vw" width="2560" height="1440" alt="Concept cutaway: the WaveShift hull above the waterline, with its T-foil and submerged hulls below the surface" loading="lazy" decoding="async">
+                        <ul class="callouts callouts--hydro" aria-hidden="true">
+                            <li style="--x:47%;--y:60%"><b>T-foil</b></li>
+                            <li style="--x:33%;--y:47%" data-dir="left"><b>Trimaran hulls</b></li>
+                        </ul>
+                    </div>
+                    <div class="hydro-copy">
+                        <p class="kicker"><span>↓</span> Core engineering focus</p>
+                        <h3>Hydrodynamics.</h3>
+                        <p>Hull and T-foil design intended to lift the vessel clear of the water at speed and reduce drag and power demand.<a class="cite" href="#src-4" aria-label="Source 4">[4]</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <ul class="objectives" aria-label="Design objectives">
+                <li data-reveal><b>Propulsion</b><p>A hybrid-electric architecture under evaluation for range and endurance.</p></li>
+                <li data-reveal style="--d:.12s"><b>Autonomy</b><p>Autonomous navigation and sensor integration, with a remote operator able to monitor and intervene.</p></li>
+                <li data-reveal style="--d:.24s"><b>Common architecture</b><p>One vessel design that accepts different mission modules.</p></li>
+            </ul>
+            <p class="fineprint" data-reveal>Design objectives, not demonstrated results. Renders show the vessel at an illustrative waterline, hull-borne.</p>
+        </section>
+
+        <!-- 04 · Platform versatility: the same locked-camera studio frame, one module at a time -->
+        <section class="versa on-paper" id="versatility" aria-labelledby="versa-title" data-versa>
+            <div class="versa-sticky">
+                <div class="versa-head">
+                    <p class="kicker"><span>04</span> Platform versatility</p>
+                    <h2 id="versa-title">Change the module.<br><em>Keep the vessel.</em></h2>
+                </div>
+
+                <div class="versa-stage" data-versa-stage>
+                    <figure class="vf" data-step="0"><img src="assets/dd/capabilities/studio_platform_1280.webp" srcset="assets/dd/capabilities/studio_platform_1280.webp 1280w, assets/dd/capabilities/studio_platform_2560.webp 2560w" sizes="(max-width: 900px) 100vw, 64vw" width="2560" height="1440" alt="Studio rendering of the WaveShift common platform with an empty mission bay" decoding="async"></figure>
+                    <figure class="vf" data-step="1"><img src="assets/dd/capabilities/studio_uav_1280.webp" srcset="assets/dd/capabilities/studio_uav_1280.webp 1280w, assets/dd/capabilities/studio_uav_2560.webp 2560w" sizes="(max-width: 900px) 100vw, 64vw" width="2560" height="1440" alt="Studio rendering of the same platform with a VTOL UAV added" decoding="async"></figure>
+                    <figure class="vf" data-step="2"><img src="assets/dd/capabilities/studio_auv_1280.webp" srcset="assets/dd/capabilities/studio_auv_1280.webp 1280w, assets/dd/capabilities/studio_auv_2560.webp 2560w" sizes="(max-width: 900px) 100vw, 64vw" width="2560" height="1440" alt="Studio rendering of the same platform with two underwater vehicles added" decoding="async"></figure>
+                    <figure class="vf" data-step="3"><img src="assets/dd/capabilities/studio_multirole_1280.webp" srcset="assets/dd/capabilities/studio_multirole_1280.webp 1280w, assets/dd/capabilities/studio_multirole_2560.webp 2560w" sizes="(max-width: 900px) 100vw, 64vw" width="2560" height="1440" alt="Studio rendering of the multirole configuration with aerial and underwater modules" decoding="async"></figure>
+                    <i class="vf-edge" aria-hidden="true"></i>
+                </div>
+
+                <ol class="versa-steps" data-versa-steps>
+                    <li data-step="0" class="is-active"><b>01</b><h3>Common core</h3><p>Hull, foils, sensor dome, satcom and an open mission bay. The part that never changes.</p></li>
+                    <li data-step="1"><b>02</b><h3>+ Aerial</h3><p>A VTOL UAV on the deck cradle.</p></li>
+                    <li data-step="2"><b>03</b><h3>+ Underwater</h3><p>Two docked UUVs, outboard.</p></li>
+                    <li data-step="3"><b>04</b><h3>Multirole</h3><p>Aerial and underwater modules together.</p></li>
+                </ol>
+                <p class="versa-note">Same camera, same hull, same foils in every frame. Concept visualization.</p>
+            </div>
+        </section>
+
+        <!-- close -->
+        <section class="cap-close on-cobalt">
+            <div class="cap-close-inner">
+                <h2>Concept today.<br><em>Engineered to be proven.</em></h2>
+                <div>
+                    <p>Everything on this page is a concept visualization of a platform in development. It is not tested or demonstrated performance, and it does not show foil-borne operation.</p>
+                    <div class="closer-actions">
+                        <a class="cta" data-page="contact" href="contact.html"><span>Discuss the platform</span><b aria-hidden="true">↗</b></a>
+                        <a class="text-link" data-page="team" href="team.html">Meet the team <span aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
+            </div>
+            <ol class="sources" aria-label="Sources">
+                <li id="src-1">U.S. Energy Information Administration, <a href="https://www.eia.gov/todayinenergy/detail.php?id=65504" rel="noopener">Amid regional conflict, the Strait of Hormuz remains critical oil chokepoint</a>, June 16, 2025.</li>
+                <li id="src-2">H. I. Sutton, Royal United Services Institute, <a href="https://www.rusi.org/explore-our-research/publications/commentary/uncrewed-platforms-have-been-critical-ukraines-success-black-sea" rel="noopener">Uncrewed Platforms Have Been Critical to Ukraine’s Success in the Black Sea</a>, August 20, 2024.</li>
+                <li id="src-3">Congressional Research Service, <a href="https://www.congress.gov/crs_external_products/R/HTML/R45757.web.html" rel="noopener">Navy Large Unmanned Surface Vessels (USVs): Background and Issues for Congress</a> (R45757), updated January 16, 2026.</li>
+                <li id="src-4">International Hydrofoil Society, <a href="https://foils.org/library/learn/hydrofoil-basics/" rel="noopener">Hydrofoil Basics</a>.</li>
+            </ol>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="footer-mark" href="index.html">DINA DYNAMICS</a>
+        <nav class="footer-nav" aria-label="Footer">
+            <a data-page="home" href="index.html">Home</a>
+            <a data-page="capabilities" data-label href="capabilities.html" aria-current="page">Capabilities</a>
+            <a data-page="team" href="team.html">Team</a>
+            <a data-page="contact" href="contact.html">Contact</a>
+        </nav>
+        <p>© 2026 Dina Dynamics</p>
+        <p class="footer-note">Defense technology &amp; maritime autonomy. All imagery is conceptual visualization of a platform in development. It does not represent demonstrated or tested performance.</p>
+    </footer>
+
+    <script type="module" src="js/site.js"></script>
+    <script type="module" src="js/capabilities.js"></script>
+</body>
+</html>

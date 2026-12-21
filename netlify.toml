@@ -9,6 +9,16 @@
 [build.environment]
   NODE_VERSION = "20"
 
+[[redirects]]
+  from = "/applications"
+  to = "/capabilities"
+  status = 301
+
+[[redirects]]
+  from = "/applications.html"
+  to = "/capabilities.html"
+  status = 301
+
 [[headers]]
   for = "/*"
   [headers.values]
