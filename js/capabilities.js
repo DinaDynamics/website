@@ -1,6 +1,6 @@
 // Capabilities page: the product showcase (independent of scrolling) and the native-sticky scroll scenes
-// (cutaway, parallax). No scroll hijacking: scroll position is read once per frame and written as CSS
-// variables on the scene being driven.
+// (cutaway, parallax). No scroll hijacking. In browsers with scroll-driven animations the scenes are driven by
+// capabilities.css; this script only drives them in browsers without that support.
 import { reduced } from './site.js';
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -101,7 +101,10 @@ photo.addEventListener('pointerup', event => {
 });
 photo.addEventListener('pointercancel', () => { swipe = null; });
 
-/* ——— scroll scenes ——— */
+/* ——— scroll scenes ———
+   Where the browser supports scroll-driven animations, capabilities.css runs these effects itself and this
+   script stays out of the way; otherwise it writes them once per frame, as before. */
+const nativeTimelines = getComputedStyle(document.documentElement).getPropertyValue('--scroll-timelines').trim() === '1';
 const problem = $('.problem');
 const pano = $('.solution-pano');
 const hydro = $('.hydro');
@@ -118,7 +121,7 @@ function updateHydro(r) {
     [[0.12, 0.26], [0.34, 0.48], [0.56, 0.7]].forEach(([from, to], i) => hydro.style.setProperty(`--a${i + 1}`, smooth(from, to, p).toFixed(3)));
 }
 
-if (!reduced) {
+if (!reduced && !nativeTimelines) {
     let queued = false;
     const frame = () => {
         queued = false;

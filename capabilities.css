@@ -140,3 +140,44 @@
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V24C100 8 200 8 300 22S500 38 600 22S800 6 900 22S1100 38 1200 22V40Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
 .solution::before { top: calc(-1 * clamp(22px, 3.4vw, 56px) + 1px); }
 .solution-pano img { filter: saturate(.9) contrast(1.12); }
+
+/* ——— scroll-linked motion, run by the browser ———
+   The page's three scroll-linked effects (fade-ins, parallax drift, the waterline cutaway) were written by script on
+   each scroll event, so they trailed the scroll, and the fade-ins ran on a timer that fell behind a fast scroll. With
+   scroll-driven animations they are a pure function of scroll position, on the compositor. Each mapping reproduces the
+   script's formula (drift = centre offset × strength, smoothstep easing). Browsers without support keep the script
+   path in js/capabilities.js, which reads --scroll-timelines to know whether to run. */
+@supports (animation-timeline: view()) and (view-timeline: --t block) {
+    @media (prefers-reduced-motion: no-preference) {
+        :root { --scroll-timelines: 1; }
+        /* overflow: hidden would make these the scroller their descendants' timelines bind to; clip crops identically without that */
+        .problem, .solution-top { overflow: clip; }
+
+        /* complete as the element's top reaches ~70% of the viewport, at any scroll speed */
+        .problem [data-reveal], .solution [data-reveal] { transition: none; animation: cap-reveal cubic-bezier(.3333, 0, .6667, 1) both; animation-timeline: view(); animation-range: cover 4% cover 24%; }
+        @keyframes cap-reveal { from { opacity: 0; transform: translate3d(0, 26px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+
+        .problem { view-timeline: --problem block; }
+        .problem-bg { animation: cap-problem-drift linear both; animation-timeline: --problem; animation-range: cover; }
+        /* ±0.1 × (viewport + section height) / 2; the layer is 120% of the section, so 0.05 of the section is 4.1667% of the layer */
+        @keyframes cap-problem-drift { from { transform: translate3d(0, calc(-5vh - 4.1667%), 0); } to { transform: translate3d(0, calc(5vh + 4.1667%), 0); } }
+
+        .solution-pano { view-timeline: --pano block; }
+        .solution-pano img { animation: cap-pano-drift linear both; animation-timeline: --pano; animation-range: cover; }
+        @keyframes cap-pano-drift { from { transform: translate3d(0, calc(-2.5vh - 2.5%), 0) scale(1.06); } to { transform: translate3d(0, calc(2.5vh + 2.5%), 0) scale(1.06); } }
+
+        /* the cutaway runs from the section's top reaching the viewport top to its bottom reaching the viewport bottom */
+        .hydro { view-timeline: --hydro block; }
+        .hydro-cam { animation: cap-hydro-zoom cubic-bezier(.3333, 0, .6667, 1) both; animation-timeline: --hydro; animation-range: contain; }
+        @keyframes cap-hydro-zoom { from { transform: translate3d(-50%, -50%, 0) scale(1); } to { transform: translate3d(-50%, -50%, 0) scale(1.14); } }
+
+        .marks li, .priorities li { animation-timing-function: cubic-bezier(.3333, 0, .6667, 1); animation-fill-mode: both; animation-timeline: --hydro; }
+        .marks li { animation-name: cap-mark; }
+        .priorities li { animation-name: cap-priority; }
+        .marks li:nth-child(1), .priorities li:nth-child(1) { animation-range: contain 12% contain 26%; }
+        .marks li:nth-child(2), .priorities li:nth-child(2) { animation-range: contain 34% contain 48%; }
+        .marks li:nth-child(3), .priorities li:nth-child(3) { animation-range: contain 56% contain 70%; }
+        @keyframes cap-mark { from { opacity: 0; transform: scale(.5); } to { opacity: 1; transform: scale(1); } }
+        @keyframes cap-priority { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    }
+}
