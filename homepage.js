@@ -37,9 +37,14 @@ if (['localhost', '127.0.0.1'].includes(location.hostname)) window.__ddFx = fxs;
 /* ——— orbit frames ——— */
 const orbitCanvas = $('.orbit-canvas');
 const orbit = createOrbit(orbitCanvas, { frames: MEDIA.orbit.frames, path: MEDIA.orbit.path });
-const startOrbit = () => orbit.start(reduced || navigator.connection?.saveData);
-const whenIdle = cb => (window.requestIdleCallback ? requestIdleCallback(cb, { timeout: 1500 }) : setTimeout(cb, 400));
-if (document.readyState === 'complete') whenIdle(startOrbit); else window.addEventListener('load', () => whenIdle(startOrbit));
+if (reduced || navigator.connection?.saveData) {
+    orbit.start(true);
+} else {
+    const observer = new IntersectionObserver(entries => {
+        if (entries[0].isIntersecting) { observer.disconnect(); orbit.start(); }
+    }, { rootMargin: '150% 0px' });
+    observer.observe($('.product'));
+}
 
 /* ——— corrected video slots (reveal) ———
    Configured in js/media.config.js; the poster still stays underneath as the fallback. */
@@ -63,6 +68,7 @@ function mountVideoSlot(name) {
     return {
         scrub,
         enter() { if (!scrub) video.play().catch(() => {}); },
+        suspend() { video.pause(); },
         leave() { video.pause(); if (video.readyState) video.currentTime = 0; },
         progress(p) { if (scrub && video.duration) video.currentTime = clamp(p) * (video.duration - 0.05); }
     };
@@ -96,7 +102,7 @@ function initScenes() {
         .from('.scroll-cue', { opacity: 0, duration: 1 }, 1.6)
         .from('.site-header > *', { opacity: 0, y: -12, duration: 1, stagger: 0.1 }, 0.4);
 
-    /* shared ticker: pointer smoothing, sheen, reveal edge undulation, orbit frames */
+    /* shared ticker: pointer smoothing, sheen and reveal edge undulation */
     const edge = { p: 0 };
     const foam = $('.foam');
     const foamPaths = $$('.foam path');
@@ -131,7 +137,6 @@ function initScenes() {
         foam.style.opacity = Math.min(1, Math.sin(Math.PI * edge.p) * 2.2);
     }
 
-    const orbitState = { p: 0, active: false };
     let shownX = 0, shownY = 0, shownSheen = -1;
     gsap.ticker.add((time) => {
         pointer.x += (pointer.tx - pointer.x) * 0.06;
@@ -150,20 +155,27 @@ function initScenes() {
             if (Math.abs(sheen - shownSheen) > 0.0005) { shownSheen = sheen; openStage.style.setProperty('--sheen', sheen.toFixed(4)); }
         }
         paintEdge(time);
-        if (orbitState.active) orbit.tick();
     });
 
     /* scenes 01 + 02 */
     const openTl = gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: {
-            id: 'open', trigger: '.open', start: 'top top', end: '+=340%', scrub: 0.5, pin: '.open-stage', anticipatePin: 1,
+            id: 'open', trigger: '.open', start: 'top top', end: '+=340%', scrub: true, pin: '.open-stage',
+            onToggle: self => {
+                if (!self.isActive) {
+                    if (self.progress === 0) waveVideo.play().catch(() => {});
+                    else waveVideo.pause();
+                    revealVideo?.suspend();
+                }
+                else if (self.progress > 0.52) revealVideo?.enter();
+            },
             onUpdate: self => {
                 const covered = edge.p >= 0.999;
                 openActive = self.progress < 1;
                 if (covered && !waveVideo.paused) { waveVideo.pause(); fxs.wave?.setActive(false); }
                 if (!covered && waveVideo.paused && self.isActive) { waveVideo.play().catch(() => {}); fxs.wave?.setActive(true); }
-                if (self.progress > 0.52 && !openStage.dataset.revealed) { openStage.dataset.revealed = '1'; revealVideo?.enter(); }
+                if (self.progress > 0.52 && !openStage.dataset.revealed) { openStage.dataset.revealed = '1'; if (self.isActive) revealVideo?.enter(); }
                 if (self.progress < 0.3 && openStage.dataset.revealed) { delete openStage.dataset.revealed; revealVideo?.leave(); }
                 revealVideo?.progress(clamp((self.progress - 0.4) / 0.5));
             }
@@ -191,9 +203,7 @@ function initScenes() {
     const stage = $('.orbit-stage');
     const orbitTitle = $('.orbit-title');
     ScrollTrigger.create({
-        id: 'product', trigger: stage, start: 'top top', end: '+=340%', pin: true, anticipatePin: 1,
-        onToggle: self => { orbitState.active = self.isActive; },
-        onRefresh: self => { orbitState.active = self.isActive; },
+        id: 'product', trigger: stage, start: 'top top', end: '+=340%', pin: true,
         onUpdate: self => {
             const p = self.progress;
             orbit.setProgress(p);
@@ -211,8 +221,6 @@ function initScenes() {
             });
         }
     });
-    ScrollTrigger.create({ trigger: stage, start: 'top bottom', end: 'bottom top', onToggle: self => { if (self.isActive) orbitState.active = true; } });
-    orbit.tick(true);
     // every seam passes through the same cobalt field: a scene fades out to it as the next one fades in from it
     const fadeIn = (el, trigger, start) => ScrollTrigger.create({ trigger, start, end: 'top top', onUpdate: self => el.style.setProperty('--enter', smooth(0, 1, self.progress).toFixed(3)) });
     fadeIn(stage, stage, 'top 100%');
@@ -252,14 +260,14 @@ function initScenes() {
         depthBelow.style.transform = `translateY(${(1 - o) * 40}px)`;
     }
     applyDepth(0);
-    ScrollTrigger.create({ id: 'depth', trigger: depthStage, start: 'top top', end: '+=240%', pin: true, anticipatePin: 1, scrub: 0.5, onRefreshInit: measureDepth, onUpdate: self => applyDepth(self.progress) });
+    ScrollTrigger.create({ id: 'depth', trigger: depthStage, start: 'top top', end: '+=240%', pin: true, onRefreshInit: measureDepth, onUpdate: self => applyDepth(self.progress) });
 
     fadeIn(depthStage, depthStage, 'top 100%');
 
     /* closing: the vessel surfaces out of the depth */
     const closing = $('.closing');
     ScrollTrigger.create({ trigger: closing, start: 'top 100%', end: 'top 20%', onUpdate: self => closing.style.setProperty('--veil', (1 - smooth(0, 1, self.progress)).toFixed(3)) });
-    gsap.fromTo('.closing-bg', { yPercent: -6, scale: 1.08 }, { yPercent: 4, scale: 1.0, ease: 'none', scrollTrigger: { trigger: '.closing', start: 'top bottom', end: 'bottom bottom', scrub: 0.5 } });
+    gsap.fromTo('.closing-bg', { yPercent: -6, scale: 1.08 }, { yPercent: 4, scale: 1.0, ease: 'none', scrollTrigger: { trigger: '.closing', start: 'top bottom', end: 'bottom bottom', scrub: true } });
 
     /* the header stays clear and turns light over the cobalt scenes */
     const header = $('.site-header');

@@ -37,7 +37,7 @@ Use a server that disables caching while editing JS modules.
 
 The macro video and collage were removed (the clip has a baked-in star flare). Fewer, stronger scenes.
 
-The orbit (`js/orbit.js`) fetches compressed frames progressively but decodes only a small window around the playhead, off the main thread, and snaps to a single sharp frame when scrolling settles. Pointer variables are scoped to the hero stage, and the reveal edge repaints only while it moves. Those changes removed the stutter through the orbit and model scenes.
+The orbit (`js/orbit.js`) starts loading as the vessel section approaches, fetching sparse frames first and decoding a small, bounded window around the scroll position. It follows native scroll directly and snaps to a single sharp frame when scrolling settles; missing frames temporarily use the nearest decoded image. The opening and closing scroll animations also follow scroll directly, without added scrub inertia. Pointer variables are scoped to the hero stage, and the reveal edge repaints only while it moves.
 
 ## Capabilities page
 
@@ -82,7 +82,7 @@ node scripts/build-public.mjs --audit    # audit an existing dist/
 ## Behaviour and performance
 
 - Video, orbit, glints and the 3D viewer only run while on screen and while the tab is visible.
-- Orbit frames load progressively after `load`; data-saver mode loads only the first frame.
+- Orbit frames load progressively near the vessel section; data-saver mode loads only the first frame.
 - `prefers-reduced-motion`: no pinning or scrubbing, static compositions, no video, solid header, viewer rotates only when dragged.
 - No WebGL: the glint overlay disappears and the viewer shows a still. All copy and navigation still work.
 

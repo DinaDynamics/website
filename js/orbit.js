@@ -1,29 +1,29 @@
 // Scroll-scrubbed 360° vessel orbit drawn from pre-rendered WebP frames.
 //
-// Smoothness: the compressed frames are fetched progressively, but only a small window of frames around the
-// current position is ever decoded, and decoding happens off the main thread (createImageBitmap). Drawing a
-// decoded bitmap is cheap, whereas drawing an undecoded <img> decodes it synchronously on the main thread,
-// which is what made fast scrolling stutter. The nearest decoded frames are cross-faded so the rotation stays
-// continuous even while the sequence is still downloading.
+// Compressed frames load progressively. A bounded window around the scroll position is decoded with
+// createImageBitmap where available; nearest decoded frames cover gaps while downloads or decoding catch up.
 
 export function createOrbit(canvas, { frames, path, onLoadProgress, windowAhead = 7, windowBehind = 4 }) {
     const ctx = canvas.getContext('2d', { alpha: false });
+    canvas.style.visibility = 'hidden';
     const blobs = new Array(frames).fill(null);
     const bitmaps = new Map();
     const decoding = new Set();
+    const failed = new Set();
+    let wanted = new Set([0]);
     let fetched = 0;
-    let target = 0;
     let current = 0;
     let drawnKey = '';
     let w = 0, h = 0, dpr = 1;
     let started = false;
     let direction = 1;
     let lastMove = 0;
+    let settleTimer = 0;
     const canBitmap = typeof createImageBitmap === 'function';
 
     const order = [];
     const seen = new Set();
-    [[0, 1], [12, 12], [4, 4], [1, 1]].forEach(([start, step]) => {
+    [[0, 12], [0, 4], [0, 1]].forEach(([start, step]) => {
         for (let i = start; i < frames; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); }
     });
 
@@ -32,46 +32,65 @@ export function createOrbit(canvas, { frames, path, onLoadProgress, windowAhead 
     async function fetchFrame(index) {
         try {
             const response = await fetch(path(index + 1));
-            if (!response.ok) return;
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
             blobs[index] = await response.blob();
             fetched++;
             onLoadProgress?.(fetched / frames);
-        } catch { /* a missing frame is covered by its neighbours */ }
+        } catch (error) { console.warn(`Orbit frame ${index + 1} could not be loaded:`, error); }
     }
 
     async function decode(index) {
-        if (bitmaps.has(index) || decoding.has(index) || !blobs[index]) return;
+        if (bitmaps.has(index) || decoding.has(index) || failed.has(index) || !blobs[index]) return;
         decoding.add(index);
         try {
             // wide bitmaps are wasted on small screens
             const options = w && w < 900 ? { resizeWidth: 960, resizeQuality: 'medium' } : undefined;
             const bitmap = canBitmap ? await createImageBitmap(blobs[index], options) : await legacyImage(blobs[index]);
-            bitmaps.set(index, bitmap);
-            drawnKey = '';
-        } catch { /* ignore */ }
+            if (wanted.has(index) || (index === 0 && !bitmaps.size)) {
+                bitmaps.set(index, bitmap);
+                drawnKey = '';
+                draw(true);
+            } else bitmap.close?.();
+        } catch (error) {
+            failed.add(index);
+            console.warn(`Orbit frame ${index + 1} could not be decoded:`, error);
+        }
         decoding.delete(index);
+        maintainWindow();
     }
 
     function legacyImage(blob) {
         return new Promise((resolve, reject) => {
             const img = new Image();
-            img.onload = () => resolve(img);
-            img.onerror = reject;
-            img.src = URL.createObjectURL(blob);
+            const url = URL.createObjectURL(blob);
+            img.onload = async () => {
+                try { if (img.decode) await img.decode(); resolve(img); }
+                catch (error) { reject(error); }
+                finally { URL.revokeObjectURL(url); }
+            };
+            img.onerror = error => { URL.revokeObjectURL(url); reject(error); };
+            img.src = url;
         });
     }
 
     // keep the decoded window around the playhead, in the direction of travel first
     function maintainWindow() {
         const centre = Math.round(current);
-        const ahead = direction >= 0 ? windowAhead : windowBehind;
-        const behind = direction >= 0 ? windowBehind : windowAhead;
-        const wanted = new Set();
-        for (let d = -behind; d <= ahead; d++) wanted.add(wrap(centre + d));
-        wanted.forEach(i => decode(i));
+        const ahead = windowAhead;
+        const behind = windowBehind;
+        const order = [wrap(centre)];
+        for (let d = 1; d <= Math.max(ahead, behind); d++) {
+            if (d <= ahead) order.push(wrap(centre + d * direction));
+            if (d <= behind) order.push(wrap(centre - d * direction));
+        }
+        wanted = new Set(order);
         bitmaps.forEach((bitmap, i) => {
-            if (!wanted.has(i)) { bitmap.close?.(); bitmaps.delete(i); }
+            if (!wanted.has(i) && bitmaps.size > 1) { bitmap.close?.(); bitmaps.delete(i); }
         });
+        for (const i of order) {
+            if (decoding.size >= 2) break;
+            if (!bitmaps.has(i) && !decoding.has(i) && !failed.has(i) && blobs[i]) decode(i);
+        }
     }
 
     async function start(firstOnly = false) {
@@ -134,6 +153,7 @@ export function createOrbit(canvas, { frames, path, onLoadProgress, windowAhead 
         const a = nearest(i0);
         if (!a) return;
         paint(a, 1);
+        canvas.style.visibility = 'visible';
         const b = bitmaps.get(wrap(i0 + 1));
         if (b && f > 0.03 && b !== a) paint(b, f);
     }
@@ -155,16 +175,14 @@ export function createOrbit(canvas, { frames, path, onLoadProgress, windowAhead 
         // progress 0..1 maps to frame 0..frames (the last frame leads back into the first)
         setProgress(p) {
             const next = p * (frames - 1);
-            if (next !== target) { direction = next > target ? 1 : -1; lastMove = performance.now(); }
-            target = next;
-        },
-        tick(instant) {
-            const before = current;
-            current += (target - current) * (instant ? 1 : 0.22);
-            if (Math.abs(target - current) < 0.002) current = target;
-            if (current !== before) lastMove = performance.now();
+            if (next === current) return;
+            direction = next > current ? 1 : -1;
+            current = next;
+            lastMove = performance.now();
             maintainWindow();
             draw(false);
+            clearTimeout(settleTimer);
+            settleTimer = setTimeout(() => draw(false), 150);
         },
         get frame() { return current; },
         get loaded() { return fetched / frames; }

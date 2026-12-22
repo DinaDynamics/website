@@ -153,14 +153,12 @@ if (!reduced && matchMedia('(hover: hover) and (pointer: fine)').matches) {
 const problem = $('.problem');
 const pano = $('.solution-pano');
 const hydro = $('.hydro');
-const drift = (el, strength) => {
-    const r = el.getBoundingClientRect();
+const drift = (el, r, strength) => {
     if (r.bottom < -200 || r.top > innerHeight + 200) return;
     el.style.setProperty('--py', `${((r.top + r.height / 2 - innerHeight / 2) * -strength).toFixed(1)}px`);
 };
 
-function updateHydro() {
-    const r = hydro.getBoundingClientRect();
+function updateHydro(r) {
     if (r.bottom < 0 || r.top > innerHeight) return;
     const p = clamp(-r.top / (r.height - innerHeight));
     hydro.style.setProperty('--hs', (1 + 0.14 * ease(p)).toFixed(4));
@@ -172,9 +170,12 @@ if (!reduced) {
     let queued = false;
     const frame = () => {
         queued = false;
-        drift(problem, 0.1);
-        drift(pano, 0.05);
-        updateHydro();
+        const problemRect = problem.getBoundingClientRect();
+        const panoRect = pano.getBoundingClientRect();
+        const hydroRect = hydro.getBoundingClientRect();
+        drift(problem, problemRect, 0.1);
+        drift(pano, panoRect, 0.05);
+        updateHydro(hydroRect);
     };
     const request = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
     addEventListener('scroll', request, { passive: true });
