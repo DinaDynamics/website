@@ -7,7 +7,7 @@
 export const WATER_LIGHT = {
   glint: { glint: 0.0, tightness: 160, streak: 3.5, slope: 5.5, foamMask: 0.9, sun: [0.7, 1.15], horizon: 1.0 },
   caustic: { caustic: 1, rays: 1, glint: 0 },
-  // Capabilities page: sun sparkle added to the still Blender ocean renders. horizon = where the sea ends in uv (y up);
+  // Sun sparkle for still ocean renders (not currently used on any page). horizon = where the sea ends in uv (y up);
   // twinkle: 0 = steady, 1 = each facet flashes at its own seeded phase.
   sparkle: { glint: 6, tightness: 45, streak: 4, slope: 8, foamMask: 0.35, sun: [0.64, 1.2], horizon: 0.84, twinkle: 1 }
 };

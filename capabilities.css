@@ -1,66 +1,76 @@
 /* Capabilities page. Tokens, header, footer and buttons come from site.css; shared section pieces from pages.css. */
 
-/* The stage and cutaway share one trick: a 16:9 "cover box" sized from the container, so callouts and the
-   sun-sparkle canvas stay registered to the render at any viewport shape. */
-.stage, .hydro-stage { container-type: size; }
+/* The showcase and the cutaway share one trick: a 16:9 "cover box" sized from the container, so each render
+   keeps its composition at any viewport shape. */
+.showcase, .hydro-stage { container-type: size; }
 
-/* ——— 01 · one platform, multiple missions ——— */
-.stage { position: relative; height: 100vh; height: 100svh; min-height: 640px; overflow: hidden; isolation: isolate; background: var(--cobalt-field); touch-action: pan-y; --mx: 0; --my: 0; }
-.frames, .hydro-cam { position: absolute; left: 50%; top: 50%; width: max(100vw, 177.78vh); width: max(100cqw, 177.78cqh); aspect-ratio: 16 / 9; }
-.frames { transform: translate3d(-50%, -50%, 0) translate3d(calc(var(--mx) * -22px), calc(var(--my) * -12px), 0) scale(1.05); will-change: transform; }
-.frame { position: absolute; inset: 0; margin: 0; opacity: 0; transform: scale(1.035); transition: opacity 1s var(--ease), transform 1.4s var(--ease); }
-.frame img, .frame picture { display: block; width: 100%; height: 100%; }
-/* website-side grade: deeper, slightly greener Mediterranean cobalt with more contrast in the metal */
-.frame img { filter: contrast(1.1) saturate(1.06) hue-rotate(-7deg) brightness(.98); }
-.frame.is-on { opacity: 1; transform: none; }
-.frame--armed img { object-fit: cover; }
+/* ——— 01 · product showcase: one studio photograph with the type set into its empty space ——— */
+/* The --studio colours are sampled from the render backdrop (not palette colours), so the stacked layout can
+   feather the photograph into the page without a visible edge. */
+.showcase { --studio-top: #c9d3e0; --studio-mid: #cfd8e3; --studio-floor: #d7dfe8; position: relative; height: 100vh; height: 100svh; min-height: 640px; overflow: hidden; isolation: isolate; background: var(--studio-mid); color: var(--ink); }
+.showcase::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; height: 3px; background: var(--metal); }
+.showcase-photo { position: absolute; inset: 0; overflow: hidden; touch-action: pan-y; }
+/* The vessel sits at x .35–.93 of every frame: crop the empty left first and never clip the stern. */
+.showcase-frame { --w: max(100vw, 177.78vh); --w: max(100cqw, 177.78cqh); position: absolute; width: var(--w); aspect-ratio: 16 / 9; left: min(calc((100cqw - var(--w)) * .6), calc(100cqw - var(--w) * .945)); top: calc((100cqh - var(--w) * .5625) * .6); }
+.showcase-frame img { position: absolute; inset: 0; width: 100%; height: 100%; will-change: opacity; }
 
-/* Neutral sunlight and a faint cobalt grade over the renders. */
-.sunlight { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; background: radial-gradient(58% 50% at calc(66% + var(--mx) * 8%) -8%, rgba(255, 255, 255, .8), transparent 72%), linear-gradient(180deg, rgba(255, 255, 255, .25), transparent 46%), linear-gradient(180deg, transparent 48%, color-mix(in srgb, var(--accent-deep) 34%, transparent)); }
-.sparkle { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; transition: opacity .8s;
-    -webkit-mask-image: linear-gradient(#000, #000), url('assets/dd/capabilities/vessel_mask.webp'); -webkit-mask-size: 100% 100%; -webkit-mask-composite: xor;
-    mask-image: linear-gradient(#000, #000), url('assets/dd/capabilities/vessel_mask.webp'); mask-size: 100% 100%; mask-composite: exclude; }
-.stage[data-active="armed"] .sparkle { opacity: 0; }
+.cap-copy { position: absolute; z-index: 1; left: var(--gutter); top: clamp(112px, 18vh, 210px); pointer-events: none; }
+.cap-id { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 clamp(20px, 3.4vh, 34px); }
+.cap-id strong { font: 700 13px/1 var(--font-display); letter-spacing: .4em; text-transform: uppercase; }
+.cap-id span { padding-left: 16px; border-left: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); font-size: 13px; font-weight: 600; line-height: 1.4; }
+.cap-copy h1 { margin: 0; font-size: clamp(30px, min(3.8vw, 6.4vh), 64px); line-height: 1.1; letter-spacing: -.015em; }
 
-.stage::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 38%); }
-.stage-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, color-mix(in srgb, var(--cobalt-field) 58%, transparent) 0%, color-mix(in srgb, var(--cobalt-field) 20%, transparent) 38%, transparent 58%), linear-gradient(0deg, var(--cobalt-field) 0%, color-mix(in srgb, var(--cobalt-field) 55%, transparent) 14%, transparent 34%); }
+.showcase-controls { position: absolute; z-index: 1; left: var(--gutter); right: var(--gutter); bottom: clamp(16px, 3.2vh, 40px); display: grid; justify-items: center; text-align: center; }
+.cfg { position: relative; display: flex; justify-content: center; gap: clamp(24px, 4.4vw, 72px); padding: 0 clamp(0px, 2vw, 32px); border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
+.cfg label { display: grid; justify-items: center; align-items: end; min-width: 44px; cursor: pointer; }
+.cfg input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.cfg label span { padding: 14px 2px 15px; font: 700 10px/1.6 var(--font-display); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; color: color-mix(in srgb, var(--ink) 66%, var(--studio-floor)); transition: color .35s; }
+.cfg label:hover span, .cfg input:checked + span { color: var(--ink); }
+.cfg input:focus-visible + span { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
+.cfg br { display: none; }
+.cfg-indicator { position: absolute; left: 0; bottom: -2px; width: 100px; height: 3px; transform-origin: left; transform: translate3d(var(--x, 0px), 0, 0) scaleX(var(--s, 0)); background: linear-gradient(90deg, var(--accent-deep), var(--accent-primary), var(--accent-deep)); }
+.cfg.is-ready .cfg-indicator { transition: transform .5s var(--ease); }
+.cfg-detail { margin: 14px 0 0; font-size: clamp(14px, 1.05vw, 16px); font-weight: 500; line-height: 1.55; }
+.cfg-note { margin: 6px 0 0; font: 700 8px/1.6 var(--font-display); letter-spacing: .22em; text-transform: uppercase; color: var(--text-secondary); }
+@media (min-width: 1100px) { .cfg-note { position: absolute; right: 0; bottom: 4px; } }
 
-.cap-copy { position: absolute; z-index: 4; left: var(--gutter); top: clamp(104px, 17vh, 190px); width: min(980px, 90vw); }
-.cap-copy h1 { --chrome: var(--chrome-bright); font-size: clamp(28px, 4.3vw, 76px); line-height: 1.04; margin-bottom: 24px; filter: drop-shadow(0 3px 18px rgba(0, 35, 110, .55)); }
-.cap-copy h1 em { background: var(--chrome-bright); -webkit-background-clip: text; background-clip: text; }
-.cap-copy .kicker { color: #fff; text-shadow: 0 1px 12px rgba(0, 40, 110, .7); }
-.cap-copy .lede { max-width: 38ch; font-size: clamp(15px, 1.3vw, 20px); color: #fff; text-shadow: 0 1px 14px rgba(0, 40, 110, .75); }
+/* phones held sideways: fit the whole showcase, selector included, in one screen */
+@media (max-height: 500px) and (min-aspect-ratio: 5/4) {
+    .showcase { min-height: 0; }
+    .cap-copy { top: 72px; }
+    .cap-id { margin-bottom: 10px; }
+    .cap-id span, .cfg-note { display: none; }
+    .cap-copy h1 { font-size: 24px; }
+    .showcase-controls { bottom: 10px; }
+    .cfg label span { padding: 8px 2px 10px; }
+    .cfg-detail { margin-top: 8px; font-size: 12px; }
+}
 
-.cfg-readout { position: absolute; z-index: 4; left: var(--gutter); bottom: clamp(104px, 18vh, 168px); width: min(430px, 86vw); color: #fff; text-shadow: 0 1px 14px rgba(0, 40, 110, .75); }
-.cfg-readout p { margin: 0; }
-.cfg-name { font: 700 clamp(15px, 1.4vw, 21px)/1.25 var(--font-display); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 10px !important; }
-.cfg-detail { font-size: clamp(14px, 1.05vw, 16px); line-height: 1.65; font-weight: 500; max-width: 42ch; }
-.cfg-tag { display: flex; align-items: center; gap: 10px; margin-top: 14px !important; font: 700 9px/1.5 var(--font-display); letter-spacing: .2em; text-transform: uppercase; }
-.cfg-tag i { width: 22px; height: 1px; background: var(--accent-light); }
-.cfg-readout > * { transition: opacity .4s, transform .6s var(--ease); }
-.cfg-readout.is-swapping > * { opacity: 0; transform: translateY(8px); }
+/* tablet portrait and phones: headline, then the photograph cropped to the vessel, then the selector */
+@media (max-aspect-ratio: 5/4) {
+    .showcase { display: flex; flex-direction: column; justify-content: center; height: auto; min-height: 100vh; min-height: 100svh; container-type: normal; padding: clamp(96px, 12vh, 150px) 0 28px; background: linear-gradient(180deg, var(--studio-top), var(--studio-mid) 45%, var(--studio-floor) 72%); }
+    .cap-copy { position: relative; top: auto; left: auto; padding: 0 var(--gutter); }
+    .cap-id { flex-direction: column; align-items: flex-start; }
+    .cap-id span { padding: 0; border: 0; }
+    .cap-copy h1 { font-size: clamp(30px, 9.2vw, 56px); }
+    .showcase-photo { position: relative; inset: auto; flex: none; width: 100%; aspect-ratio: 1.138; margin: -5vw 0; -webkit-mask-image: linear-gradient(180deg, transparent, #000 20%, #000 84%, transparent); mask-image: linear-gradient(180deg, transparent, #000 20%, #000 84%, transparent); }
+    .showcase-frame { width: 156.25%; left: -50%; top: 0; }
+    .showcase-controls { position: relative; left: auto; right: auto; bottom: auto; padding: 0 var(--gutter); }
+    .cfg { width: 100%; max-width: 560px; justify-content: space-between; gap: 4px; padding: 0; }
+    .cfg label span { font: 800 10px/1.5 var(--font-body); letter-spacing: .1em; padding: 10px 0 13px; }
+    .cfg br { display: inline; }
+    .cfg-detail { min-height: 3.1em; max-width: 36ch; }
+    .cfg-note { position: static; }
+}
+@media (max-aspect-ratio: 5/4) and (min-width: 600px) {
+    .showcase-photo { aspect-ratio: 1.6; margin: -2vw 0; }
+    .showcase-frame { top: -22%; }
+    .cfg-detail { min-height: 0; max-width: none; }
+}
 
-.cfg-select { position: absolute; z-index: 5; left: var(--gutter); right: var(--gutter); bottom: clamp(20px, 4.5vh, 44px); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
-.cfg-select button { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; padding: 16px 16px 15px 20px; text-align: left; cursor: pointer; font: 700 10px/1.3 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: #fff; background: color-mix(in srgb, var(--cobalt-field) 82%, transparent); border: 1px solid color-mix(in srgb, var(--sun-soft) 45%, transparent); clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); transition: background .35s, color .35s, border-color .35s; }
-.cfg-select button b { font-size: 9px; color: var(--accent-light); letter-spacing: .08em; }
-.cfg-select button em { display: block; margin-top: 3px; font-style: normal; font-weight: 400; font-size: 8px; letter-spacing: .18em; opacity: .85; }
-.cfg-select button:hover { background: color-mix(in srgb, var(--accent-primary) 55%, var(--cobalt-field)); }
-.cfg-select button.is-proposed { border-style: dashed; background: color-mix(in srgb, var(--cobalt-field) 55%, transparent); }
-.cfg-legend { position: absolute; z-index: 5; right: var(--gutter); bottom: calc(clamp(20px, 4.5vh, 44px) + 66px); display: flex; gap: 22px; margin: 0; font: 700 8px/1 var(--font-display); letter-spacing: .18em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 10px rgba(0, 30, 90, .8); }
-.cfg-legend span { display: flex; align-items: center; gap: 8px; }
-.cfg-legend i { width: 18px; height: 8px; border: 1px solid var(--sun-soft); }
-.cfg-legend i.is-rendered { background: var(--sun-soft); }
-.cfg-legend i.is-proposed { border-style: dashed; }
-.cfg-select button[aria-pressed="true"] { color: var(--text-on-light); background: var(--metal); border-color: transparent; }
-.cfg-select button[aria-pressed="true"] b { color: var(--accent-deep); }
-.cfg-select button i { position: absolute; left: 14px; right: 14px; bottom: 0; height: 2px; background: var(--accent-primary); transform: scaleX(0); transform-origin: left; }
-.cfg-select button[aria-pressed="true"].is-auto i { animation: cfg-progress var(--auto, 6s) linear forwards; }
-@keyframes cfg-progress { to { transform: scaleX(1); } }
-
-/* callouts: a marker, a leader line and a short label, registered to the render */
+/* callouts on the cutaway: a marker, a leader line and a short label, registered to the render */
 .callouts { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
 .callouts li { position: absolute; left: var(--x); top: var(--y); width: 12px; height: 12px; margin: -6px 0 0 -6px; opacity: 0; transition: opacity .5s; }
-.callouts li.is-on { opacity: 1; transition-delay: .7s; }
 .callouts li::before { content: ''; position: absolute; inset: 1px; background: #fff; transform: rotate(45deg); box-shadow: 0 0 0 2px var(--accent-primary), 0 2px 10px rgba(0, 40, 120, .5); }
 .callouts li::after { content: ''; position: absolute; left: 14px; top: 5px; width: 34px; height: 1px; background: #fff; box-shadow: 0 1px 6px rgba(0, 40, 120, .5); }
 .callouts b { position: absolute; left: 54px; top: 50%; transform: translateY(-50%); white-space: nowrap; padding: 7px 10px 6px; font: 700 8px/1 var(--font-display); letter-spacing: .16em; text-transform: uppercase; color: #fff; background: var(--accent-deep); clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%); }
@@ -98,7 +108,7 @@
 
 .hydro { position: relative; height: 210vh; }
 .hydro-stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; isolation: isolate; background: color-mix(in srgb, var(--accent-deep) 70%, var(--accent-primary)); }
-.hydro-cam { transform: translate3d(-50%, -50%, 0) scale(var(--hs, 1)); transform-origin: 50% 46%; will-change: transform; }
+.hydro-cam { position: absolute; left: 50%; top: 50%; width: max(100vw, 177.78vh); width: max(100cqw, 177.78cqh); aspect-ratio: 16 / 9; transform: translate3d(-50%, -50%, 0) scale(var(--hs, 1)); transform-origin: 50% 46%; will-change: transform; }
 .hydro-cam img { width: 100%; height: 100%; display: block; }
 .callouts--hydro li { transition-delay: 0s; }
 .hydro.is-lit .callouts--hydro li { opacity: 1; transition-delay: .3s; }
@@ -127,12 +137,7 @@
 .cap-close .sources li[id]:target { color: var(--text-primary); }
 
 /* ——— tablet and mobile ——— */
-@media (max-width: 1100px) {
-    .cfg-select { grid-template-columns: repeat(6, minmax(172px, 1fr)); overflow-x: auto; scrollbar-width: none; }
-    .cfg-select::-webkit-scrollbar { display: none; }
-}
 @media (max-width: 900px) {
-    .callouts:not(.callouts--hydro) { display: none; }
     .problem-list { grid-template-columns: 1fr; gap: 44px; }
     .problem-list li { padding: 28px 0 0; border-left: 0; border-top: 1px solid color-mix(in srgb, var(--brand-silver) 40%, transparent); }
     .problem-list li:first-child { padding-top: 0; border-top: 0; }
@@ -142,29 +147,13 @@
     .cap-close .sources { grid-template-columns: 1fr; }
 }
 
-/* portrait: the render is 9:16; the headline sits in the sky, the vessel below it */
-@media (max-aspect-ratio: 1/1) {
-    .frames { width: max(100vw, 56.25vh); width: max(100cqw, 56.25cqh); aspect-ratio: 9 / 16; }
-    .stage-shade { background: linear-gradient(0deg, color-mix(in srgb, var(--cobalt-field) 62%, transparent) 0%, transparent 34%); }
-    .cap-copy { top: clamp(100px, 15vh, 150px); }
-    .cfg-readout { bottom: 92px; }
-    .cfg-select { bottom: 18px; scroll-snap-type: x mandatory; }
-    .cfg-select button { scroll-snap-align: start; }
-    .sparkle { -webkit-mask-image: radial-gradient(ellipse 46% 13% at 52% 60%, transparent 55%, #000 100%); mask-image: radial-gradient(ellipse 46% 13% at 52% 60%, transparent 55%, #000 100%); -webkit-mask-composite: source-over; mask-composite: add; }
-    /* the armed study only exists as a landscape render: seat it on the horizon of the portrait sea, feathered into it */
-    .frame--armed { inset: auto 0; top: 42.5%; height: 31.6%; -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent); }
-    .stage[data-active="armed"] .frame[data-cfg="multirole"] { opacity: 1; transform: none; }
-}
-
 /* ——— reduced motion: static compositions ——— */
-.reduced .frame { transition: none; }
-.reduced .frames { transform: translate3d(-50%, -50%, 0); }
+.reduced .cfg-indicator, .reduced .cfg label span { transition: none !important; }
 .reduced .hydro { height: auto; }
 .reduced .hydro-stage { position: relative; height: 80vh; }
 .reduced .hydro-copy { opacity: 1; transform: none; }
 .reduced .callouts--hydro li { opacity: 1; }
 .reduced .problem-bg, .reduced .solution-pano img { transform: none; }
-@media (prefers-reduced-motion: reduce) { .cfg-select button i { animation: none !important; } }
 
 /* ——— seams: a static sea-wave edge where cobalt meets neutral paper ——— */
 .solution::before, .hydro::after { content: ''; position: absolute; left: 0; right: 0; z-index: 3; height: clamp(22px, 3.4vw, 56px); pointer-events: none; background: var(--paper);
@@ -173,8 +162,3 @@
 .solution::before { top: calc(-1 * clamp(22px, 3.4vw, 56px) + 1px); }
 .hydro::after { bottom: -1px; }
 .solution-pano img { filter: saturate(.9) contrast(1.12); }
-
-/* The renders' pale sky is graded toward Mediterranean blue. */
-.stage::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: multiply; background: linear-gradient(180deg, color-mix(in srgb, var(--accent-deep) 62%, transparent) 0%, color-mix(in srgb, var(--accent-primary) 34%, transparent) 26%, transparent 44%); }
-@media (max-width: 900px) { .cfg-legend { display: none; } }
-@media (max-aspect-ratio: 1/1) { .cfg-readout { bottom: 100px; } .stage::before { background: linear-gradient(180deg, color-mix(in srgb, var(--accent-deep) 70%, transparent) 0%, color-mix(in srgb, var(--accent-primary) 45%, transparent) 30%, transparent 50%); } }

@@ -21,7 +21,7 @@ Use a server that disables caching while editing JS modules.
 | `js/site.js` | Palette, navigation, page transition, page labels, scroll reveals. Loaded by every page. |
 | `js/site.config.js` | **Page names and file names.** Rename a page here (see the comment in the file). |
 | `js/media.config.js` | All homepage media: hero sea, reveal and macro videos, orbit frames, GLB. |
-| `js/materials.config.js` | `WATER_LIGHT` (caustics and the Capabilities `sparkle` preset) and `VESSEL_MATERIAL` (3D model). |
+| `js/materials.config.js` | `WATER_LIGHT` (caustics, plus an unused `sparkle` preset) and `VESSEL_MATERIAL` (3D model). |
 | `theme-config.js` | The five palettes (plus the earlier Chanukah Royal). Single source of truth for CSS and WebGL. |
 | `archive/legacy-pages/` | Previous Development, Market, Technology, Team and Contact pages and the glitter-era homepage, CSS and shaders. Not built or published. |
 
@@ -41,12 +41,13 @@ The orbit (`js/orbit.js`) starts loading as the vessel section approaches, fetch
 
 ## Capabilities page
 
-"One Platform. Multiple Missions." Sections: configuration selector (ocean renders, locked camera, six payload concepts), The Maritime Problem (three cited statements, each with a design response), Our Proposed Solution (WaveShift and hydrodynamics), a closing note. Plain sticky positioning drives the cutaway; there is no scroll hijacking. Terminology: AAV (Autonomous Aerial Vehicle) and AUV (Autonomous Underwater Vehicle). The Torpedo payload is a *proposed* category with no CAD or render, so selecting it shows the common platform with an explicit "not yet modelled" label; it is never illustrated with AUV imagery.
+"One Platform. Multiple Missions." Sections: the product showcase, The Maritime Problem (three cited statements, each with a design response), Our Proposed Solution (WaveShift and hydrodynamics), a closing note. Plain sticky positioning drives the cutaway; there is no scroll hijacking. Terminology: AAV (Autonomous Aerial Vehicle) and AUV (Autonomous Underwater Vehicle). Only configurations with matching imagery are offered, so there is no torpedo option.
 
-- Render sources: `assets/Capabilities/` is the full local render collection and is **git-ignored and never deployed**. `python3 scripts/prepare-capabilities-assets.py` copies an explicit allowlist of web exports into `assets/dd/capabilities/` (about 3.4 MB). The armed concept (`ocean_armed_*`) is the approved image from `internal_review/`, re-encoded to WebP; no EXR, PNG master, Blender file or CAD is copied.
-- Sun sparkle: `js/fx.js` with `WATER_LIGHT.sparkle`. The still render is treated as a height field, so glints sit on sun-facing wave slopes and each one flashes at its own seeded phase. A mask (`vessel_mask.webp`) keeps sparkle off the hull. Tune live on localhost with `window.__ddSparkle.setParams({ glint: 8 })`.
-- The armed study is only shown on request (never in the auto-cycle), is labelled "concept", and on portrait screens is seated on the sea horizon because it only exists as a landscape render.
-- Hull engraving: the CAD carries "WAVESHIFT" lettering, visible in the close ocean renders. It is preserved.
+- **Product showcase:** five studio renders from one locked camera (`CONFIGS` in `js/capabilities.js`; `aav` uses the `studio_uav_*` files). Choosing one fades it in over the previous render (500 ms), so unchanged pixels never move. It does not respond to scrolling or cycle on its own. Keyboard: native radio buttons (arrow keys). Touch: swipe the render. Reduced motion swaps instantly.
+- **Adding a configuration:** it needs a render from the same camera and lighting, an entry in `CONFIGS`, a radio button in `capabilities.html`, and a source line in the script below.
+- Render sources: `assets/Capabilities/` is the full local render collection and is **git-ignored and never deployed**. `python3 scripts/prepare-capabilities-assets.py` publishes an explicit allowlist into `assets/dd/capabilities/`. The only file taken from `internal_review/` is the approved armed studio concept (`studio_armed_*`); no EXR, PNG master, Blender file or CAD is copied.
+- The stacked (tablet portrait and phone) layout crops the same landscape frames to the vessel. Its `--studio-*` background colours are sampled from the render backdrop, so re-sample them if the studio is re-rendered.
+- Hull engraving: the CAD carries "WAVESHIFT" lettering. It is preserved.
 
 ## Sun glitter
 
