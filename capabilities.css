@@ -1,5 +1,13 @@
 /* Capabilities page. Tokens, header, footer and buttons come from site.css; shared section pieces from pages.css. */
 
+/* The section insets already clear the fixed header. Align the backgrounds flush
+   with the viewport and leave the entire sticky waterline outside the snap areas. */
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-snap-type: y proximity; }
+    .showcase, .problem, .solution-top { scroll-snap-align: start; }
+    .site-footer { scroll-snap-align: end; }
+}
+
 /* The showcase and the cutaway share one trick: a 16:9 "cover box" sized from the container, so each render
    keeps its composition at any viewport shape. */
 .showcase, .hydro-stage { container-type: size; }
