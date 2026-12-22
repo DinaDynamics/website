@@ -66,7 +66,7 @@ vec3 sunGlints(vec2 uv){
   float dapple = 0.62 + 0.38 * vnoise(uv * vec2(3.0, 5.0) + vec2(uTime * 0.025, -uTime * 0.018));
   float notFoam = 1.0 - smoothstep(0.5, 0.82, foam) * uFoamMask;
   float horizon = 1.0 - smoothstep(uHorizon - 0.02, uHorizon + 0.02, uv.y);
-  vec3 col = mix(vec3(1.0, 0.97, 0.9), uLight, 0.28);
+  vec3 col = mix(vec3(1.0), uLight, 0.18);
   return col * spec * path * dapple * notFoam * horizon * uGlint * (uTwinkle > 0.0 ? mix(1.0, twinkle(uv), uTwinkle) : 1.0);
 }
 

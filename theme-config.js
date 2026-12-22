@@ -20,9 +20,9 @@ export function applyTheme(name = 'electric-cobalt') {
     '--accent-primary': theme.accentPrimary,
     '--accent-light': theme.accentLight,
     // Semantic tokens derived from the five core values. Components and shaders read these, never raw hex.
-    // Type is warm sunlit white over cobalt; neutral metallic silver is reserved for display type and plates.
-    '--text-primary': `color-mix(in srgb, ${theme.silver} 28%, #fff6e6)`,
-    '--text-secondary': `color-mix(in srgb, ${theme.silver} 58%, #fff0d8)`,
+    // Neutral daylight and silver remain independent of the selected ocean palette.
+    '--text-primary': `color-mix(in srgb, ${theme.silver} 16%, #ffffff)`,
+    '--text-secondary': `color-mix(in srgb, ${theme.silver} 45%, #ffffff)`,
     '--text-on-light': theme.darkBg,
     '--text-on-accent': '#FFFFFF',
     '--glow-primary': theme.accentLight,

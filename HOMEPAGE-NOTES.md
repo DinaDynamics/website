@@ -54,12 +54,12 @@ The hero sea is real footage, so the glitter is real. It is graded to cobalt in 
 
 ## Colour and type
 
-Direction: bright Mediterranean daylight, rich cobalt water, premium neutral metal. Paper is warm sunlit stone (not icy blue-white), type on cobalt is warm white, the silver gradients are neutral grey with deep mid-tones for contrast, and a `--sun` amber accent replaces pale blue on small details. The renders' pale skies are graded to cobalt website-side (multiply gradients) and a soft-light sun grade is laid over them (`.sun-grade`, `.sunlight`). No frosted glass. Every homepage seam passes through the same cobalt field (`--enter`, `--veil`, `.open-dip`) so the scenes read as one presentation.
+Direction: brilliant Mediterranean daylight, saturated cobalt water and neutral polished aluminium. Paper, sunlight and silver use neutral whites and greys rather than beige or amber; the five palettes continue to drive the ocean fields and accents. The renders' pale skies are graded to cobalt website-side, with a neutral soft-light daylight grade (`.sun-grade`, `.sunlight`). Every homepage seam passes through the same cobalt field (`--enter`, `--veil`, `.open-dip`) so the scenes read as one presentation.
 
 Earlier, cooler treatment: see commits `202464e` and `6799ffc`.
 
 
-Bright daylight: pale sky-paper surfaces (`--paper`) and deep cobalt fields (`--cobalt-field`); no near-black navy. Scope a section with `.on-paper` or `.on-cobalt` and the type tokens re-point automatically (silver on cobalt, ink on paper). The header turns to a pale frosted bar after the hero. The wordmark (`.brand-mark`, `.hero-wordmark`) is a Helvetica Neue stack matching dinadynamics.com and is temporary. All values derive from `theme-config.js`; preview a palette on localhost with `?theme=deep-atlantic`.
+Bright daylight: neutral paper surfaces (`--paper`) and deep cobalt fields (`--cobalt-field`). Scope a section with `.on-paper` or `.on-cobalt` and the type tokens re-point automatically (silver on cobalt, ink on paper). The header turns to a pale solid bar after the hero. The wordmark (`.brand-mark`, `.hero-wordmark`) is a Helvetica Neue stack matching dinadynamics.com and is temporary. Palette values derive from `theme-config.js`; preview a palette on localhost with `?theme=deep-atlantic`.
 
 ## Media
 
