@@ -17,7 +17,7 @@ const CONFIGS = {
     aav: { file: 'uav', detail: 'A VTOL Autonomous Aerial Vehicle on the deck cradle.', alt: 'Concept rendering of WaveShift carrying a VTOL Autonomous Aerial Vehicle on the deck cradle' },
     auv: { file: 'auv', detail: 'Two docked Autonomous Underwater Vehicles, mounted outboard.', alt: 'Concept rendering of WaveShift with two docked Autonomous Underwater Vehicles' },
     multirole: { file: 'multirole', detail: 'Aerial and underwater vehicles on one hull.', alt: 'Concept rendering of the WaveShift multirole configuration with aerial and underwater vehicles' },
-    armed: { file: 'armed', detail: 'A concept study of an armed payload on the AAV. Visualization only.', alt: 'Concept visualization of an armed payload on the WaveShift aerial vehicle' }
+    armed: { file: 'armed', detail: 'A concept study of an armed payload on the AAV.', alt: 'Concept visualization of an armed payload on the WaveShift aerial vehicle' }
 };
 const KEYS = Object.keys(CONFIGS);
 const FADE_MS = 500;
@@ -114,8 +114,8 @@ function updateHydro(r) {
     if (r.bottom < 0 || r.top > innerHeight) return;
     const p = clamp(-r.top / (r.height - innerHeight));
     hydro.style.setProperty('--hs', (1 + 0.14 * ease(p)).toFixed(4));
-    hydro.style.setProperty('--ho', smooth(0.22, 0.5, p).toFixed(3));
-    hydro.classList.toggle('is-lit', p > 0.34);
+    // the three priorities light one after another as the camera descends, then hold
+    [[0.12, 0.26], [0.34, 0.48], [0.56, 0.7]].forEach(([from, to], i) => hydro.style.setProperty(`--a${i + 1}`, smooth(from, to, p).toFixed(3)));
 }
 
 if (!reduced) {

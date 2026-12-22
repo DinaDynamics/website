@@ -29,11 +29,13 @@ Use a server that disables caching while editing JS modules.
 
 | Scene | What it does |
 | --- | --- |
-| 01 Sea | Daylight sea footage with natural sun glitter, stacked DINA / DYNAMICS wordmark (production structure), silver type. |
-| 02 Reveal | A wavy mask rises and reveals the corrected reveal video (portrait screens keep the art-directed still). |
-| 03 Vessel | Scroll-scrubbed 96-frame orbit (`js/orbit.js`). |
-| 04 Waterline | Dive through the waterline with soft caustics. |
-| Closing | Formation render of three WaveShift configurations with a link to Capabilities. |
+| 01 Hero | Daylight sea footage with natural sun glitter, stacked DINA / DYNAMICS wordmark, one line of disciplines, one line of purpose, one action. |
+| 02 Reveal | A wavy mask rises and reveals the vessel video ("Introducing WaveShift."; portrait screens keep the art-directed still). |
+| 03 Vessel | Scroll-scrubbed 96-frame orbit (`js/orbit.js`) with three chapters: Hydrodynamics, Propulsion, Autonomy. |
+| 04 Waterline | Dive through the waterline with soft caustics. Imagery only, by design: it carries no text. |
+| Closing | "American engineering." over the formation render, with a link to Capabilities. |
+
+The copy is the founders' own wording (see the editorial brief). Do not add slogans or explanatory paragraphs; the imagery carries the story, and the site never names customers, countries, adversaries or conflicts.
 
 The macro video and collage were removed (the clip has a baked-in star flare). Fewer, stronger scenes.
 
@@ -41,8 +43,11 @@ The orbit (`js/orbit.js`) starts loading as the vessel section approaches, fetch
 
 ## Capabilities page
 
-"One Platform. Multiple Missions." Sections: the product showcase, The Maritime Problem (three cited statements, each with a design response), Our Proposed Solution (WaveShift and hydrodynamics), a closing note. Plain sticky positioning drives the cutaway; there is no scroll hijacking. Terminology: AAV (Autonomous Aerial Vehicle) and AUV (Autonomous Underwater Vehicle). Only configurations with matching imagery are offered, so there is no torpedo option.
+"One Platform. Multiple Missions." Sections: the product showcase, the maritime challenge ("The race for autonomy extends to sea."), WaveShift (the waterline cutaway, with the three engineering priorities lit in turn as the camera descends: `updateHydro` in `js/capabilities.js`), and a closing. Plain sticky positioning drives the cutaway; there is no scroll hijacking. Terminology: AAV (Autonomous Aerial Vehicle) and AUV (Autonomous Underwater Vehicle). Only configurations with matching imagery are offered, so there is no torpedo option.
 
+- **Disclosure and sources:** one discreet footer line states that WaveShift is under development and imagery represents design concepts. Do not repeat it per section. The only footnote is a University of Plymouth article (checked: it supports the unmanned-and-personnel claim); add a source only for a factual claim, and verify it.
+- **Domestic manufacturing** is a company objective. Copy must say "building toward" or similar, never that production exists.
+- **United States mark:** the footer pairs a one-ink national flag (`assets/dd/img/flag-us.svg`, drawn to the proportions of Executive Order 10834: 13 stripes, 7-stripe canton, 50 stars) with "United States". It inherits the footer's ink, so it never introduces a new colour.
 - **Product showcase:** five studio renders from one locked camera (`CONFIGS` in `js/capabilities.js`; `aav` uses the `studio_uav_*` files). Choosing one fades it in over the previous render (500 ms), so unchanged pixels never move. It does not respond to scrolling or cycle on its own. Keyboard: native radio buttons (arrow keys). Touch: swipe the render. Reduced motion swaps instantly.
 - **Adding a configuration:** it needs a render from the same camera and lighting, an entry in `CONFIGS`, a radio button in `capabilities.html`, and a source line in the script below.
 - Render sources: `assets/Capabilities/` is the full local render collection and is **git-ignored and never deployed**. `python3 scripts/prepare-capabilities-assets.py` publishes an explicit allowlist into `assets/dd/capabilities/`. The only file taken from `internal_review/` is the approved armed studio concept (`studio_armed_*`); no EXR, PNG master, Blender file or CAD is copied.

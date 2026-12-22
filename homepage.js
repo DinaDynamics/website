@@ -95,7 +95,7 @@ function initScenes() {
 
     /* intro */
     const intro = gsap.timeline({ defaults: { ease: 'power3.out' }, delay: 0.15 });
-    intro.from('.hero-eyebrow', { opacity: 0, x: -20, duration: 1 }, 0)
+    intro.from('.hero-tagline', { opacity: 0, x: -20, duration: 1 }, 0.8)
         .from('.hero-wordmark span', { opacity: 0, y: 40, duration: 1.4, stagger: 0.14, ease: 'power4.out' }, 0.1)
         .fromTo(sheenState, { v: 0 }, { v: 0.62, duration: 2.4, ease: 'power2.inOut' }, 0.2)
         .from('.hero-description, .hero-action', { opacity: 0, y: 18, duration: 1.1, stagger: 0.15 }, 0.9)
@@ -182,7 +182,7 @@ function initScenes() {
         }
     });
     openTl
-        .to('.hero-eyebrow, .hero-description, .hero-action, .scroll-cue', { opacity: 0, y: -30, duration: 1, ease: 'power2.in' }, 0)
+        .to('.hero-tagline, .hero-description, .hero-action, .scroll-cue', { opacity: 0, y: -30, duration: 1, ease: 'power2.in' }, 0)
         .to('.hero-wordmark', { scale: 1.5, opacity: 0, xPercent: -6, duration: 2.2, ease: 'power2.in' }, 0.1)
         .fromTo('.layer-wave .parallax', { '--s': 1 }, { '--s': 1.3, duration: 5.2 }, 0)
         .fromTo('.layer-reveal .parallax', { '--s': 1.35, '--tx': '0%' }, { '--s': 1.16, '--tx': '7.5%', duration: 5, ease: 'power2.out' }, 1.6)
@@ -241,8 +241,6 @@ function initScenes() {
         dm.S = Math.max(2, H / (H - dm.T) + 0.06);
     }
     measureDepth();
-    const depthAbove = $('.depth-above');
-    const depthBelow = $('.depth-below');
     function applyDepth(p) {
         const e = p * p * (3 - 2 * p) * 0.35 + p * 0.65;
         const s = 1 + e * (dm.S - 1), t = e * dm.T;
@@ -252,12 +250,6 @@ function initScenes() {
         depthStage.style.setProperty('--band', (14 * (0.6 + 0.4 * Math.sin(Math.PI * clamp(p * 1.4)))).toFixed(2));
         depthStage.style.setProperty('--band-o', (clamp(wl / (dm.H * 0.12) + 0.3) * (wl < dm.H * 1.02 ? 1 : 0) * (1 - smooth(0.78, 0.96, p))).toFixed(3));
         depthStage.style.setProperty('--caustic', smooth(0.28, 0.85, p).toFixed(3));
-        depthAbove.style.opacity = 1 - smooth(0.04, 0.34, p);
-        depthAbove.style.transform = `translateY(${-p * 90}px)`;
-        const o = smooth(0.68, 0.92, p);
-        depthBelow.style.visibility = o > 0 ? 'visible' : 'hidden';
-        depthBelow.style.opacity = o;
-        depthBelow.style.transform = `translateY(${(1 - o) * 40}px)`;
     }
     applyDepth(0);
     ScrollTrigger.create({ id: 'depth', trigger: depthStage, start: 'top top', end: '+=240%', pin: true, onRefreshInit: measureDepth, onUpdate: self => applyDepth(self.progress) });
