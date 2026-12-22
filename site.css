@@ -90,10 +90,12 @@ h1 em, h2 em, .chrome-text { font-style: normal; font-weight: 400; background: v
 .site-header.on-dark:not(.is-solid) a { text-shadow: 0 1px 8px color-mix(in srgb, var(--bg-primary) 60%, transparent); }
 .site-header.on-dark:not(.is-solid) .nav-contact { text-shadow: none; }
 .site-header.is-solid { padding-block: 14px; background: color-mix(in srgb, var(--paper) 96%, transparent); box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 14%, transparent), 0 10px 30px -18px rgba(5, 15, 32, .35); }
-/* production-style stacked wordmark: Helvetica Neue, heavy, tight; replaceable when a logo is chosen */
-.brand-mark { display: block; font: 900 13px/1.05 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: .1em; color: var(--hdr-ink); }
-.brand-mark span:first-child { display: block; font-size: 21px; letter-spacing: -.04em; }
-.brand-mark span:last-child { display: block; margin-top: 2px; font-size: 8.5px; letter-spacing: .22em; padding-left: 2px; }
+/* Keep the small blue lettering clear of the horizon on wide ocean headers. */
+.brand-mark { --logo-height: clamp(46px, 3.6vw, 54px); }
+.brand-mark img { width: auto; height: var(--logo-height); }
+@media (min-aspect-ratio: 5/4) {
+    .site-header:not(.is-solid) .brand-mark--sea img { content: url('assets/dd/brand/crest.svg'); width: var(--logo-height); }
+}
 .site-nav { display: flex; align-items: center; gap: clamp(18px, 2.6vw, 44px); }
 .site-nav a { font: 800 10px/1 var(--font-body); letter-spacing: .18em; text-transform: uppercase; color: var(--hdr-ink); position: relative; padding: 8px 0; }
 .site-nav a:not(.nav-contact)::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent-primary); transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease); }
@@ -119,7 +121,8 @@ h1 em, h2 em, .chrome-text { font-style: normal; font-weight: 400; background: v
 /* ——— footer: a bar of brushed metal ——— */
 .site-footer { position: relative; display: grid; grid-template-columns: auto 1fr auto; gap: 14px 40px; align-items: center; padding: 38px var(--gutter); border-top: 2px solid #fff; background: linear-gradient(115deg, #dedede, #b5b5b5 48%, #ededed); color: var(--text-on-light); font: 700 9px/1.6 var(--font-display); letter-spacing: .2em; text-transform: uppercase; }
 .site-footer p { margin: 0; }
-.footer-mark { font-size: 12px; letter-spacing: .34em; }
+.footer-mark { justify-self: start; }
+.footer-mark img { width: 164px; height: auto; }
 .footer-nav { display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: center; }
 .footer-nav a { padding: 6px 0; border-bottom: 1px solid transparent; transition: border-color .3s; }
 .footer-nav a:hover, .footer-nav a[aria-current] { border-color: var(--text-on-light); }
@@ -139,5 +142,9 @@ h1 em, h2 em, .chrome-text { font-style: normal; font-weight: 400; background: v
     .footer-nav { justify-content: flex-start; }
     .footer-note { grid-column: 1; }
     .footer-legal { justify-self: start; }
+}
+@media (max-width: 374px) {
+    .site-footer { padding-block: 16px; row-gap: 8px; }
+    .footer-nav { column-gap: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .page-wipe { display: none; } }
