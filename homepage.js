@@ -16,7 +16,7 @@ const root = document.documentElement;
 
 /* ——— hero footage comes from js/media.config.js ——— */
 const waveVideo = $('.wave-video');
-if (MEDIA.hero?.mp4 && !waveVideo.currentSrc.endsWith(MEDIA.hero.mp4)) {
+if (MEDIA.hero?.mp4 && !waveVideo.querySelector('source').src.endsWith(MEDIA.hero.mp4)) {
     waveVideo.poster = MEDIA.hero.poster;
     waveVideo.querySelector('source').src = MEDIA.hero.mp4;
     waveVideo.load();
@@ -85,6 +85,7 @@ if (reduced) {
     $$('.fx').forEach(c => c.dataset.static = '');
     window.addEventListener('load', () => { $$('canvas[data-fx]').forEach(c => fxs[c.dataset.fx]?.render(true)); });
 } else {
+    waveVideo.play().catch(() => {});
     gsap.registerPlugin(ScrollTrigger);
     initScenes();
 }

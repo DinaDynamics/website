@@ -121,7 +121,21 @@ export function createOrbit(canvas, { frames, path, onLoadProgress, windowAhead 
     }
 
     // Landscape: cover-fit. Portrait: a wider crop so the whole vessel stays in frame, with the top and
-    // bottom bands filled by a softened stretch of the frame's own edge rows (reads as sea haze).
+    // bottom bands filled by the average tone of the frame's edge rows, feathered into the picture.
+    const edge = document.createElement('canvas');
+    edge.width = edge.height = 1;
+    const edgeCtx = edge.getContext('2d', { willReadFrequently: true });
+    // from: the screen edge · seam: where the frame starts · to: where the feather has fully cleared
+    function band(img, sy, sx, sw, from, seam, to) {
+        edgeCtx.drawImage(img, sx, sy, sw, 3, 0, 0, 1, 1);
+        const [r, g, b] = edgeCtx.getImageData(0, 0, 1, 1).data;
+        const fill = ctx.createLinearGradient(0, from, 0, to);
+        fill.addColorStop(0, `rgb(${r} ${g} ${b})`);
+        fill.addColorStop((seam - from) / (to - from), `rgb(${r} ${g} ${b})`);
+        fill.addColorStop(1, `rgb(${r} ${g} ${b} / 0)`);
+        ctx.fillStyle = fill;
+        ctx.fillRect(0, Math.min(from, to), w, Math.abs(to - from));
+    }
     function paint(img, alpha) {
         const iw = img.width, ih = img.height;
         ctx.globalAlpha = alpha;
@@ -130,13 +144,12 @@ export function createOrbit(canvas, { frames, path, onLoadProgress, windowAhead 
             ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
         } else {
             const s = Math.max((w / iw) * 2.1, w / iw), dw = iw * s, dh = ih * s, dy = (h - dh) / 2, dx = (w - dw) / 2;
-            if (dy > 0) {
-                ctx.filter = 'blur(14px)';
-                ctx.drawImage(img, 0, 0, iw, 3, dx, -20, dw, dy + 22);
-                ctx.drawImage(img, 0, ih - 3, iw, 3, dx, dy + dh - 2, dw, dy + 22);
-                ctx.filter = 'none';
-            }
             ctx.drawImage(img, dx, dy, dw, dh);
+            if (dy > 0) {
+                const feather = dh * 0.16;
+                band(img, 0, -dx / s, w / s, 0, dy, dy + feather);
+                band(img, ih - 3, -dx / s, w / s, h, dy + dh, dy + dh - feather);
+            }
         }
         ctx.globalAlpha = 1;
     }

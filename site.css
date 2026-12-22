@@ -4,18 +4,18 @@
 @font-face { font-family: 'Syncopate'; font-weight: 700; font-display: swap; src: url('assets/fonts/syncopate-latin-700-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Manrope'; font-weight: 200 800; font-display: swap; src: url('assets/fonts/manrope-latin-wght-normal.woff2') format('woff2'); }
 
-/* Palette tokens are written by theme-config.js (applyTheme). These are the Electric Cobalt fallbacks. */
+/* Palette tokens are written by theme-config.js (applyTheme). These are the Mediterranean Daylight fallbacks. */
 :root {
     --brand-silver: #c0c0c0;
-    --bg-primary: #050f20;
-    --accent-deep: #0047ab;
-    --accent-primary: #007bff;
-    --accent-light: #70b9ff;
+    --bg-primary: #06213d;
+    --accent-deep: #045483;
+    --accent-primary: #0a78c2;
+    --accent-light: #9ccbef;
     --text-primary: color-mix(in srgb, var(--brand-silver) 16%, #fff);
     --text-secondary: color-mix(in srgb, var(--brand-silver) 45%, #fff);
-    --text-on-light: #050f20;
+    --text-on-light: #06213d;
     --text-on-accent: #ffffff;
-    --glow-primary: #70b9ff;
+    --glow-primary: #9ccbef;
     --sun: #fff;
     --sun-soft: #e0e0e0;
     --metal-dark: color-mix(in srgb, var(--brand-silver) 38%, var(--accent-deep));
@@ -25,8 +25,8 @@
     /* Saturated ocean colour against neutral aluminium and daylight. */
     --cobalt-field: color-mix(in srgb, var(--accent-deep) 96%, var(--bg-primary));
     --cobalt-field-2: color-mix(in srgb, var(--accent-primary) 20%, var(--accent-deep));
-    --paper: #f3f3f2;
-    --paper-2: #dedfdf;
+    --paper: #f7f8f8;
+    --paper-2: #e2e4e5;
     --ink: var(--bg-primary);
     --abyss: var(--cobalt-field);
     --sea: var(--cobalt-field);
@@ -86,7 +86,9 @@ h1 em, h2 em, .chrome-text { font-style: normal; font-weight: 400; background: v
 /* ——— header ——— */
 .site-header { position: fixed; z-index: 50; top: 0; left: 0; width: 100%; padding: 22px var(--gutter); display: flex; justify-content: space-between; align-items: center; gap: 30px; pointer-events: none; transition: background .5s, padding .5s var(--ease), box-shadow .5s; --hdr-ink: var(--ink); }
 .site-header > * { pointer-events: auto; }
-.site-header.on-dark:not(.is-solid) { --hdr-ink: #fff; background: linear-gradient(180deg, color-mix(in srgb, var(--bg-primary) 62%, transparent), transparent); }
+.site-header.on-dark:not(.is-solid) { --hdr-ink: #fff; background: linear-gradient(180deg, color-mix(in srgb, var(--accent-deep) 68%, transparent), transparent); }
+.site-header.on-dark:not(.is-solid) a { text-shadow: 0 1px 8px color-mix(in srgb, var(--bg-primary) 60%, transparent); }
+.site-header.on-dark:not(.is-solid) .nav-contact { text-shadow: none; }
 .site-header.is-solid { padding-block: 14px; background: color-mix(in srgb, var(--paper) 96%, transparent); box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 14%, transparent), 0 10px 30px -18px rgba(5, 15, 32, .35); }
 /* production-style stacked wordmark: Helvetica Neue, heavy, tight; replaceable when a logo is chosen */
 .brand-mark { display: block; font: 900 13px/1.05 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: .1em; color: var(--hdr-ink); }

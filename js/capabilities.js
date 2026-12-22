@@ -34,7 +34,7 @@ let ticket = 0;
 frames.firstElementChild.dataset.config = selected;
 
 function makeFrame(key) {
-    const path = `assets/dd/capabilities/studio_${CONFIGS[key].file}`;
+    const path = `assets/dd/graded/capabilities/studio_${CONFIGS[key].file}`;
     const img = new Image(2560, 1440);
     img.fetchPriority = 'low';
     img.sizes = sizes;

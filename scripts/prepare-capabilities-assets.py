@@ -5,6 +5,7 @@ It is git-ignored and never deployed. Only the explicit allowlist below is publi
 finals/ exports, plus the one approved armed studio concept from internal_review.
 
     python3 scripts/prepare-capabilities-assets.py
+    python3 scripts/grade-renders.py    # the pages load the graded copies
 """
 from pathlib import Path
 from shutil import copyfile

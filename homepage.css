@@ -20,11 +20,10 @@
 .layer-reveal .parallax { --d: 1.7; }
 .parallax picture { display: contents; }
 .wave-video, .reveal-still { width: 100%; height: 100%; object-fit: cover; }
-.reveal-still, .video-slot video { filter: contrast(1.14) saturate(1.12); }
-/* the footage is graded in the file itself; this veil only seats the silver type on the water at left */
-.layer-wave::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(75% 70% at 18% 62%, color-mix(in srgb, var(--cobalt-field) 55%, transparent), transparent 72%), linear-gradient(0deg, color-mix(in srgb, var(--cobalt-field) 38%, transparent), transparent 36%); }
+/* the footage is graded in the file itself; this light veil only seats the silver type on the water at left */
+.layer-wave::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 55% at 18% 68%, color-mix(in srgb, var(--cobalt-field) 34%, transparent), transparent 72%); }
 .layer-reveal { clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); visibility: hidden; }
-.reveal-grade { position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--cobalt-field) 72%, transparent) 0%, color-mix(in srgb, var(--cobalt-field) 28%, transparent) 40%, transparent 62%), linear-gradient(0deg, color-mix(in srgb, var(--cobalt-field) 45%, transparent), transparent 38%); pointer-events: none; }
+.reveal-grade { position: absolute; inset: 0; background: radial-gradient(70% 62% at 8% 92%, color-mix(in srgb, var(--cobalt-field) 72%, transparent), color-mix(in srgb, var(--cobalt-field) 30%, transparent) 55%, transparent 82%); pointer-events: none; }
 .video-slot { position: absolute; inset: 0; }
 .video-slot video { width: 100%; height: 100%; object-fit: cover; }
 .foam { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
@@ -38,7 +37,7 @@
 .hero-copy { position: absolute; z-index: 5; left: var(--gutter); right: var(--gutter); top: 50%; transform: translateY(-46%); display: block; }
 .hero-tagline { margin: clamp(30px, 5vh, 48px) 0 0 6px; font: 700 clamp(11px, .95vw, 14px)/1.6 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: .26em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 14px rgba(0, 40, 110, .7); }
 .hero-wordmark { margin: 0; width: max-content; max-width: 100%; font: 900 clamp(100px, 21vw, 340px)/.7 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: -.075em; background: none; filter: drop-shadow(0 2px 0 rgba(255, 255, 255, .24)) drop-shadow(0 10px 20px rgba(0, 30, 75, .4)); will-change: transform; }
-.hero-wordmark span { display: block; color: transparent; background: linear-gradient(165deg, #fff 2%, #dedede 17%, #898989 31%, #fafafa 43%, #c3c3c3 51%, #777 60%, #f9f9f9 73%, #a4a4a4 90%, #e8e8e8 100%); -webkit-background-clip: text; background-clip: text; }
+.hero-wordmark span { display: block; color: transparent; background: linear-gradient(165deg, #fff 2%, #e4e4e4 17%, #929292 31%, #fff 43%, #cacaca 51%, #838383 60%, #fff 73%, #ababab 90%, #eee 100%); -webkit-background-clip: text; background-clip: text; }
 .hero-wordmark .wm-dina { padding-right: .08em; transform: rotateX(calc(var(--my, 0) * -4deg)) rotateY(calc(var(--mx, 0) * 5deg)); }
 .hero-wordmark .wm-dynamics { font-size: .29em; line-height: 1.15; letter-spacing: .15em; padding-left: .07em; margin-top: .12em; background-position: calc(var(--sheen, .5) * 100%) 0; }
 .hero-description { max-width: 34ch; margin: 12px 0 0 6px; text-wrap: balance; font: 500 clamp(15px, 1.2vw, 19px)/1.5 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #fff; text-shadow: 0 1px 14px rgba(0, 40, 110, .7); }
@@ -53,13 +52,13 @@
 .reveal-copy { position: absolute; z-index: 6; left: var(--gutter); bottom: clamp(48px, 11vh, 120px); width: min(760px, 86vw); visibility: hidden; }
 .reveal-copy h2 { font-size: clamp(28px, 4.6vw, 76px); }
 .reveal-copy .lede { max-width: 34ch; margin: 0; font-size: clamp(16px, 1.45vw, 22px); }
-.reveal-copy h2, .reveal-copy .lede { filter: drop-shadow(0 1px 14px rgba(0, 45, 120, .5)); }
+.reveal-copy .lede { filter: drop-shadow(0 1px 12px color-mix(in srgb, var(--bg-primary) 60%, transparent)); }
 
 /* ——— SCENE 03 ——— */
 .product { position: relative; background: var(--cobalt-field); }
 .orbit-stage { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; background: var(--cobalt-field); isolation: isolate; }
-.orbit-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: var(--enter, 1); filter: contrast(1.08) saturate(1.05); }
-.orbit-wash { position: absolute; inset: 0; pointer-events: none; opacity: var(--enter, 1); background: linear-gradient(90deg, color-mix(in srgb, var(--cobalt-field) 78%, transparent), color-mix(in srgb, var(--cobalt-field) 30%, transparent) 38%, transparent 56%), linear-gradient(0deg, color-mix(in srgb, var(--cobalt-field) 50%, transparent), transparent 26%); }
+.orbit-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: var(--enter, 1); }
+.orbit-wash { position: absolute; inset: 0; pointer-events: none; opacity: var(--enter, 1); background: linear-gradient(90deg, color-mix(in srgb, var(--cobalt-field) 62%, transparent), color-mix(in srgb, var(--cobalt-field) 22%, transparent) 36%, transparent 52%), linear-gradient(0deg, color-mix(in srgb, var(--cobalt-field) 36%, transparent), transparent 24%); }
 .orbit-title { position: absolute; left: var(--gutter); top: clamp(110px, 19vh, 190px); width: min(620px, 86vw); }
 .orbit-title h2 { font-size: clamp(26px, 4.2vw, 68px); }
 .chapters { list-style: none; margin: 0; padding: 0; }
@@ -88,10 +87,12 @@
 /* ——— closing ——— */
 .closing { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; display: flex; align-items: flex-end; padding: 0 var(--gutter) clamp(80px, 14vh, 150px); isolation: isolate; background: var(--cobalt-field); }
 .closing-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
-.closing::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, color-mix(in srgb, var(--cobalt-field) 90%, transparent) 0%, color-mix(in srgb, var(--cobalt-field) 55%, transparent) 40%, transparent 70%), linear-gradient(180deg, var(--cobalt-field) 0%, transparent 18%); }
+.closing::after { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(75% 68% at 10% 88%, color-mix(in srgb, var(--cobalt-field) 82%, transparent), color-mix(in srgb, var(--cobalt-field) 52%, transparent) 55%, transparent 86%), linear-gradient(180deg, var(--cobalt-field) 0%, transparent 16%); }
 .closing-copy { position: relative; z-index: 2; max-width: 660px; }
 .closing-veil { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--cobalt-field); opacity: var(--veil, 0); }
 .closing h2 { font-size: clamp(28px, 5.4vw, 92px); }
+.closing h2, .reveal-copy h2 { filter: drop-shadow(0 1px 14px color-mix(in srgb, var(--bg-primary) 55%, transparent)); }
+.closing .lede { text-shadow: 0 1px 10px color-mix(in srgb, var(--bg-primary) 70%, transparent); }
 
 /* ——— responsive ——— */
 @media (max-width: 900px) {
@@ -101,9 +102,10 @@
     .chapter { width: auto; max-width: 62vw; top: auto; bottom: 20vh; }
     .chapter[data-side] { left: var(--gutter); right: auto; text-align: left; }
     .orbit-title { top: 96px; }
+    .orbit-wash { background: linear-gradient(180deg, color-mix(in srgb, var(--cobalt-field) 76%, transparent), color-mix(in srgb, var(--cobalt-field) 58%, transparent) 22%, transparent 38%), linear-gradient(0deg, color-mix(in srgb, var(--cobalt-field) 62%, transparent), transparent 40%); }
     .closing-bg { object-position: 80% 50%; }
-    .closing::after { background: linear-gradient(0deg, color-mix(in srgb, var(--cobalt-field) 92%, transparent) 10%, transparent 75%), linear-gradient(180deg, var(--cobalt-field) 0%, transparent 14%); }
-    .reveal-grade { background: linear-gradient(0deg, color-mix(in srgb, var(--cobalt-field) 92%, transparent) 0%, color-mix(in srgb, var(--cobalt-field) 70%, transparent) 45%, transparent 78%); }
+    .closing::after { background: linear-gradient(0deg, color-mix(in srgb, var(--cobalt-field) 80%, transparent) 10%, color-mix(in srgb, var(--cobalt-field) 55%, transparent) 45%, transparent 75%), linear-gradient(180deg, var(--cobalt-field) 0%, transparent 14%); }
+    .reveal-grade { background: linear-gradient(0deg, color-mix(in srgb, var(--cobalt-field) 72%, transparent) 0%, color-mix(in srgb, var(--cobalt-field) 45%, transparent) 36%, transparent 66%); }
     .reveal-copy .lede { font-size: 14px; line-height: 1.6; }
     .reveal-copy h2 { margin-bottom: 16px; }
 }
@@ -115,6 +117,7 @@
 .reduced .layer-reveal { top: 100vh; clip-path: none; visibility: visible; }
 .reduced .hero-copy { top: 50vh; }
 .reduced .reveal-copy { visibility: visible; top: calc(100vh + 16vh); bottom: auto; }
+.reduced .reveal-grade { background: radial-gradient(75% 62% at 8% 32%, color-mix(in srgb, var(--cobalt-field) 84%, transparent), color-mix(in srgb, var(--cobalt-field) 46%, transparent) 58%, transparent 84%); }
 .reduced .foam, .reduced .sun-glare { display: none; }
 .reduced .orbit-stage { height: auto; min-height: 0; padding: 120px var(--gutter) 60px; display: grid; gap: 40px; }
 .reduced .orbit-canvas { position: relative; height: 56vh; }
@@ -129,14 +132,7 @@
 .open-dip { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: var(--cobalt-field); opacity: 0; }
 .orbit-hud { opacity: var(--exit, 1); }
 
-/* ——— neutral daylight across the renders ——— */
-.sun-grade { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; background: radial-gradient(75% 62% at 80% -10%, rgba(255, 255, 255, .8), transparent 74%), linear-gradient(180deg, rgba(255, 255, 255, .28), transparent 46%); }
+/* ——— neutral daylight across the renders (their colour is graded in the files: scripts/grade-renders.py) ——— */
+.sun-grade { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; background: radial-gradient(75% 62% at 80% -10%, rgba(255, 255, 255, .65), transparent 74%); }
 .orbit-sun { opacity: var(--enter, 1); }
 .depth-sun { bottom: auto; height: calc(var(--wl) + 10vh); opacity: var(--enter, 1); }
-
-/* waterline scene: the render's pale sky is graded down to Mediterranean cobalt */
-.depth-img { filter: contrast(1.12) saturate(1.18); }
-.depth-cam::after { content: ''; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; background: linear-gradient(180deg, color-mix(in srgb, var(--accent-deep) 72%, transparent) 0%, color-mix(in srgb, var(--accent-deep) 45%, transparent) 30%, color-mix(in srgb, var(--accent-primary) 12%, transparent) 44%, transparent 47%); }
-
-/* reveal: grade the render's pale sky down to cobalt so the sea-to-vessel cut stays one colour world */
-.reveal-grade::after { content: ''; position: absolute; inset: 0; mix-blend-mode: multiply; background: linear-gradient(180deg, color-mix(in srgb, var(--accent-deep) 70%, transparent) 0%, color-mix(in srgb, var(--accent-deep) 40%, transparent) 38%, transparent 62%); }

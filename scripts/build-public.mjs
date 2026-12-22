@@ -55,7 +55,12 @@ mkdirSync(dist, { recursive: true });
 const copy = path => {
     const from = join(root, path);
     if (!existsSync(from)) throw new Error(`Missing allowlisted path: ${path}`);
-    cpSync(from, join(dist, path), { recursive: true, filter: src => !/\.DS_Store$/.test(src) });
+    // pages load the graded copy of a render (scripts/grade-renders.py), so its original is not published
+    const superseded = src => {
+        const inDD = relative(join(root, 'assets/dd'), src);
+        return !inDD.startsWith('..') && statSync(src).isFile() && existsSync(join(root, 'assets/dd/graded', inDD));
+    };
+    cpSync(from, join(dist, path), { recursive: true, filter: src => !/\.DS_Store$/.test(src) && !superseded(src) });
 };
 [...PAGES, ...FILES, ...DIRS].forEach(copy);
 

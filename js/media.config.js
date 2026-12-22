@@ -10,13 +10,13 @@ export const MEDIA = {
   },
   // Corrected vessel reveal: low sweep from stern quarter to bow quarter (6 s, no baked-in star flares).
   reveal: { video: {
-    mp4: 'assets/dd/video/dd_vessel_reveal_1280x720.mp4',
-    poster: 'assets/dd/video/dd_vessel_reveal_1280x720_poster.webp',
+    mp4: 'assets/dd/graded/video/dd_vessel_reveal_1280x720.mp4',
+    poster: 'assets/dd/graded/video/dd_vessel_reveal_1280x720_poster.webp',
     mode: 'play'
   } },
   orbit: {
     frames: 96,
-    path: index => `assets/dd/orbit/s3_product_orbit_${String(index).padStart(4, '0')}.webp`,
+    path: index => `assets/dd/graded/orbit/s3_product_orbit_${String(index).padStart(4, '0')}.webp`,
     degreesPerFrame: 3.75
   },
 };

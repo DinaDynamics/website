@@ -7,7 +7,7 @@
 /* ——— 01 · product showcase: one studio photograph with the type set into its empty space ——— */
 /* The --studio colours are sampled from the render backdrop (not palette colours), so the stacked layout can
    feather the photograph into the page without a visible edge. */
-.showcase { --studio-top: #c9d3e0; --studio-mid: #cfd8e3; --studio-floor: #d7dfe8; position: relative; height: 100vh; height: 100svh; min-height: 640px; overflow: hidden; isolation: isolate; background: var(--studio-mid); color: var(--ink); }
+.showcase { --studio-top: #dbdde0; --studio-mid: #e0e2e5; --studio-floor: #e6e8ea; position: relative; height: 100vh; height: 100svh; min-height: 640px; overflow: hidden; isolation: isolate; background: var(--studio-mid); color: var(--ink); }
 .showcase::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; height: 3px; background: var(--metal); }
 .showcase-photo { position: absolute; inset: 0; overflow: hidden; touch-action: pan-y; }
 /* The vessel sits at x .35–.93 of every frame: crop the empty left first and never clip the stern. */
@@ -71,12 +71,15 @@
 
 /* ——— the maritime challenge ——— */
 .problem { position: relative; overflow: hidden; isolation: isolate; display: flex; align-items: center; min-height: 100vh; min-height: 100svh; padding: clamp(110px, 16vh, 190px) var(--gutter) clamp(80px, 13vh, 150px); color: var(--text-primary); background: var(--cobalt-field); }
-.problem-bg { position: absolute; inset: -10% 0; z-index: -2; background: url('assets/dd/video/dd_sun_ocean_loop_1280x720_poster.webp') 50% 60% / cover; transform: translate3d(0, var(--py, 0px), 0); will-change: transform; }
-.problem::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, color-mix(in srgb, var(--cobalt-field) 94%, transparent), color-mix(in srgb, var(--cobalt-field) 78%, transparent) 60%, color-mix(in srgb, var(--cobalt-field) 90%, transparent)); }
+/* the opening sea again, framed below its horizon so the whole section is sunlit water */
+.problem-bg { position: absolute; inset: -10% 0; z-index: -2; background: url('assets/dd/video/dd_sun_ocean_loop_1280x720_poster.webp') 50% 100% / max(100%, 1280px) max(165%, 720px); transform: translate3d(0, var(--py, 0px), 0); will-change: transform; }
+.problem::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, color-mix(in srgb, var(--cobalt-field) 42%, transparent), transparent 55%), linear-gradient(105deg, color-mix(in srgb, var(--cobalt-field) 68%, transparent) 0%, color-mix(in srgb, var(--cobalt-field) 50%, transparent) 55%, color-mix(in srgb, var(--cobalt-field) 30%, transparent) 100%); }
 .problem-inner { width: 100%; }
 .problem h2 { margin: 0; font-size: clamp(30px, 5.2vw, 88px); line-height: 1.04; }
 .problem-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 7vw, 120px); margin-top: clamp(56px, 13vh, 150px); }
-.problem-body > * { padding-top: 26px; border-top: 1px solid color-mix(in srgb, var(--brand-silver) 55%, transparent); }
+.problem-body > * { padding-top: 26px; border-top: 1px solid color-mix(in srgb, var(--brand-silver) 55%, transparent); text-shadow: 0 1px 10px color-mix(in srgb, var(--bg-primary) 70%, transparent); }
+.problem h2, .problem-scale h3, .cap-close h2 { filter: drop-shadow(0 1px 12px color-mix(in srgb, var(--bg-primary) 45%, transparent)); }
+.problem-scale h3 { text-shadow: none; }
 .problem-lede, .problem-scale p { margin: 0; max-width: 38ch; font-size: clamp(16px, 1.35vw, 21px); line-height: 1.7; color: var(--text-primary); }
 .problem-scale h3 { margin: 0 0 18px; font: 700 clamp(18px, 2.1vw, 34px)/1.2 var(--font-display); text-transform: uppercase; color: transparent; background: var(--chrome-bright); -webkit-background-clip: text; background-clip: text; }
 
@@ -109,7 +112,7 @@
 /* ——— closing ——— */
 .cap-close { position: relative; isolation: isolate; padding: clamp(110px, 18vh, 210px) var(--gutter) clamp(40px, 6vh, 70px); }
 /* the deep-water colour at the foot of the cutaway render (sampled from the image, not a palette colour); the stage eases into it so the closing section joins without a step */
-.hydro, .cap-close { --water-floor: #01406d; }
+.hydro, .cap-close { --water-floor: #003a53; }
 .hydro::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; height: 16vh; pointer-events: none; background: linear-gradient(180deg, transparent, var(--water-floor)); }
 .cap-close::before { content: ''; position: absolute; inset: 0 0 auto; z-index: -1; height: clamp(160px, 30vh, 320px); background: linear-gradient(180deg, var(--water-floor), transparent); }
 .cap-close-inner { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 40px 60px; }
@@ -139,7 +142,6 @@
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V24C100 8 200 8 300 22S500 38 600 22S800 6 900 22S1100 38 1200 22V40Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V24C100 8 200 8 300 22S500 38 600 22S800 6 900 22S1100 38 1200 22V40Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
 .solution::before { top: calc(-1 * clamp(22px, 3.4vw, 56px) + 1px); }
-.solution-pano img { filter: saturate(.9) contrast(1.12); }
 
 /* ——— scroll-linked motion, run by the browser ———
    The page's three scroll-linked effects (fade-ins, parallax drift, the waterline cutaway) were written by script on
