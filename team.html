@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#06213D">
-    <meta name="description" content="Dina Dynamics is a small engineering team focused on hydrodynamics, autonomy and maritime systems.">
+    <meta name="description" content="Meet the Dina Dynamics team behind WaveShift.">
     <title>Team | Dina Dynamics</title>
     <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
     <link rel="icon" href="assets/dd/brand/crest.svg" type="image/svg+xml" sizes="any">
     <link rel="apple-touch-icon" href="assets/dd/brand/apple-touch-icon.png" sizes="180x180">
     <link rel="preload" href="assets/fonts/syncopate-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="site.css">
-    <link rel="stylesheet" href="pages.css">
+    <link rel="stylesheet" href="team.css">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -29,49 +29,59 @@
     </header>
 
     <main id="main">
-        <section class="page-hero page-hero--short" aria-labelledby="page-title">
-            <div class="page-hero-bg" aria-hidden="true"></div>
-            <div class="page-hero-inner">
-                <p class="kicker"><span>↘</span> The team</p>
-                <h1 id="page-title">Small team.<br><em>Serious engineering.</em></h1>
-                <p class="lede">A small engineering team focused on hydrodynamics, autonomy and maritime systems.</p>
+        <div class="team-intro">
+            <div class="team-sea" aria-hidden="true"></div>
+            <div class="team-title">
+                <h1>Our Team</h1>
+                <p>The people behind WaveShift.</p>
             </div>
-        </section>
+        </div>
 
-        <section class="sec on-paper" aria-labelledby="focus-title">
-            <div class="sec-head">
-                <p class="kicker" data-reveal><span>01</span> Our focus</p>
-                <h2 id="focus-title" data-reveal>Three disciplines,<br><em>one vessel.</em></h2>
-            </div>
-            <div class="disciplines">
-                <article class="discipline" data-reveal>
-                    <b>01</b>
-                    <h3>Hydrodynamic engineering</h3>
-                    <p>Advanced hull design, foil optimization, and performance validation in marine environments.</p>
-                </article>
-                <article class="discipline" data-reveal style="--d:.12s">
-                    <b>02</b>
-                    <h3>Autonomous systems</h3>
-                    <p>Navigation, decision-making, and integration of autonomous capability with human operator oversight.</p>
-                </article>
-                <article class="discipline" data-reveal style="--d:.24s">
-                    <b>03</b>
-                    <h3>Maritime integration</h3>
-                    <p>System development for defense maritime applications with focus on reliability, operational effectiveness, and tactical integration.</p>
-                </article>
-            </div>
-        </section>
+        <div class="profiles on-paper">
+            <article class="profile" aria-labelledby="liba">
+                <div class="portrait">
+                    <img src="assets/team/liba-snyder.jpg" width="800" height="800" alt="Liba Snyder" fetchpriority="high">
+                </div>
+                <div class="profile-copy">
+                    <h2 id="liba">Liba <em>Snyder</em></h2>
+                    <p class="role">Engineering Lead</p>
+                    <p>Liba leads vehicle architecture, hydrofoil design, prototyping and systems integration at Dina Dynamics, while directing the company's overall strategy. A senior in mechanical and aerospace engineering at the University at Buffalo, she also leads a research team at The CRASH Lab developing a mission architecture for returning polar ice samples from Mercury, with related work published through AIAA.</p>
+                </div>
+            </article>
 
-        <section class="sec on-cobalt" aria-labelledby="join-title">
-            <div class="sec-head">
-                <p class="kicker" data-reveal><span>02</span> Join us</p>
-                <h2 id="join-title" data-reveal>Interested<br>in <em>joining?</em></h2>
-                <p class="sec-lede" data-reveal>We are building an experienced team to advance autonomous maritime technology. Get in touch to explore opportunities.</p>
-            </div>
-            <div data-reveal>
-                <a class="cta" data-page="contact" href="contact.html"><span>Contact us</span><b aria-hidden="true">↗</b></a>
-            </div>
-        </section>
+            <article class="profile" aria-labelledby="cecelia">
+                <div class="portrait">
+                    <img src="assets/team/cecelia-vederman.jpg" width="800" height="800" alt="Cecelia Vederman">
+                </div>
+                <div class="profile-copy">
+                    <h2 id="cecelia">Cecelia <em>Vederman</em></h2>
+                    <p class="role">Business Development &amp; External Relations</p>
+                    <p>Cecelia leads business development, strategic outreach and external relations at Dina Dynamics, focusing on building relationships across industry and government. Originally from Washington, D.C., she holds a bachelor's degree in urban planning from the University at Buffalo.</p>
+                </div>
+            </article>
+
+            <article class="profile" aria-labelledby="guru">
+                <div class="portrait">
+                    <img src="assets/team/guru-teja.jpg" width="800" height="800" loading="lazy" alt="Guru Teja">
+                </div>
+                <div class="profile-copy">
+                    <h2 id="guru">Guru <em>Teja</em></h2>
+                    <p class="role">Guidance, Navigation &amp; Control</p>
+                    <p>Guru focuses on guidance, navigation and control for autonomous maritime platforms. He holds a master's degree in mechanical engineering from the University at Buffalo and contributes to the development of WaveShift's autonomous navigation and vehicle control systems.</p>
+                </div>
+            </article>
+
+            <article class="profile" aria-labelledby="marysia">
+                <div class="portrait">
+                    <img src="assets/team/marysia.jpg" width="800" height="800" loading="lazy" alt="Marysia Paradis">
+                </div>
+                <div class="profile-copy">
+                    <h2 id="marysia">Marysia <em>Paradis</em></h2>
+                    <p class="role">Underwater Systems &amp; Research</p>
+                    <p>Marysia focuses on autonomous underwater vehicle concepts and underwater systems research at Dina Dynamics. A junior in aerospace engineering at the University at Buffalo, she brings a particular interest in mechanical design and creative approaches to engineering challenges.</p>
+                </div>
+            </article>
+        </div>
     </main>
 
     <footer class="site-footer">
@@ -87,6 +97,6 @@
         <p class="footer-legal">© 2026 Dina Dynamics</p>
     </footer>
 
-    <script type="module" src="js/site.js"></script>
+    <script type="module" src="js/team.js"></script>
 </body>
 </html>

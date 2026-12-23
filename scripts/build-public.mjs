@@ -14,7 +14,7 @@ const dist = join(root, 'dist');
 
 // Public pages. Keep in sync with PAGES in js/site.config.js. Development and Market are archived, not published.
 const PAGES = ['index.html', 'capabilities.html', 'team.html', 'contact.html'];
-const FILES = ['site.css', 'homepage.css', 'pages.css', 'capabilities.css', 'homepage.js', 'theme-config.js', 'favicon.ico', 'CNAME'];
+const FILES = ['site.css', 'homepage.css', 'pages.css', 'team.css', 'capabilities.css', 'homepage.js', 'theme-config.js', 'favicon.ico', 'CNAME'];
 const DIRS = ['js', 'vendor', 'assets/dd', 'assets/fonts'];
 
 // Anything matching these must never appear in the published output.

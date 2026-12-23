@@ -1,0 +1,134 @@
+/* The horizon breaks across the first portrait. The last one returns to the sea. */
+main {
+    --spread: min(84vw, 1400px);
+    --photo: min(36vw, 600px);
+    --lift: min(13vw, 210px);
+    overflow: clip;
+}
+.team-intro {
+    overflow: clip;
+    position: relative;
+    isolation: isolate;
+    padding: clamp(180px, 16vw, 280px) 0 clamp(60px, 5vw, 94px);
+}
+.team-sea, .profiles::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url('assets/dd/video/dd_sun_ocean_loop_1280x720_poster.webp') center 52% / cover;
+}
+.team-sea::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, color-mix(in srgb, var(--bg-primary) 56%, transparent), transparent 69%);
+}
+.team-title, .profile { width: var(--spread); margin-inline: auto; }
+.team-title { padding-left: calc(var(--spread) * .5); }
+.team-title h1 {
+    margin-bottom: 12px;
+    font-size: min(6.2vw, 102px);
+    letter-spacing: -.05em;
+    background-image: var(--chrome-bright);
+    filter: drop-shadow(0 3px 9px color-mix(in srgb, var(--bg-primary) 55%, transparent));
+}
+.team-title p { font-size: clamp(18px, 1.6vw, 26px); margin: 0; font-weight: 600; color: var(--sun); }
+.profiles {
+    isolation: isolate;
+    position: relative;
+    padding-bottom: var(--lift);
+    background: linear-gradient(115deg, var(--paper-2), var(--sun) 32%, var(--paper) 56%, var(--sun) 74%, var(--paper-2));
+}
+.profiles::after { content: ''; inset: auto 0 0; height: calc(var(--lift) * 1.55); background-position: center bottom; }
+.profile {
+    display: grid;
+    grid-template-columns: var(--photo) 1fr;
+    gap: calc(var(--spread) * .5 - var(--photo));
+    align-items: center;
+}
+.profile + .profile { margin-top: min(9vw, 150px); }
+.profile:nth-child(even) { grid-template-columns: 1fr var(--photo); }
+.profile:nth-child(even) .portrait { grid-column: 2; grid-row: 1; }
+.profile:first-child .portrait { margin-top: calc(-1 * var(--lift)); align-self: start; }
+.profile:first-child .profile-copy { padding-top: clamp(44px, 4vw, 80px); }
+.profile:last-child .profile-copy { padding-bottom: calc(var(--lift) * .55 + 48px); }
+.portrait { position: relative; isolation: isolate; }
+.portrait img { width: 100%; height: auto; }
+.portrait::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: translate(-4%, 4%);
+    background: var(--metal) var(--shine, 50%) center / 165% 100%;
+    box-shadow: 0 22px 40px -26px color-mix(in srgb, var(--ink) 42%, transparent);
+}
+.profile:nth-child(even) .portrait::before { transform: translate(4%, 4%); }
+.profile-copy { font-size: clamp(16px, 1.23vw, 20px); line-height: 1.75; font-weight: 500; }
+.profile-copy h2 { font-size: min(5vw, 82px); line-height: 1; letter-spacing: -.045em; margin-bottom: 20px; }
+.profile-copy em { display: block; }
+.profile-copy p { max-width: 54ch; margin: 0; }
+.profile-copy .role { color: var(--accent-deep); font-weight: 800; font-size: 1.1em; line-height: 1.4; margin-bottom: 1em; }
+/* A diagonal slice of sunlight connects the two inside portraits. */
+.profile:nth-child(3) { position: relative; }
+.profile:nth-child(3)::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: max(-21vw, -340px);
+    width: 100vw;
+    height: min(26vw, 420px);
+    translate: -50% 0;
+    background: url('assets/dd/video/dd_sun_ocean_loop_1280x720_poster.webp') center 88% / cover;
+    clip-path: polygon(0 50%, 100% 0, 100% 50%, 0 100%);
+}
+@media (min-width: 761px) {
+    .profile:nth-child(3) { margin-top: min(16vw, 260px); }
+    .profile:nth-child(2) .portrait { align-self: end; }
+    .profile:nth-child(3) .portrait { align-self: start; }
+    .profile:last-child .portrait { align-self: end; }
+}
+@media (max-width: 1050px) {
+    main { --spread: 88vw; --photo: 38vw; --lift: 9vw; }
+}
+@media (max-width: 760px) {
+    main { --spread: min(86vw, 520px); --photo: min(75vw, 410px); --lift: min(23vw, 115px); }
+    .team-intro { padding: 150px 0 calc(var(--lift) + 40px); }
+    .team-title { padding: 0; }
+    .team-title h1 { font-size: min(12vw, 76px); }
+    .team-title p { font-size: 17px; text-shadow: 0 1px 5px var(--ink); }
+    .profile { display: flow-root; }
+    .portrait { width: var(--photo); }
+    .profile:nth-child(even) .portrait { margin-left: auto; }
+    .profile:first-child .profile-copy, .profile-copy { padding-top: 46px; }
+    .profile + .profile { margin-top: 72px; }
+    .profile:nth-child(3) { margin-top: 144px; }
+    .profile:nth-child(3)::before { top: -100px; height: 156px; background-size: max(100%, 560px) auto; }
+    .profile-copy h2 { font-size: min(10vw, 60px); margin-bottom: 14px; }
+    .profile-copy .role { font-size: 17px; }
+    .profile:last-child .profile-copy { padding-bottom: 60px; }
+    .profiles::after { height: var(--lift); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .portrait::before { transition: background-position .65s var(--ease); }
+    @supports (animation-timeline: view()) {
+        .team-intro { view-timeline: --intro; }
+        .team-sea {
+            animation: recede linear both;
+            animation-timeline: --intro;
+            animation-range: exit;
+        }
+        @keyframes recede { to { transform: translateY(14%); } }
+        .profile + .profile .portrait, .profile + .profile .profile-copy {
+            animation: surface linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 42%;
+        }
+        .profile + .profile .profile-copy { animation-range: entry 0% entry 30%; }
+        @keyframes surface {
+            from { opacity: 0; translate: 0 36px; }
+            to { opacity: 1; translate: 0 0; }
+        }
+    }
+}
