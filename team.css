@@ -69,6 +69,7 @@ main {
 .profile-copy em { display: block; }
 .profile-copy p { max-width: 54ch; margin: 0; }
 .profile-copy .role { color: var(--accent-deep); font-weight: 800; font-size: 1.1em; line-height: 1.4; margin-bottom: 1em; }
+#marysia + .role { text-wrap: balance; }
 /* A diagonal slice of sunlight connects the two inside portraits. */
 .profile:nth-child(3) { position: relative; }
 .profile:nth-child(3)::before {
